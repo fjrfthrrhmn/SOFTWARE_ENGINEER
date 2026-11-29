@@ -1,6 +1,7 @@
 import {
   bigint,
   bigserial,
+  date,
   integer,
   pgEnum,
   pgTable,
@@ -116,7 +117,7 @@ export const kurikulum = pgTable(
 
 export const jadwalKuliah = pgTable("jadwal_kuliah", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
-  hari: integer("hari").notNull(),
+  tanggal: date("tanggal").notNull(),
   jamMulai: time("jam_mulai").notNull(),
   jamSelesai: time("jam_selesai").notNull(),
   ruangan: text("ruangan").notNull(),

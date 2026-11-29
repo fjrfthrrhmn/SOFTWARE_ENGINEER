@@ -120,8 +120,13 @@ async function main() {
     })
     .returning({ id: kurikulum.id });
 
+  const now = new Date();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() + (((1 - now.getDay() + 7) % 7) || 7));
+  const tanggalSenin = `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, "0")}-${String(monday.getDate()).padStart(2, "0")}`;
+
   await db.insert(jadwalKuliah).values({
-    hari: 1,
+    tanggal: tanggalSenin,
     jamMulai: "08:00:00",
     jamSelesai: "10:30:00",
     ruangan: "B201",

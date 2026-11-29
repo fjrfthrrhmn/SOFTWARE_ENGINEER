@@ -90,7 +90,7 @@ Alur pemanggilan: `page.tsx` → `actions.ts` → `service.ts` → `repository.t
   - `findConflicts(input)`: Fungsi internal untuk mendeteksi bentrok ruangan/dosen.
 - **Aturan Bisnis:**
   - `jamSelesai` harus lebih besar dari `jamMulai`.
-  - Ruangan yang sama tidak boleh bentrok pada hari dan interval waktu yang sama.
+  - Ruangan yang sama tidak boleh bentrok pada tanggal dan interval waktu yang sama (D-30).
   - Dosen yang sama tidak boleh mengajar di dua ruangan pada waktu yang sama.
   - Jadwal `dibatalkan` tidak tampil untuk mahasiswa dan dosen.
   - Mahasiswa melihat jadwal pada kurikulum program studinya.

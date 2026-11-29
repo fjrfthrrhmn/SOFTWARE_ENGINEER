@@ -288,7 +288,7 @@
 **Objective:** Pastikan perubahan memenuhi konvensi proyek dan alur utama teruji.
 
 **Files:**
-- CREATE: `tests/pengguna.e2e.ts`
+- CREATE: `tests/users.e2e.ts`
 - MODIFY: `docs/00-plan/m3-crud-users.md`
 
 **Tasks:**
@@ -426,7 +426,7 @@
 **Objective:** Pastikan alur CRUD teruji dan dokumentasi plan mencerminkan hasil aktual.
 
 **Files:**
-- MODIFY: `tests/pengguna.e2e.ts`
+- MODIFY: `tests/users.e2e.ts`
 - MODIFY: `docs/00-plan/m3-crud-users.md`
 
 **Tasks:**
@@ -459,7 +459,7 @@
 - RENAME: `src/modules/users/components/users-data-table/users-filter-drawer.tsx` → `src/modules/users/components/users-data-table/users-featured-drawer.tsx`
 - MODIFY: `src/modules/users/components/users-page.tsx`
 - MODIFY: `src/modules/users/components/users-data-table/columns.tsx`
-- MODIFY: `tests/pengguna.e2e.ts`
+- MODIFY: `tests/users.e2e.ts`
 - MODIFY: `docs/00-plan/m3-crud-users.md`
 
 **Tasks:**
@@ -509,7 +509,7 @@
 | `src/modules/users/components/users-page.tsx` | CREATE / MODIFY | Client wrapper, URL state, prodi, badge `Total Data` | 2, 8, 10 |
 | `src/app/(root)/(app)/dashboard/users/page.tsx` | CREATE / MODIFY | Route admin, fetch prodi, trigger create | 3, 7 |
 | `src/app/(root)/(app)/dashboard/users/loading.tsx` | CREATE | Loading skeleton halaman | 3 |
-| `tests/pengguna.e2e.ts` | CREATE / MODIFY | E2E lihat/filter + CRUD + sort/Dibuat/Total Data | 4, 9, 10 |
+| `tests/users.e2e.ts` | CREATE / MODIFY | E2E lihat/filter + CRUD + sort/Dibuat/Total Data | 4, 9, 10 |
 | `src/modules/users/schema.ts` | CREATE | Zod schema create/update/deactivate | 5 |
 | `src/modules/users/service.ts` | CREATE | Unik, hash password, guard admin/self | 6 |
 | `src/modules/users/actions.ts` | CREATE | Server action create/update/deactivate | 6 |
@@ -578,7 +578,7 @@
 | 1 | COMPLETE | `listUsers()`, `UserListItem`, `UserFilters`, `userFiltersParsers`, `NuqsAdapter` | `npm run build` lolos |
 | 2 | COMPLETE | `@tanstack/react-table@9.3.1`, shadcn `table`/`drawer`, `filterUsers`, kolom, tabel, drawer, client page | `npm run lint` lolos; `npm run build` lolos |
 | 3 | COMPLETE | Route `/dashboard/users` dan skeleton loading | `npm run build` lolos; route terdaftar |
-| 4 | COMPLETE | `tests/pengguna.e2e.ts` dengan 5 skenario | `npm run test:e2e` 11/11 lolos; lint/build lolos |
+| 4 | COMPLETE | `tests/users.e2e.ts` dengan 5 skenario | `npm run test:e2e` 11/11 lolos; lint/build lolos |
 | 5 | COMPLETE | `schema.ts`, tipe input/hasil, `listStudyPrograms`, query/write repository, driver `neon-serverless` | `npx tsc --noEmit`, `npm run build` lolos |
 | 6 | COMPLETE | `service.ts`, `actions.ts`, hash bcrypt, guard admin/self, mapping conflict DB | `npm run lint`, `npm run build` lolos; E2E CRUD lolos |
 | 7 | COMPLETE | `user-form-drawer.tsx`, `create-user-drawer.tsx`, fetch prodi di page | `npm run build` lolos; E2E create/update lolos |
@@ -591,9 +591,9 @@
 ## 10. Final Report
 
 - **Summary:** Phase 1–4 menghasilkan halaman admin `/dashboard/users` dengan data database tanpa `passwordHash`, pencarian `q`, filter role/status, reset, empty state, ringkasan hasil, pagination, dan state URL via `nuqs`. Phase 5–9 menambahkan CRUD pengguna (FR-17/FR-18/FR-19): schema/tipe/repository, server action + service + bcrypt, drawer create/ubah dari `#button-create-users`, kolom `Aksi`, dialog konfirmasi nonaktifkan, serta E2E CRUD dan guard. Phase 10 menambahkan sort nama lewat drawer yang direname menjadi `UsersFeaturedDrawer`, kolom `Dibuat` berformat `date-fns`, dan badge `Total Data` dari hasil filter aktif.
-- **Files Changed (phase 1–4):** `docs/00-plan/m3-crud-users.md` (rename), `package.json`, `package-lock.json`, `src/app/layout.tsx`, `src/modules/users/types.ts`, `src/modules/users/repository.ts`, `src/modules/users/search-params.ts`, `src/modules/users/filter-users.ts`, `src/modules/users/components/users-page.tsx`, `src/modules/users/components/users-filter-drawer.tsx`, `src/modules/users/components/users-data-table/data-table-features.ts`, `src/modules/users/components/users-data-table/columns.tsx`, `src/modules/users/components/users-data-table/data-table.tsx`, `src/shared/components/ui/table.tsx`, `src/shared/components/ui/drawer.tsx`, `src/app/(root)/(app)/dashboard/users/page.tsx`, `src/app/(root)/(app)/dashboard/users/loading.tsx`, `tests/pengguna.e2e.ts`.
-- **Files Changed (phase 5–9):** `src/db/index.ts`, `src/modules/users/schema.ts`, `src/modules/users/service.ts`, `src/modules/users/actions.ts`, `src/modules/users/components/user-form-drawer.tsx`, `src/modules/users/components/create-user-drawer.tsx`, `src/modules/users/components/user-actions.tsx`, `src/shared/components/ui/dialog.tsx`; modifikasi `src/modules/users/types.ts`, `src/modules/users/repository.ts`, `src/app/(root)/(app)/dashboard/users/page.tsx`, `src/modules/users/components/users-page.tsx`, `src/modules/users/components/users-data-table/columns.tsx`, `src/modules/users/components/users-data-table/data-table.tsx`, `tests/pengguna.e2e.ts`, `docs/00-plan/m3-crud-users.md`.
-- **Files Changed (phase 10):** `src/modules/users/search-params.ts`, `src/modules/users/types.ts`, `src/modules/users/repository.ts`, `src/modules/users/filter-users.ts`, `src/modules/users/components/users-data-table/users-filter-drawer.tsx` (renamed), `src/modules/users/components/users-data-table/users-featured-drawer.tsx`, `src/modules/users/components/users-page.tsx`, `src/modules/users/components/users-data-table/columns.tsx`, `tests/pengguna.e2e.ts`, `docs/00-plan/m3-crud-users.md`.
+- **Files Changed (phase 1–4):** `docs/00-plan/m3-crud-users.md` (rename), `package.json`, `package-lock.json`, `src/app/layout.tsx`, `src/modules/users/types.ts`, `src/modules/users/repository.ts`, `src/modules/users/search-params.ts`, `src/modules/users/filter-users.ts`, `src/modules/users/components/users-page.tsx`, `src/modules/users/components/users-filter-drawer.tsx`, `src/modules/users/components/users-data-table/data-table-features.ts`, `src/modules/users/components/users-data-table/columns.tsx`, `src/modules/users/components/users-data-table/data-table.tsx`, `src/shared/components/ui/table.tsx`, `src/shared/components/ui/drawer.tsx`, `src/app/(root)/(app)/dashboard/users/page.tsx`, `src/app/(root)/(app)/dashboard/users/loading.tsx`, `tests/users.e2e.ts`.
+- **Files Changed (phase 5–9):** `src/db/index.ts`, `src/modules/users/schema.ts`, `src/modules/users/service.ts`, `src/modules/users/actions.ts`, `src/modules/users/components/user-form-drawer.tsx`, `src/modules/users/components/create-user-drawer.tsx`, `src/modules/users/components/user-actions.tsx`, `src/shared/components/ui/dialog.tsx`; modifikasi `src/modules/users/types.ts`, `src/modules/users/repository.ts`, `src/app/(root)/(app)/dashboard/users/page.tsx`, `src/modules/users/components/users-page.tsx`, `src/modules/users/components/users-data-table/columns.tsx`, `src/modules/users/components/users-data-table/data-table.tsx`, `tests/users.e2e.ts`, `docs/00-plan/m3-crud-users.md`.
+- **Files Changed (phase 10):** `src/modules/users/search-params.ts`, `src/modules/users/types.ts`, `src/modules/users/repository.ts`, `src/modules/users/filter-users.ts`, `src/modules/users/components/users-data-table/users-filter-drawer.tsx` (renamed), `src/modules/users/components/users-data-table/users-featured-drawer.tsx`, `src/modules/users/components/users-page.tsx`, `src/modules/users/components/users-data-table/columns.tsx`, `tests/users.e2e.ts`, `docs/00-plan/m3-crud-users.md`.
 - **Validation:** `npx tsc --noEmit` lolos; `npm run lint` lolos dengan 0 error dan 2 warning lama di `src/app/layout.tsx` (`Geist`, `Roboto`); `npm run build` lolos; `npm run test:e2e` lolos 21/21 (15 skenario `pengguna`, 5 `auth`, 1 `example`).
 - **Limitations:** Seluruh data diambil sekali per request; pagination masih client-side. Data E2E bersifat persisten di database uji. Route map di `docs/ARCHITECTURE.md` masih usang dan tidak diubah sesuai plan.
 - **Remaining Work:** Perbaikan opsional di luar scope: pindah ke server-side pagination dan membersihkan data uji E2E secara periodik.

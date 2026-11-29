@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1c9cf0" />
+    <title>StudentConnect | Kelola Jadwal</title>
+    <link rel="icon" href="../public/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3/dist/index.global.js"></script>
+    <script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        --radius: 0.95rem;
+        --radius-sm: calc(var(--radius) * 0.6);
+        --radius-md: calc(var(--radius) * 0.8);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) * 1.4);
+        --radius-2xl: calc(var(--radius) * 1.8);
+        --radius-3xl: calc(var(--radius) * 2.2);
+        --radius-4xl: calc(var(--radius) * 2.6);
+        --color-background: oklch(1 0 0);
+        --color-foreground: oklch(0.141 0.005 285.823);
+        --color-card: oklch(1 0 0);
+        --color-card-foreground: oklch(0.141 0.005 285.823);
+        --color-primary: #1c9cf0;
+        --color-primary-foreground: oklch(0.97 0.014 254.604);
+        --color-secondary: oklch(0.967 0.001 286.375);
+        --color-secondary-foreground: oklch(0.21 0.006 285.885);
+        --color-muted: oklch(0.967 0.001 286.375);
+        --color-muted-foreground: oklch(0.552 0.016 285.938);
+        --color-accent: oklch(0.967 0.001 286.375);
+        --color-accent-foreground: oklch(0.21 0.006 285.885);
+        --color-destructive: oklch(0.577 0.245 27.325);
+        --color-border: oklch(0.92 0.004 286.32);
+        --color-input: oklch(0.92 0.004 286.32);
+        --color-ring: oklch(0.705 0.015 286.067);
+        --color-positive: oklch(0.48 0.11 155);
+        --color-positive-soft: oklch(0.95 0.04 155);
+        --color-caution: oklch(0.5 0.11 75);
+        --color-caution-soft: oklch(0.96 0.05 75);
+      }
+    </style>
+    <style>
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #a1a1aa;
+        border-radius: 999px;
+      }
+
+      ::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+
+      ::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+
+      @view-transition {
+        navigation: auto;
+      }
+
+      html {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .paper-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+            transparent 1px
+          );
+        background-size: 26px 26px;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000 0%,
+          transparent 80%
+        );
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .enter {
+          animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-dvh bg-background text-foreground antialiased">
+    <div
+      class="relative mx-auto flex min-h-dvh w-full max-w-[640px] flex-col bg-background sm:border-x sm:border-border"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="paper-grid absolute inset-0 opacity-50"></div>
+      </div>
+
+      <header
+        class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-background/60 px-5 py-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] backdrop-blur-md sm:px-6"
+      >
+        <a
+          href="#"
+          aria-label="StudentConnect"
+          class="flex items-center gap-2 rounded-lg focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+        >
+          <img
+            src="../public/brand/icon.png"
+            alt=""
+            class="size-9 rounded-lg ring-1 ring-border"
+          />
+          <span class="text-sm font-extrabold tracking-tight">
+            StudentConnect
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Notifikasi"
+            class="relative flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-sm ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            <re-icon icon="bell" size="18" class="stroke-2"></re-icon>
+            <span
+              class="absolute top-2.5 right-2.5 size-2 rounded-full bg-destructive ring-2 ring-card"
+            ></span>
+          </button>
+          <button
+            type="button"
+            aria-label="Buka profil Admin"
+            class="flex size-10 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground shadow-sm ring-2 ring-card active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            AD
+          </button>
+        </div>
+      </header>
+
+      <main
+        class="relative flex flex-1 flex-col gap-7 px-5 pt-6 pb-[calc(2rem_+_env(safe-area-inset-bottom))] sm:px-6"
+      >
+        <section class="enter flex items-start justify-between gap-3">
+          <div class="min-w-0 space-y-4">
+            <div>
+              <h1
+                class="mt-2 text-[22px] leading-tight font-extrabold tracking-tight text-balance sm:text-2xl"
+              >
+                Kelola Jadwal
+              </h1>
+              <p class="max-w-[40ch] text-sm leading-6 text-muted-foreground">
+                Atur jadwal perkuliahan dan cegah bentrok ruangan serta dosen.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="add-schedule"
+              class="inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-primary to-sky-700 px-4 text-sm font-bold text-primary-foreground shadow-sm transition hover:brightness-105 active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none sm:w-auto"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Tambah Jadwal
+            </button>
+          </div>
+        </section>
+
+        <span class="border-border border h-px"></span>
+
+        <section aria-labelledby="toolbar-heading">
+          <h2 id="toolbar-heading" class="sr-only">Pencarian dan filter jadwal</h2>
+
+          <div class="flex flex-row gap-3">
+            <div class="relative flex-1">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+                class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                id="search"
+                type="search"
+                autocomplete="off"
+                aria-label="Cari mata kuliah, kode, dosen, atau ruangan"
+                placeholder="Cari mata kuliah, kode, atau ruangan"
+                class="h-10 w-full rounded-2xl border border-transparent bg-input/50 pr-3 pl-9 text-sm font-medium outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+              />
+            </div>
+
+            <button
+              type="button"
+              id="filter-toggle"
+              aria-expanded="false"
+              aria-controls="filter-panel"
+              aria-label="Filter jadwal"
+              class="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground shadow-sm active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                class="size-4"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            id="filter-panel"
+            hidden
+            class="mt-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border"
+          >
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-[11px] font-bold text-muted-foreground">Dari</span>
+                <input
+                  id="filter-start"
+                  type="date"
+                  aria-label="Tanggal mulai rentang"
+                  class="h-9 w-full rounded-md border border-border bg-background px-2 text-xs font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+                />
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="text-[11px] font-bold text-muted-foreground">Sampai</span>
+                <input
+                  id="filter-end"
+                  type="date"
+                  aria-label="Tanggal akhir rentang"
+                  class="h-9 w-full rounded-md border border-border bg-background px-2 text-xs font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+                />
+              </label>
+            </div>
+
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span class="text-[11px] font-bold text-muted-foreground">Status</span>
+                <select
+                  id="filter-status"
+                  class="h-9 w-full rounded-md border border-border bg-background px-2 text-xs font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+                ></select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="text-[11px] font-bold text-muted-foreground">
+                  Program studi
+                </span>
+                <select
+                  id="filter-prodi"
+                  class="h-9 w-full rounded-md border border-border bg-background px-2 text-xs font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+                ></select>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              id="filter-reset"
+              class="mt-3 h-9 w-full rounded-md border border-border bg-background px-3 text-xs font-bold text-muted-foreground active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+            >
+              Atur ulang filter
+            </button>
+          </div>
+
+          <div
+            class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-muted-foreground"
+          >
+            <span>
+              <span
+                id="summary-total"
+                class="font-extrabold text-foreground tabular-nums"
+              >14</span>
+              jadwal bulan ini
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-1.5 rounded-full bg-positive"></span>
+              <span id="summary-active" class="tabular-nums">13</span> aktif
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-1.5 rounded-full bg-muted-foreground"></span>
+              <span id="summary-cancelled" class="tabular-nums">1</span>
+              dibatalkan
+            </span>
+          </div>
+
+          <p
+            id="save-notice"
+            role="status"
+            aria-live="polite"
+            hidden
+            class="mt-2 text-xs font-bold text-positive"
+          ></p>
+        </section>
+
+        <section aria-labelledby="calendar-heading">
+          <div
+            class="rounded-lg bg-card p-3 shadow-sm ring-1 ring-border sm:p-4"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <h2 id="calendar-heading" class="text-sm font-bold tracking-tight">
+                November 2026
+              </h2>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="prev-month"
+                  aria-label="Bulan sebelumnya"
+                  class="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition hover:bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4"
+                    aria-hidden="true"
+                  >
+                    <path d="m14 6-6 6 6 6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="next-month"
+                  aria-label="Bulan berikutnya"
+                  class="inline-flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition hover:bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-4"
+                    aria-hidden="true"
+                  >
+                    <path d="m10 6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div
+              aria-hidden="true"
+              class="mt-3 grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-muted-foreground"
+            >
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span>
+              <span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+
+            <div id="calendar-grid" class="mt-1.5 grid grid-cols-7 gap-1"></div>
+
+            <div
+              class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-3"
+            >
+              <div
+                class="flex items-center gap-3 text-[10px] font-semibold text-muted-foreground"
+              >
+                <span class="flex items-center gap-1.5">
+                  <span class="size-1.5 rounded-full bg-primary"></span>
+                  Jadwal aktif
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <span class="size-1.5 rounded-full bg-muted-foreground/50"></span>
+                  Dibatalkan
+                </span>
+              </div>
+              <div class="ml-auto flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="shortcut-today"
+                  class="h-8 rounded-md px-2.5 text-[11px] font-bold text-primary transition hover:bg-primary/10 active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+                >
+                  Hari ini
+                </button>
+                <button
+                  type="button"
+                  id="shortcut-tomorrow"
+                  class="h-8 rounded-md px-2.5 text-[11px] font-bold text-primary transition hover:bg-primary/10 active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+                >
+                  Besok
+                </button>
+                <button
+                  type="button"
+                  id="shortcut-nextweek"
+                  class="h-8 rounded-md px-2.5 text-[11px] font-bold text-primary transition hover:bg-primary/10 active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+                >
+                  Minggu depan
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="day-heading">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 id="day-heading" class="text-base font-bold tracking-tight">
+              Jadwal hari ini
+            </h2>
+            <span
+              id="day-count"
+              class="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-bold text-muted-foreground tabular-nums"
+            ></span>
+          </div>
+
+          <div id="day-list" class="mt-3 flex flex-col gap-2.5"></div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      id="drawer-backdrop"
+      hidden
+      class="fixed inset-0 z-40 bg-foreground/30 backdrop-blur-[2px]"
+    ></div>
+
+    <section
+      id="schedule-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-describedby="drawer-description"
+      hidden
+      class="enter fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full max-w-[640px] flex-col rounded-t-3xl bg-card shadow-xl ring-1 ring-border"
+    >
+      <div aria-hidden="true" class="flex justify-center pt-3">
+        <span class="h-1.5 w-10 rounded-full bg-border"></span>
+      </div>
+
+      <header class="flex items-start justify-between gap-3 px-5 pt-3 pb-3">
+        <div class="min-w-0">
+          <h2 id="drawer-title" class="text-base font-extrabold tracking-tight">
+            Tambah Jadwal
+          </h2>
+          <p id="drawer-description" class="mt-1 text-xs text-muted-foreground">
+            Isi detail kelas untuk menambah jadwal baru.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="drawer-close"
+          aria-label="Tutup form jadwal"
+          class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            class="size-4"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+
+      <form id="schedule-form" novalidate class="flex min-h-0 flex-1 flex-col">
+        <div class="space-y-4 overflow-y-auto px-5 py-2">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold">Mata kuliah</span>
+            <select
+              id="form-kode"
+              class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+            ></select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold">Dosen pengampu</span>
+            <input
+              id="form-dosen"
+              type="text"
+              disabled
+              aria-describedby="form-dosen-help"
+              class="h-11 w-full rounded-xl border border-border bg-muted px-3 text-sm font-medium text-muted-foreground outline-none"
+            />
+            <span id="form-dosen-help" class="text-[11px] text-muted-foreground">
+              Diisi otomatis sesuai mata kuliah.
+            </span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold">Program studi</span>
+            <select
+              id="form-prodi"
+              class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+            ></select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold">Tanggal</span>
+            <input
+              id="form-tanggal"
+              type="date"
+              class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+            />
+          </label>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="text-xs font-bold">Jam mulai</span>
+              <input
+                id="form-mulai"
+                type="time"
+                class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+              />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="text-xs font-bold">Jam selesai</span>
+              <input
+                id="form-selesai"
+                type="time"
+                class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+              />
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold">Ruangan</span>
+            <input
+              id="form-ruangan"
+              type="text"
+              autocomplete="off"
+              placeholder="Contoh: Ruang 3.12"
+              class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium outline-none placeholder:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/30"
+            />
+          </label>
+
+          <div id="status-field" class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold">Status</span>
+            <select
+              id="form-status"
+              class="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+            ></select>
+          </div>
+
+          <p
+            id="form-error"
+            role="alert"
+            hidden
+            class="rounded-xl bg-destructive/10 px-3 py-2.5 text-xs font-bold text-destructive"
+          ></p>
+        </div>
+
+        <footer class="flex gap-2 p-5 pt-4">
+          <button
+            type="button"
+            id="form-cancel"
+            class="h-11 flex-1 rounded-xl border border-border bg-background text-sm font-bold text-muted-foreground active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="form-submit"
+            class="h-11 flex-[2] rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            Simpan Jadwal
+          </button>
+        </footer>
+      </form>
+    </section>
+
+    <script>
+      const TODAY = new Date(2026, 10, 16);
+
+      const copy = {
+        statuses: [
+          { value: "all", label: "Semua status" },
+          { value: "aktif", label: "Aktif" },
+          { value: "dibatalkan", label: "Dibatalkan" },
+        ],
+        programs: [
+          { value: "all", label: "Semua prodi" },
+          { value: "Teknik Informatika", label: "Teknik Informatika" },
+          { value: "Sistem Informasi", label: "Sistem Informasi" },
+        ],
+        formPrograms: [
+          { value: "Teknik Informatika", label: "Teknik Informatika" },
+          { value: "Sistem Informasi", label: "Sistem Informasi" },
+        ],
+        formStatuses: [
+          { value: "aktif", label: "Aktif" },
+          { value: "dibatalkan", label: "Dibatalkan" },
+        ],
+        emptyTitle: "Belum ada jadwal pada tanggal ini.",
+        emptyBody: "Pilih tanggal lain atau tambah jadwal baru.",
+        notFoundImage: "../public/brand/data-not-found.png",
+      };
+
+      const schedules = [
+        { id: 1, kode: "IF204", nama: "Basis Data", dosen: "Dr. Rina Kartika", prodi: "Teknik Informatika", tanggal: "2026-11-16", mulai: "08.00", selesai: "10.30", ruangan: "Ruang 3.12", status: "aktif" },
+        { id: 2, kode: "IF205", nama: "Pemrograman Web", dosen: "Bayu Prasetyo, M.Kom.", prodi: "Teknik Informatika", tanggal: "2026-11-16", mulai: "13.00", selesai: "15.30", ruangan: "Lab Komputer 2", status: "aktif" },
+        { id: 3, kode: "IF206", nama: "Algoritma & Struktur Data", dosen: "Sari Wulandari, M.Sc.", prodi: "Teknik Informatika", tanggal: "2026-11-16", mulai: "09.00", selesai: "11.30", ruangan: "Ruang 2.04", status: "aktif" },
+        { id: 4, kode: "SI301", nama: "Sistem Informasi Manajemen", dosen: "Prof. Bambang Suryono", prodi: "Sistem Informasi", tanggal: "2026-11-17", mulai: "08.00", selesai: "10.30", ruangan: "Ruang 1.08", status: "aktif" },
+        { id: 5, kode: "IF207", nama: "Jaringan Komputer", dosen: "Dr. Maya Silalahi", prodi: "Teknik Informatika", tanggal: "2026-11-17", mulai: "13.00", selesai: "15.30", ruangan: "Lab Komputer 1", status: "aktif" },
+        { id: 6, kode: "SI302", nama: "Analisis & Desain Sistem", dosen: "Dewi Lestari, M.Kom.", prodi: "Sistem Informasi", tanggal: "2026-11-17", mulai: "10.00", selesai: "12.30", ruangan: "Ruang 3.05", status: "dibatalkan" },
+        { id: 7, kode: "IF208", nama: "Sistem Operasi", dosen: "Fajar Nugroho, M.Kom.", prodi: "Teknik Informatika", tanggal: "2026-11-18", mulai: "08.00", selesai: "10.30", ruangan: "Ruang 2.11", status: "aktif" },
+        { id: 8, kode: "SI303", nama: "Manajemen Proyek SI", dosen: "Prof. Bambang Suryono", prodi: "Sistem Informasi", tanggal: "2026-11-18", mulai: "13.00", selesai: "15.30", ruangan: "Ruang 1.02", status: "aktif" },
+        { id: 9, kode: "IF209", nama: "Rekayasa Perangkat Lunak", dosen: "Budi Santoso, M.Kom.", prodi: "Teknik Informatika", tanggal: "2026-11-18", mulai: "15.30", selesai: "18.00", ruangan: "Lab Komputer 3", status: "aktif" },
+        { id: 10, kode: "SI304", nama: "Data Mining", dosen: "Sari Wulandari, M.Sc.", prodi: "Sistem Informasi", tanggal: "2026-11-19", mulai: "09.00", selesai: "11.30", ruangan: "Ruang 3.12", status: "aktif" },
+        { id: 11, kode: "IF210", nama: "Kecerdasan Buatan", dosen: "Dr. Rina Kartika", prodi: "Teknik Informatika", tanggal: "2026-11-19", mulai: "13.00", selesai: "15.30", ruangan: "Ruang 2.04", status: "aktif" },
+        { id: 12, kode: "SI305", nama: "E-Commerce", dosen: "Dewi Lestari, M.Kom.", prodi: "Sistem Informasi", tanggal: "2026-11-19", mulai: "08.00", selesai: "10.30", ruangan: "Ruang 1.08", status: "aktif" },
+        { id: 13, kode: "IF211", nama: "Grafika Komputer", dosen: "Bayu Prasetyo, M.Kom.", prodi: "Teknik Informatika", tanggal: "2026-11-20", mulai: "10.00", selesai: "12.30", ruangan: "Lab Komputer 2", status: "aktif" },
+        { id: 14, kode: "SI306", nama: "Sistem Pendukung Keputusan", dosen: "Dr. Maya Silalahi", prodi: "Sistem Informasi", tanggal: "2026-11-23", mulai: "13.00", selesai: "15.30", ruangan: "Ruang 3.05", status: "aktif" },
+        { id: 15, kode: "IF212", nama: "Keamanan Informasi", dosen: "Fajar Nugroho, M.Kom.", prodi: "Teknik Informatika", tanggal: "2026-12-01", mulai: "08.00", selesai: "10.30", ruangan: "Ruang 2.11", status: "aktif" },
+        { id: 16, kode: "SI307", nama: "Tata Kelola TI", dosen: "Prof. Bambang Suryono", prodi: "Sistem Informasi", tanggal: "2026-12-02", mulai: "10.30", selesai: "13.00", ruangan: "Ruang 1.02", status: "dibatalkan" },
+      ];
+
+      const courses = schedules.map(({ kode, nama, dosen, prodi }) => ({
+        kode,
+        nama,
+        dosen,
+        prodi,
+      }));
+
+      function dateKey(date) {
+        const tahun = date.getFullYear();
+        const bulan = String(date.getMonth() + 1).padStart(2, "0");
+        const hari = String(date.getDate()).padStart(2, "0");
+        return `${tahun}-${bulan}-${hari}`;
+      }
+
+      function parseKey(key) {
+        const [tahun, bulan, hari] = key.split("-").map(Number);
+        return new Date(tahun, bulan - 1, hari);
+      }
+
+      function addDays(date, amount) {
+        return new Date(
+          date.getFullYear(),
+          date.getMonth(),
+          date.getDate() + amount,
+        );
+      }
+
+      const TODAY_KEY = dateKey(TODAY);
+
+      const state = {
+        keyword: "",
+        status: "all",
+        prodi: "all",
+        rangeStart: "",
+        rangeEnd: "",
+        cursor: new Date(TODAY.getFullYear(), TODAY.getMonth(), 1),
+        selected: TODAY_KEY,
+        mode: "create",
+        editingId: null,
+      };
+
+      let nextId = schedules.length + 1;
+      let opener = null;
+      let noticeTimer = null;
+      let formMinDate = TODAY_KEY;
+
+      const numberFormat = new Intl.NumberFormat("id-ID");
+      const monthFormat = new Intl.DateTimeFormat("id-ID", {
+        month: "long",
+        year: "numeric",
+      });
+      const fullDateFormat = new Intl.DateTimeFormat("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+      const searchInput = document.getElementById("search");
+      const filterToggle = document.getElementById("filter-toggle");
+      const filterPanel = document.getElementById("filter-panel");
+      const filterStart = document.getElementById("filter-start");
+      const filterEnd = document.getElementById("filter-end");
+      const filterStatus = document.getElementById("filter-status");
+      const filterProdi = document.getElementById("filter-prodi");
+      const filterReset = document.getElementById("filter-reset");
+      const calendarHeading = document.getElementById("calendar-heading");
+      const calendarGrid = document.getElementById("calendar-grid");
+      const dayHeading = document.getElementById("day-heading");
+      const dayCount = document.getElementById("day-count");
+      const dayList = document.getElementById("day-list");
+      const addSchedule = document.getElementById("add-schedule");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const drawer = document.getElementById("schedule-drawer");
+      const drawerTitle = document.getElementById("drawer-title");
+      const drawerDescription = document.getElementById("drawer-description");
+      const drawerClose = document.getElementById("drawer-close");
+      const form = document.getElementById("schedule-form");
+      const formCancel = document.getElementById("form-cancel");
+      const formError = document.getElementById("form-error");
+      const formKode = document.getElementById("form-kode");
+      const formDosen = document.getElementById("form-dosen");
+      const formProdi = document.getElementById("form-prodi");
+      const formTanggal = document.getElementById("form-tanggal");
+      const formMulai = document.getElementById("form-mulai");
+      const formSelesai = document.getElementById("form-selesai");
+      const formRuangan = document.getElementById("form-ruangan");
+      const statusField = document.getElementById("status-field");
+      const formStatus = document.getElementById("form-status");
+      const saveNotice = document.getElementById("save-notice");
+
+      function visibleSchedules() {
+        const keyword = state.keyword.trim().toLowerCase();
+
+        return schedules
+          .filter((jadwal) => {
+            const cocokKeyword =
+              !keyword ||
+              [jadwal.kode, jadwal.nama, jadwal.dosen, jadwal.ruangan].some(
+                (field) => field.toLowerCase().includes(keyword),
+              );
+
+            return (
+              cocokKeyword &&
+              (state.status === "all" || jadwal.status === state.status) &&
+              (state.prodi === "all" || jadwal.prodi === state.prodi) &&
+              (!state.rangeStart || jadwal.tanggal >= state.rangeStart) &&
+              (!state.rangeEnd || jadwal.tanggal <= state.rangeEnd)
+            );
+          })
+          .sort(
+            (a, b) =>
+              a.tanggal.localeCompare(b.tanggal) ||
+              a.mulai.localeCompare(b.mulai),
+          );
+      }
+
+      function schedulesForDate(date) {
+        const key = dateKey(date);
+        return visibleSchedules().filter((jadwal) => jadwal.tanggal === key);
+      }
+
+      function monthSchedules() {
+        const awalBulan = `${state.cursor.getFullYear()}-${String(state.cursor.getMonth() + 1).padStart(2, "0")}`;
+        return schedules.filter((jadwal) => jadwal.tanggal.startsWith(awalBulan));
+      }
+
+      function renderSummary() {
+        const bulanIni = monthSchedules();
+        const aktif = bulanIni.filter(
+          (jadwal) => jadwal.status === "aktif",
+        ).length;
+
+        document.getElementById("summary-total").textContent = numberFormat.format(
+          bulanIni.length,
+        );
+        document.getElementById("summary-active").textContent =
+          numberFormat.format(aktif);
+        document.getElementById("summary-cancelled").textContent =
+          numberFormat.format(bulanIni.length - aktif);
+      }
+
+      function renderCalendar() {
+        calendarHeading.textContent = monthFormat.format(state.cursor);
+
+        const tahun = state.cursor.getFullYear();
+        const bulan = state.cursor.getMonth();
+        const kosongAwal = new Date(tahun, bulan, 1).getDay();
+        const jumlahHari = new Date(tahun, bulan + 1, 0).getDate();
+        let html = "";
+
+        for (let i = 0; i < kosongAwal; i += 1) {
+          html += '<span aria-hidden="true"></span>';
+        }
+
+        for (let tanggal = 1; tanggal <= jumlahHari; tanggal += 1) {
+          const current = new Date(tahun, bulan, tanggal);
+          const key = dateKey(current);
+          const items = schedulesForDate(current);
+          const dipilih = key === state.selected;
+          const hariIni = key === TODAY_KEY;
+          const diLuarRentang =
+            (state.rangeStart && key < state.rangeStart) ||
+            (state.rangeEnd && key > state.rangeEnd);
+          const dotWarna = items.some((jadwal) => jadwal.status === "aktif")
+            ? "bg-primary"
+            : "bg-muted-foreground/50";
+          const dot = items.length
+            ? `<span class="size-1 rounded-full ${dotWarna} ${dipilih ? "!bg-primary-foreground" : ""}" aria-hidden="true"></span>`
+            : "";
+
+          html += `
+            <button
+              type="button"
+              data-date="${key}"
+              aria-pressed="${dipilih}"
+              aria-label="${fullDateFormat.format(current)}, ${items.length} jadwal"
+              ${diLuarRentang ? "disabled" : ""}
+              class="flex aspect-square min-h-10 w-full flex-col items-center justify-center gap-1 rounded-lg text-xs font-bold transition active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-35 ${dipilih ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground hover:bg-muted"} ${hariIni && !dipilih ? "ring-1 ring-primary" : ""}"
+            >
+              <span class="tabular-nums">${tanggal}</span>
+              <span class="flex h-1 items-center justify-center">${dot}</span>
+            </button>
+          `;
+        }
+
+        calendarGrid.innerHTML = html;
+      }
+
+      function renderCard(jadwal) {
+        const aktif = jadwal.status === "aktif";
+        return `
+          <article class="rounded-lg bg-card p-3 shadow-sm ring-1 ring-border">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="truncate text-sm font-bold">${jadwal.nama}</h3>
+                <p class="mt-1 truncate text-xs text-muted-foreground">${jadwal.dosen}</p>
+              </div>
+              <span class="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[10px] font-bold ${aktif ? "bg-positive-soft text-positive" : "bg-muted text-muted-foreground"}">
+                <span class="size-1.5 rounded-full bg-current"></span>
+                ${aktif ? "Aktif" : "Dibatalkan"}
+              </span>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold text-foreground/70">
+              <span class="flex items-center gap-1">
+                <re-icon icon="clock" size="12" class="stroke-2"></re-icon>
+                <span class="tabular-nums">${jadwal.mulai} – ${jadwal.selesai}</span>
+              </span>
+              <span class="flex items-center gap-1">
+                <re-icon icon="location" size="12" class="stroke-2"></re-icon>
+                ${jadwal.ruangan}
+              </span>
+              <span class="flex items-center gap-1">
+                <re-icon icon="circle-info" size="12" class="stroke-2"></re-icon>
+                ${jadwal.prodi}
+              </span>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5">
+              <span class="text-[10px] font-bold text-muted-foreground">${jadwal.kode}</span>
+              <button
+                type="button"
+                data-edit="${jadwal.id}"
+                class="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-bold text-primary transition hover:bg-primary/10 active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+              >
+                Ubah
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-3.5" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderDayList() {
+        const tanggal = parseKey(state.selected);
+        const items = schedulesForDate(tanggal);
+
+        dayHeading.textContent = `Jadwal ${fullDateFormat.format(tanggal)}`;
+        dayCount.textContent = `${numberFormat.format(items.length)} jadwal`;
+
+        if (!items.length) {
+          dayList.innerHTML = `
+            <div class="rounded-lg bg-card p-8 text-center shadow-sm ring-1 ring-border">
+              <img
+                src="${copy.notFoundImage}"
+                alt=""
+                class="mx-auto size-16 object-contain opacity-80"
+              />
+              <p class="mt-3 text-sm font-bold">${copy.emptyTitle}</p>
+              <p class="mt-1 text-xs text-muted-foreground">${copy.emptyBody}</p>
+              <button
+                type="button"
+                data-add-empty
+                class="mt-4 inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-xs font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+              >
+                Tambah Jadwal
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        dayList.innerHTML = items.map(renderCard).join("");
+      }
+
+      function render() {
+        renderSummary();
+        renderCalendar();
+        renderDayList();
+      }
+
+      function showOptions(select, items) {
+        select.innerHTML = items
+          .map((item) => `<option value="${item.value}">${item.label}</option>`)
+          .join("");
+      }
+
+      function showNotice(message) {
+        saveNotice.textContent = message;
+        saveNotice.hidden = false;
+        window.clearTimeout(noticeTimer);
+        noticeTimer = window.setTimeout(() => {
+          saveNotice.hidden = true;
+        }, 3000);
+      }
+
+      function syncDosen() {
+        const course = courses.find((item) => item.kode === formKode.value);
+        formDosen.value = course?.dosen ?? "";
+        if (course) formProdi.value = course.prodi;
+      }
+
+      function openDrawer(event, jadwal) {
+        opener = event.currentTarget;
+        state.mode = jadwal ? "update" : "create";
+        state.editingId = jadwal?.id ?? null;
+
+        if (jadwal) {
+          drawerTitle.textContent = "Ubah Jadwal";
+          drawerDescription.textContent = "Perbarui detail kelas tanpa mengubah mata kuliah.";
+          formKode.value = jadwal.kode;
+          formKode.disabled = true;
+          formMinDate =
+            jadwal.tanggal < TODAY_KEY ? jadwal.tanggal : TODAY_KEY;
+          formTanggal.min = formMinDate;
+          formTanggal.value = jadwal.tanggal;
+          formMulai.value = jadwal.mulai.replace(".", ":");
+          formSelesai.value = jadwal.selesai.replace(".", ":");
+          formRuangan.value = jadwal.ruangan;
+          statusField.hidden = false;
+          formStatus.value = jadwal.status;
+        } else {
+          drawerTitle.textContent = "Tambah Jadwal";
+          drawerDescription.textContent = "Isi detail kelas untuk menambah jadwal baru.";
+          formKode.disabled = false;
+          formKode.value = courses[0].kode;
+          formMinDate = TODAY_KEY;
+          formTanggal.min = formMinDate;
+          formTanggal.value = state.selected >= TODAY_KEY ? state.selected : TODAY_KEY;
+          formMulai.value = "";
+          formSelesai.value = "";
+          formRuangan.value = "";
+          statusField.hidden = true;
+          formStatus.value = "aktif";
+        }
+
+        syncDosen();
+        formError.hidden = true;
+        formError.textContent = "";
+        backdrop.hidden = false;
+        drawer.hidden = false;
+        document.body.style.overflow = "hidden";
+        formKode.focus();
+      }
+
+      function closeDrawer() {
+        backdrop.hidden = true;
+        drawer.hidden = true;
+        document.body.style.overflow = "";
+        opener?.focus();
+      }
+
+      function conflictFor(values) {
+        const bentrok = schedules.filter(
+          (jadwal) =>
+            jadwal.id !== state.editingId &&
+            jadwal.status === "aktif" &&
+            jadwal.tanggal === values.tanggal &&
+            values.mulai < jadwal.selesai &&
+            jadwal.mulai < values.selesai,
+        );
+
+        if (bentrok.some((jadwal) => jadwal.ruangan.toLowerCase() === values.ruangan)) {
+          return "Ruangan sudah dipakai pada waktu itu.";
+        }
+        if (bentrok.some((jadwal) => jadwal.dosen === formDosen.value)) {
+          return "Dosen sudah mengajar pada waktu itu.";
+        }
+        return null;
+      }
+
+      function applyRange() {
+        let mulai = filterStart.value;
+        let akhir = filterEnd.value;
+
+        if (mulai && akhir && mulai > akhir) {
+          [mulai, akhir] = [akhir, mulai];
+          filterStart.value = mulai;
+          filterEnd.value = akhir;
+        }
+
+        state.rangeStart = mulai;
+        state.rangeEnd = akhir;
+
+        if (mulai) {
+          const tanggal = parseKey(mulai);
+          state.cursor = new Date(
+            tanggal.getFullYear(),
+            tanggal.getMonth(),
+            1,
+          );
+          state.selected = mulai;
+        }
+
+        render();
+      }
+
+      function jumpTo(date) {
+        state.cursor = new Date(date.getFullYear(), date.getMonth(), 1);
+        state.selected = dateKey(date);
+        render();
+      }
+
+      searchInput.addEventListener("input", (event) => {
+        state.keyword = event.target.value;
+        render();
+      });
+
+      filterToggle.addEventListener("click", () => {
+        const terbuka = filterPanel.hidden;
+        filterPanel.hidden = !terbuka;
+        filterToggle.setAttribute("aria-expanded", String(terbuka));
+      });
+
+      filterStart.addEventListener("change", applyRange);
+      filterEnd.addEventListener("change", applyRange);
+
+      filterStatus.addEventListener("change", (event) => {
+        state.status = event.target.value;
+        render();
+      });
+
+      filterProdi.addEventListener("change", (event) => {
+        state.prodi = event.target.value;
+        render();
+      });
+
+      filterReset.addEventListener("click", () => {
+        state.keyword = "";
+        state.status = "all";
+        state.prodi = "all";
+        state.rangeStart = "";
+        state.rangeEnd = "";
+        searchInput.value = "";
+        filterStart.value = "";
+        filterEnd.value = "";
+        filterStatus.value = "all";
+        filterProdi.value = "all";
+        render();
+      });
+
+      calendarGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-date]");
+        if (!button || button.disabled) return;
+        state.selected = button.dataset.date;
+        renderCalendar();
+        renderDayList();
+      });
+
+      document.getElementById("prev-month").addEventListener("click", () => {
+        state.cursor = new Date(
+          state.cursor.getFullYear(),
+          state.cursor.getMonth() - 1,
+          1,
+        );
+        renderCalendar();
+        renderSummary();
+      });
+
+      document.getElementById("next-month").addEventListener("click", () => {
+        state.cursor = new Date(
+          state.cursor.getFullYear(),
+          state.cursor.getMonth() + 1,
+          1,
+        );
+        renderCalendar();
+        renderSummary();
+      });
+
+      document.getElementById("shortcut-today").addEventListener("click", () => jumpTo(TODAY));
+      document.getElementById("shortcut-tomorrow").addEventListener("click", () => jumpTo(addDays(TODAY, 1)));
+      document.getElementById("shortcut-nextweek").addEventListener("click", () => jumpTo(addDays(TODAY, 7)));
+
+      dayList.addEventListener("click", (event) => {
+        const editButton = event.target.closest("[data-edit]");
+        if (editButton) {
+          const jadwal = schedules.find(
+            (item) => item.id === Number(editButton.dataset.edit),
+          );
+          openDrawer(event, jadwal);
+          return;
+        }
+
+        if (event.target.closest("[data-add-empty]")) {
+          openDrawer(event, null);
+        }
+      });
+
+      addSchedule.addEventListener("click", (event) => openDrawer(event, null));
+      drawerClose.addEventListener("click", closeDrawer);
+      formCancel.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !drawer.hidden) closeDrawer();
+      });
+
+      formKode.addEventListener("change", syncDosen);
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const values = {
+          kode: formKode.value,
+          prodi: formProdi.value,
+          tanggal: formTanggal.value,
+          mulai: formMulai.value.replace(":", "."),
+          selesai: formSelesai.value.replace(":", "."),
+          ruangan: formRuangan.value.trim().toLowerCase(),
+          status: state.mode === "create" ? "aktif" : formStatus.value,
+        };
+
+        if (
+          !values.kode ||
+          !values.prodi ||
+          !values.tanggal ||
+          !values.mulai ||
+          !values.selesai ||
+          !values.ruangan
+        ) {
+          formError.textContent = "Lengkapi semua field sebelum menyimpan.";
+          formError.hidden = false;
+          return;
+        }
+
+        if (values.tanggal < formMinDate) {
+          formError.textContent = "Tanggal sudah terlewat.";
+          formError.hidden = false;
+          return;
+        }
+
+        if (values.selesai <= values.mulai) {
+          formError.textContent = "Jam selesai harus setelah jam mulai.";
+          formError.hidden = false;
+          return;
+        }
+
+        const conflict = conflictFor(values);
+        if (conflict) {
+          formError.textContent = conflict;
+          formError.hidden = false;
+          return;
+        }
+
+        const course = courses.find((item) => item.kode === values.kode);
+        const payload = {
+          kode: values.kode,
+          nama: course.nama,
+          dosen: course.dosen,
+          prodi: values.prodi,
+          tanggal: values.tanggal,
+          mulai: values.mulai,
+          selesai: values.selesai,
+          ruangan: values.ruangan,
+          status: values.status,
+        };
+
+        if (state.mode === "update") {
+          Object.assign(
+            schedules.find((item) => item.id === state.editingId),
+            payload,
+          );
+        } else {
+          schedules.push({ id: nextId, ...payload });
+          nextId += 1;
+        }
+
+        closeDrawer();
+        render();
+        showNotice(
+          state.mode === "update"
+            ? "Perubahan jadwal disimpan."
+            : "Jadwal ditambahkan.",
+        );
+      });
+
+      showOptions(filterStatus, copy.statuses);
+      showOptions(filterProdi, copy.programs);
+      showOptions(formProdi, copy.formPrograms);
+      showOptions(formStatus, copy.formStatuses);
+      showOptions(
+        formKode,
+        courses.map((course) => ({
+          value: course.kode,
+          label: `${course.kode} · ${course.nama}`,
+        })),
+      );
+      syncDosen();
+      render();
+    </script>
+  </body>
+</html>

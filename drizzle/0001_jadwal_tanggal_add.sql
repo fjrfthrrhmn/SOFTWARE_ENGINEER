@@ -1,0 +1,1 @@
+ALTER TABLE "jadwal_kuliah" ADD COLUMN "tanggal" date;

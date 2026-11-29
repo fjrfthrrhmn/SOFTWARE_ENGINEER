@@ -50,6 +50,7 @@
 | D-27 | 2026-11-14 | Kapan seed beralih dari scrypt ke bcryptjs? | M0, bersamaan dengan sinkronisasi seed; tidak menunggu M1 | Diputuskan |
 | D-28 | 2026-11-15 | Perlu dependency `motion` untuk splash dan onboarding? | Ya. Implementasi memakai `motion` v14 (sudah terpasang) untuk entrance, bob, dan progress bar; carousel memakai shadcn `carousel` + `embla-carousel-react`. `prefers-reduced-motion` tetap dihormati via `useReducedMotion` | Diputuskan |
 | D-29 | 2026-11-15 | Kredensial login dan isi `pengguna.email` (menggantikan Q-01, Q-10, D-17)? | Login memakai email dan password untuk semua peran; `pengguna.email` menyimpan email asli; email dibandingkan case-insensitive; NIM bukan kredensial dan tetap di `mahasiswa.nim` sebagai data profil | Diputuskan final |
+| D-30 | 2026-11-23 | Jadwal per hari berulang atau per tanggal spesifik (bug: jadwal baru muncul di semua hari yang sama)? | Per tanggal spesifik: `jadwal_kuliah.hari` diganti `tanggal` (date); jadwal hanya tampil pada tanggalnya; bentrok ruangan/dosen dicek per tanggal. Menggantikan select hari pada FR-21/FR-22 dengan input tanggal; aturan bukan Minggu tetap | Diputuskan |
 
 ---
 

@@ -26,16 +26,16 @@ export const bottomNavItems: Record<UserRole, NavItem[]> = {
   admin: [
     { label: "Beranda", href: "/dashboard", icon: Home },
     { label: "Pengguna", href: "/dashboard/users", icon: Users },
-    { label: "Jadwal Kuliah", href: "/dashboard/jadwal", icon: CalendarDays },
+    { label: "Jadwal Kuliah", href: "/dashboard/schedule", icon: CalendarDays },
   ],
   mahasiswa: [
     { label: "Beranda", href: "/dashboard", icon: Home },
-    { label: "Jadwal", href: "/dashboard/jadwal", icon: CalendarDays },
+    { label: "Jadwal", href: "/dashboard/schedule", icon: CalendarDays },
     { label: "Mata Kuliah", href: "/dashboard/mata-kuliah", icon: BookOpen },
   ],
   dosen: [
     { label: "Beranda", href: "/dashboard", icon: Home },
-    { label: "Jadwal", href: "/dashboard/jadwal", icon: CalendarDays },
+    { label: "Jadwal", href: "/dashboard/schedule", icon: CalendarDays },
     { label: "Materi", href: "/dashboard/materi", icon: Folder },
   ],
 }

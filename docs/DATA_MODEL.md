@@ -122,7 +122,7 @@ Tabel ini adalah join table antara program studi dan mata kuliah. `tahun_kurikul
 | Kolom | Tipe | Constraint |
 |---|---|---|
 | `id` | bigserial | PK |
-| `hari` | integer | not null, kode 1-6 |
+| `tanggal` | date | not null (D-30) |
 | `jam_mulai` | time | not null |
 | `jam_selesai` | time | not null |
 | `ruangan` | text | not null |
@@ -132,6 +132,8 @@ Tabel ini adalah join table antara program studi dan mata kuliah. `tahun_kurikul
 | `updated_at` | timestamptz | not null, default now |
 
 `jadwal_kuliah` tidak menyimpan `nama` (Q-06) dan `id_dosen` (Q-05). Dosen jadwal sama dengan dosen pengampu dan diturunkan melalui `kurikulum → mata_kuliah`.
+
+Jadwal bersifat per tanggal spesifik, bukan template mingguan (D-30): satu baris hanya tampil pada `tanggal`-nya. Hari diturunkan dari tanggal; tanggal jatuh Minggu ditolak di service.
 
 ### 2.9 `materi`
 
@@ -176,8 +178,8 @@ Aturan berikut berada di service layer karena melibatkan beberapa baris atau log
 | Aturan | Lokasi | Alasan |
 |---|---|---|
 | `jam_selesai > jam_mulai` | Service jadwal | Mudah berubah, pesan error spesifik |
-| Bentrok ruangan pada hari dan interval waktu | Service jadwal | Butuh query overlap |
-| Bentrok dosen pada hari dan interval waktu | Service jadwal | Butuh query overlap; dosen diambil dari `mata_kuliah` |
+| Bentrok ruangan pada tanggal dan interval waktu | Service jadwal | Butuh query overlap |
+| Bentrok dosen pada tanggal dan interval waktu | Service jadwal | Butuh query overlap; dosen diambil dari `mata_kuliah` |
 | Dosen jadwal = dosen pengampu | Service jadwal | Diturunkan melalui `kurikulum → mata_kuliah` (Q-05) |
 | Kepemilikan materi oleh dosen pengampu | Service materi | Butuh join `materi` dan `mata_kuliah` |
 | Status akun aktif saat login | Auth | Butuh cek `pengguna.status` |
@@ -210,7 +212,7 @@ Perbedaan sudah diputuskan di `docs/OPEN_QUESTIONS.md` dan wajib diikuti impleme
 - 1 dosen: Budi Santoso, M.Kom.
 - 1 mahasiswa: email `dhandy.amir@studentconnect.local`, NIM `23123456`, angkatan 2023.
 - 1 mata kuliah: COMP6047 Rekayasa Perangkat Lunak.
-- 1 kurikulum, 1 jadwal Senin 08:00-10:30 di B201, 1 materi.
+- 1 kurikulum, 1 jadwal Senin depan (dihitung saat seed) 08:00-10:30 di B201, 1 materi.
 
 `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD` wajib diisi. Seed gagal jika salah satu kosong; tidak ada password default (Q-08, Q-18).
 
