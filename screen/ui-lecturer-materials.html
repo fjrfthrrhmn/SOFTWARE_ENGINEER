@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1c9cf0" />
+    <title>StudentConnect | Materi Pembelajaran</title>
+    <link rel="icon" href="../public/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3/dist/index.global.js"></script>
+    <script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        --radius: 0.95rem;
+        --radius-sm: calc(var(--radius) * 0.6);
+        --radius-md: calc(var(--radius) * 0.8);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) * 1.4);
+        --radius-2xl: calc(var(--radius) * 1.8);
+        --radius-3xl: calc(var(--radius) * 2.2);
+        --radius-4xl: calc(var(--radius) * 2.6);
+        --color-background: oklch(1 0 0);
+        --color-foreground: oklch(0.141 0.005 285.823);
+        --color-card: oklch(1 0 0);
+        --color-card-foreground: oklch(0.141 0.005 285.823);
+        --color-primary: #1c9cf0;
+        --color-primary-foreground: oklch(0.97 0.014 254.604);
+        --color-secondary: oklch(0.967 0.001 286.375);
+        --color-secondary-foreground: oklch(0.21 0.006 285.885);
+        --color-muted: oklch(0.967 0.001 286.375);
+        --color-muted-foreground: oklch(0.552 0.016 285.938);
+        --color-accent: oklch(0.967 0.001 286.375);
+        --color-accent-foreground: oklch(0.21 0.006 285.885);
+        --color-destructive: oklch(0.577 0.245 27.325);
+        --color-border: oklch(0.92 0.004 286.32);
+        --color-ring: oklch(0.705 0.015 286.067);
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+      html {
+        -webkit-tap-highlight-color: transparent;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .paper-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+            transparent 1px
+          );
+        background-size: 26px 26px;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000 0%,
+          transparent 80%
+        );
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+      }
+      .no-scrollbar {
+        scrollbar-width: none;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .enter {
+          animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-dvh bg-background text-foreground antialiased">
+    <div
+      class="relative mx-auto flex min-h-dvh w-full max-w-[640px] flex-col bg-background sm:border-x sm:border-border"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="paper-grid absolute inset-0 opacity-50"></div>
+        <div
+          class="absolute -top-24 left-1/2 size-56 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
+        ></div>
+      </div>
+
+      <header
+        class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-background/50 px-5 py-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] backdrop-blur-md sm:px-6"
+      >
+        <a
+          href="ui-lecturer-dashboard.html"
+          aria-label="StudentConnect"
+          class="flex items-center gap-2 rounded-lg focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+        >
+          <img
+            src="../public/brand/icon.png"
+            alt=""
+            class="size-9 rounded-lg ring-1 ring-border"
+          />
+          <span class="text-sm font-extrabold tracking-tight">
+            StudentConnect
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Notifikasi"
+            class="relative flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-sm ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            <re-icon icon="bell" size="18" class="stroke-2"></re-icon>
+            <span
+              class="absolute top-2.5 right-2.5 size-2 rounded-full bg-destructive ring-2 ring-card"
+            ></span>
+          </button>
+          <button
+            type="button"
+            aria-label="Buka profil Dr. Rina"
+            class="flex size-10 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground shadow-sm ring-2 ring-card active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            RK
+          </button>
+        </div>
+      </header>
+
+      <main
+        class="relative flex flex-1 flex-col gap-5 px-5 pt-6 pb-[calc(6.5rem_+_env(safe-area-inset-bottom))] sm:px-6"
+      >
+        <section class="enter flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h1
+              class="text-[22px] leading-tight font-extrabold tracking-tight text-balance sm:text-2xl"
+            >
+              Materi Pembelajaran
+            </h1>
+            <p class="mt-1.5 max-w-[32ch] text-sm leading-6 text-muted-foreground">
+              Materi yang kamu bagikan untuk setiap mata kuliah.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="open-add"
+            aria-label="Tambah materi"
+            class="mt-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3 text-xs font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+          >
+            <re-icon icon="plus" size="14" class="stroke-2"></re-icon>
+            Tambah
+          </button>
+        </section>
+
+        <section aria-labelledby="courses-heading">
+          <h2 id="courses-heading" class="sr-only">Pilih mata kuliah</h2>
+          <div
+            id="course-chips"
+            class="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 py-1"
+          ></div>
+
+          <p id="material-count" class="mt-2 text-[11px] font-semibold text-muted-foreground"></p>
+        </section>
+
+        <section aria-labelledby="materials-heading" class="flex-1">
+          <h2 id="materials-heading" class="sr-only">Daftar materi</h2>
+          <ul id="material-list" class="space-y-2"></ul>
+
+          <div
+            id="empty-state"
+            hidden
+            class="flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-card/70 px-6 py-10 text-center"
+          >
+            <img
+              src="../public/brand/data-not-found.png"
+              alt=""
+              class="size-24 object-contain"
+            />
+            <p class="text-sm font-bold">Materi pembelajaran belum tersedia.</p>
+            <p class="max-w-[32ch] text-xs leading-5 text-muted-foreground">
+              Belum ada materi untuk mata kuliah ini. Tambahkan materi pertama
+              lewat tombol Tambah materi.
+            </p>
+            <button
+              type="button"
+              data-add-empty
+              class="mt-2 inline-flex h-9 items-center justify-center rounded-xl bg-primary px-4 text-xs font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+            >
+              Tambah materi
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <nav
+        aria-label="Navigasi utama"
+        class="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-[52px] w-fit items-center gap-1 rounded-full border border-border bg-card p-2 shadow-xl"
+      >
+        <a
+          href="ui-lecturer-dashboard.html"
+          aria-label="Beranda"
+          class="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="home" size="20" class="stroke-2"></re-icon>
+        </a>
+        <a
+          href="ui-lecturer-schedule.html"
+          aria-label="Jadwal"
+          class="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="calendar-days" size="20" class="stroke-2"></re-icon>
+        </a>
+        <a
+          href="ui-lecturer-materials.html"
+          aria-current="page"
+          class="flex h-10 items-center gap-2 rounded-full bg-primary/10 px-3 text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="folder" size="20" class="stroke-2"></re-icon>
+          <span class="text-sm font-semibold">Materi</span>
+        </a>
+      </nav>
+    </div>
+
+    <div
+      id="detail-backdrop"
+      hidden
+      class="fixed inset-0 z-40 bg-foreground/30 backdrop-blur-[2px]"
+    ></div>
+    <section
+      id="detail-sheet"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-title"
+      class="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[85dvh] w-full max-w-[640px] overflow-y-auto rounded-t-3xl border border-b-0 border-border bg-background px-5 pt-2 pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] shadow-2xl"
+    >
+      <div class="mx-auto h-1 w-10 rounded-full bg-border"></div>
+
+      <div class="mt-4 flex items-start justify-between gap-3">
+        <p id="detail-course" class="text-[11px] font-bold text-primary"></p>
+        <button
+          type="button"
+          id="detail-close"
+          aria-label="Tutup detail materi"
+          class="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="x" size="18" class="stroke-2"></re-icon>
+        </button>
+      </div>
+
+      <div class="mt-3 flex items-center gap-3 rounded-2xl bg-muted/60 p-3">
+        <img
+          id="detail-icon"
+          src="../public/brand/pdf.png"
+          alt=""
+          class="size-11 shrink-0 object-contain"
+        />
+        <div class="min-w-0">
+          <h2 id="detail-title" class="text-base leading-snug font-extrabold"></h2>
+          <p
+            id="detail-file-meta"
+            class="mt-1 truncate text-[11px] font-semibold text-muted-foreground"
+          ></p>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-border p-3">
+        <h3 class="text-xs font-bold">Deskripsi</h3>
+        <p
+          id="detail-description"
+          class="mt-1 text-sm leading-6 text-muted-foreground"
+        ></p>
+      </div>
+
+      <a
+        id="detail-file"
+        href="#"
+        class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-primary to-sky-700 text-sm font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+      >
+        <re-icon icon="arrow-up-right" size="16" class="stroke-2"></re-icon>
+        Buka file materi
+      </a>
+    </section>
+
+    <div
+      id="add-backdrop"
+      hidden
+      class="fixed inset-0 z-40 bg-foreground/30 backdrop-blur-[2px]"
+    ></div>
+    <section
+      id="add-sheet"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-title"
+      class="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92dvh] w-full max-w-[640px] overflow-y-auto rounded-t-3xl border border-b-0 border-border bg-background px-5 pt-2 pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] shadow-2xl"
+    >
+      <div class="mx-auto h-1 w-10 rounded-full bg-border"></div>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <h2 id="add-title" class="text-base font-extrabold tracking-tight">
+          Tambah materi
+        </h2>
+        <button
+          type="button"
+          id="add-close"
+          aria-label="Tutup form materi"
+          class="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="x" size="18" class="stroke-2"></re-icon>
+        </button>
+      </div>
+
+      <form id="material-form" class="mt-4 space-y-4" novalidate>
+        <div>
+          <p class="text-xs font-bold">Mata kuliah</p>
+          <div
+            id="form-course-label"
+            class="mt-1.5 flex h-11 items-center rounded-xl border border-border bg-muted/50 px-3 text-sm font-medium"
+          >
+            Pilih mata kuliah lewat filter halaman.
+          </div>
+          <p class="mt-1 text-[11px] leading-4 text-muted-foreground">
+            Materi otomatis masuk ke mata kuliah yang Anda ampu.
+          </p>
+        </div>
+
+        <div>
+          <label for="field-title" class="text-xs font-bold">Judul materi</label>
+          <input
+            id="field-title"
+            type="text"
+            placeholder="Contoh: Modul 5: Pemodelan Relasi"
+            class="mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-medium outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+          />
+          <p
+            data-error-for="field-title"
+            class="mt-1 hidden text-[11px] font-semibold text-destructive"
+          >
+            Judul materi wajib diisi.
+          </p>
+        </div>
+
+        <div>
+          <label for="field-description" class="text-xs font-bold">Deskripsi</label>
+          <textarea
+            id="field-description"
+            rows="3"
+            placeholder="Jelaskan isi materi secara singkat."
+            class="mt-1.5 min-h-24 w-full resize-y rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-medium outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+          ></textarea>
+          <p
+            data-error-for="field-description"
+            class="mt-1 hidden text-[11px] font-semibold text-destructive"
+          >
+            Deskripsi materi wajib diisi.
+          </p>
+        </div>
+
+        <div>
+          <label for="field-file" class="text-xs font-bold">File/URL materi</label>
+          <input
+            id="field-file"
+            type="url"
+            placeholder="https://univ.ac.id/materi/modul.pdf"
+            class="mt-1.5 h-11 w-full rounded-xl border border-border bg-card px-3 text-sm font-medium outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+          />
+          <p class="mt-1 text-[11px] leading-4 text-muted-foreground">
+            Tempel tautan file materi (PDF, PPT, DOC, atau MP4).
+          </p>
+          <p
+            data-error-for="field-file"
+            class="mt-1 hidden text-[11px] font-semibold text-destructive"
+          >
+            File/URL materi wajib diisi.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            id="add-cancel"
+            class="flex h-11 items-center justify-center rounded-2xl border border-border bg-card text-sm font-bold text-foreground active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="flex h-11 items-center justify-center rounded-2xl bg-linear-to-b from-primary to-sky-700 text-sm font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+          >
+            Simpan materi
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      hidden
+      class="fixed inset-x-4 top-[calc(1rem_+_env(safe-area-inset-top))] z-[60] mx-auto flex max-w-[560px] items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 shadow-lg"
+    >
+      <re-icon icon="check-circle" size="18" class="stroke-2"></re-icon>
+      Materi pembelajaran berhasil ditambahkan.
+    </div>
+
+    <script>
+      const courses = [
+        { id: "basis-data", nama: "Basis Data" },
+        { id: "pemrograman-web", nama: "Pemrograman Web" },
+        { id: "algoritma", nama: "Algoritma & Struktur Data" },
+        { id: "jaringan", nama: "Jaringan Komputer" },
+      ];
+
+      const materials = [
+        {
+          id: 1,
+          course: "basis-data",
+          judul: "Modul 4: Normalisasi",
+          deskripsi:
+            "Normalisasi 1NF hingga 3NF dengan contoh tabel nilai mahasiswa.",
+          tipe: "pdf",
+          ukuran: "2,4 MB",
+          tanggal: "2026-09-25",
+          file: "https://univ.ac.id/materi/basis-data/modul-4-normalisasi.pdf",
+        },
+        {
+          id: 2,
+          course: "basis-data",
+          judul: "Modul 5: Pemodelan Relasi",
+          deskripsi:
+            "Relasi antar tabel, kunci asing, dan latihan merancang skema.",
+          tipe: "ppt",
+          ukuran: "5,1 MB",
+          tanggal: "2026-10-02",
+          file: "https://univ.ac.id/materi/basis-data/modul-5-relasi.pptx",
+        },
+        {
+          id: 3,
+          course: "pemrograman-web",
+          judul: "Panduan React Hooks",
+          deskripsi:
+            "useState, useEffect, dan pola pemisahan logika pada komponen.",
+          tipe: "ppt",
+          ukuran: "3,8 MB",
+          tanggal: "2026-10-18",
+          file: "https://univ.ac.id/materi/pemrograman-web/react-hooks.pptx",
+        },
+        {
+          id: 4,
+          course: "algoritma",
+          judul: "Tugas 3: Algoritma Sorting",
+          deskripsi: "Instruksi dan rubrik penilaian tugas sorting.",
+          tipe: "doc",
+          ukuran: "320 KB",
+          tanggal: "2026-11-02",
+          file: "https://univ.ac.id/materi/algoritma/tugas-3-sorting.docx",
+        },
+        {
+          id: 5,
+          course: "jaringan",
+          judul: "Rekaman Kuliah 7",
+          deskripsi: "Rekaman sesi praktik konfigurasi jaringan lokal.",
+          tipe: "mp4",
+          ukuran: "94 MB",
+          tanggal: "2026-11-10",
+          file: "https://univ.ac.id/materi/jaringan/kuliah-7.mp4",
+        },
+      ];
+
+      const icons = {
+        pdf: "../public/brand/pdf.png",
+        ppt: "../public/brand/ppt.png",
+        doc: "../public/brand/doc.png",
+        mp4: "../public/brand/mp4.png",
+      };
+
+      const chips = document.getElementById("course-chips");
+      const list = document.getElementById("material-list");
+      const count = document.getElementById("material-count");
+      const emptyState = document.getElementById("empty-state");
+
+      const detailSheet = document.getElementById("detail-sheet");
+      const detailBackdrop = document.getElementById("detail-backdrop");
+      const addSheet = document.getElementById("add-sheet");
+      const addBackdrop = document.getElementById("add-backdrop");
+      const form = document.getElementById("material-form");
+      const toast = document.getElementById("toast");
+
+      const dateFormat = new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+      let activeCourse = "all";
+      let lastTrigger = null;
+      let toastTimer = null;
+
+      function courseName(id) {
+        return courses.find((course) => course.id === id)?.nama ?? "";
+      }
+
+      function renderChips() {
+        const options = [{ id: "all", nama: "Semua" }, ...courses];
+
+        chips.innerHTML = options
+          .map((option) => {
+            const active = option.id === activeCourse;
+            return `
+              <button
+                type="button"
+                aria-pressed="${active}"
+                data-course="${option.id}"
+                class="h-8 shrink-0 rounded-full border px-3 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 ${
+                  active
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-border bg-card text-foreground hover:bg-muted"
+                }"
+              >
+                ${option.nama}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      function renderList() {
+        const items = materials.filter(
+          (item) => activeCourse === "all" || item.course === activeCourse,
+        );
+
+        count.textContent =
+          activeCourse === "all"
+            ? `${items.length} materi di ${courses.length} mata kuliah`
+            : `${items.length} materi di ${courseName(activeCourse)}`;
+
+        emptyState.hidden = items.length > 0;
+        list.hidden = items.length === 0;
+
+        list.innerHTML = items
+          .map(
+            (item) => `
+              <li>
+                <button
+                  type="button"
+                  data-material="${item.id}"
+                  class="group flex w-full items-center gap-3 rounded-lg bg-card p-3 text-left shadow-sm ring-1 ring-border transition hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+                >
+                  <img
+                    src="${icons[item.tipe]}"
+                    alt=""
+                    class="size-10 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-bold">${item.judul}</span>
+                    <span class="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                      <span class="truncate">${courseName(item.course)}</span>
+                      <span aria-hidden="true" class="size-1 shrink-0 rounded-full bg-border"></span>
+                      <span class="shrink-0 tabular-nums">${dateFormat.format(new Date(`${item.tanggal}T00:00:00`))}</span>
+                    </span>
+                  </span>
+                  <re-icon icon="chevron-right" size="16" class="shrink-0 text-muted-foreground"></re-icon>
+                </button>
+              </li>
+            `,
+          )
+          .join("");
+      }
+
+      function showDetail(id) {
+        const item = materials.find((material) => material.id === id);
+        if (!item) return;
+
+        document.getElementById("detail-course").textContent =
+          `${courseName(item.course)} · ${item.tipe.toUpperCase()}`;
+        document.getElementById("detail-icon").src = icons[item.tipe];
+        document.getElementById("detail-icon").alt = item.tipe.toUpperCase();
+        document.getElementById("detail-title").textContent = item.judul;
+        document.getElementById("detail-file-meta").textContent =
+          `${item.tipe.toUpperCase()} · ${item.ukuran} · ${dateFormat.format(new Date(`${item.tanggal}T00:00:00`))}`;
+        document.getElementById("detail-description").textContent =
+          item.deskripsi;
+        document.getElementById("detail-file").href = item.file;
+
+        detailSheet.hidden = false;
+        detailBackdrop.hidden = false;
+        document.body.classList.add("overflow-hidden");
+        document.getElementById("detail-close").focus();
+      }
+
+      function openAdd() {
+        addSheet.hidden = false;
+        addBackdrop.hidden = false;
+        document.body.classList.add("overflow-hidden");
+        document.getElementById("form-course-label").textContent =
+          activeCourse === "all"
+            ? "Pilih mata kuliah lewat filter halaman."
+            : courseName(activeCourse);
+        document.getElementById("field-title").focus();
+      }
+
+      function closeSheets() {
+        detailSheet.hidden = true;
+        detailBackdrop.hidden = true;
+        addSheet.hidden = true;
+        addBackdrop.hidden = true;
+        document.body.classList.remove("overflow-hidden");
+        lastTrigger?.focus();
+      }
+
+      function showToast() {
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 4000);
+      }
+
+      function setError(field, visible) {
+        const message = document.querySelector(`[data-error-for="${field.id}"]`);
+        if (!message) return;
+        message.classList.toggle("hidden", !visible);
+        field.setAttribute("aria-invalid", visible ? "true" : "false");
+      }
+
+      chips.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-course]");
+        if (!button) return;
+        activeCourse = button.dataset.course;
+        renderChips();
+        renderList();
+      });
+
+      list.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-material]");
+        if (!button) return;
+        lastTrigger = button;
+        showDetail(Number(button.dataset.material));
+      });
+
+      emptyState.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-add-empty]")) return;
+        lastTrigger = event.target.closest("[data-add-empty]");
+        openAdd();
+      });
+
+      document.getElementById("open-add").addEventListener("click", (event) => {
+        lastTrigger = event.currentTarget;
+        openAdd();
+      });
+
+      document.getElementById("add-close").addEventListener("click", closeSheets);
+      document.getElementById("add-cancel").addEventListener("click", closeSheets);
+      document.getElementById("detail-close").addEventListener("click", closeSheets);
+      detailBackdrop.addEventListener("click", closeSheets);
+      addBackdrop.addEventListener("click", closeSheets);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (detailSheet.hidden && addSheet.hidden) return;
+        closeSheets();
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const fields = [
+          document.getElementById("field-title"),
+          document.getElementById("field-description"),
+          document.getElementById("field-file"),
+        ];
+        const firstInvalid = fields.find((field) => !field.value.trim());
+
+        fields.forEach((field) => setError(field, !field.value.trim()));
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        form.reset();
+        closeSheets();
+        showToast();
+      });
+
+      form.addEventListener("input", (event) => {
+        if (event.target.value.trim()) setError(event.target, false);
+      });
+
+      renderChips();
+      renderList();
+    </script>
+  </body>
+</html>

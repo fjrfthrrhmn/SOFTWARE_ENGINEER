@@ -9,6 +9,7 @@ import {
 } from "date-fns"
 import { id as idLocale } from "date-fns/locale/id"
 import type {
+  ScheduleDisplayStatus,
   ScheduleFilters,
   ScheduleListItem,
   ScheduleOccurrence,
@@ -96,11 +97,13 @@ export function calendarCells(monthKey: string) {
 export function filterSchedules(
   data: ScheduleListItem[],
   filters: ScheduleFilters,
+  now = new Date(),
 ): ScheduleListItem[] {
   const query = filters.q.trim().slice(0, MAX_QUERY_LENGTH).toLocaleLowerCase("id")
 
   return data.filter((item) => {
-    if (filters.status !== "all" && item.status !== filters.status) return false
+    const displayStatus = scheduleDisplayStatus(item, now)
+    if (filters.status !== "all" && displayStatus !== filters.status) return false
     if (filters.prodi !== "all" && String(item.programStudiId) !== filters.prodi) {
       return false
     }
@@ -112,7 +115,7 @@ export function filterSchedules(
       item.dosenNama,
       item.programStudiNama,
       item.ruangan,
-      item.status,
+      displayStatus,
     ].some((value) => value.toLocaleLowerCase("id").includes(query))
   })
 }
@@ -147,10 +150,11 @@ export function occurrencesForDate(
   data: ScheduleListItem[],
   filters: ScheduleFilters,
   dateKey: string,
+  now = new Date(),
 ): ScheduleOccurrence[] {
   if (!parseDateKey(dateKey)) return []
 
-  return filterSchedules(data, filters)
+  return filterSchedules(data, filters, now)
     .filter((item) => item.tanggal === dateKey)
     .sort((a, b) => a.jamMulai.localeCompare(b.jamMulai) || a.id - b.id)
 }
@@ -159,24 +163,65 @@ export function occurrencesForMonth(
   data: ScheduleListItem[],
   filters: ScheduleFilters,
   monthKey: string,
+  now = new Date(),
 ): ScheduleOccurrence[] {
   return buildOccurrences(
-    filterSchedules(data, filters),
+    filterSchedules(data, filters, now),
     monthKey,
     filters.from,
     filters.to,
   )
 }
 
-export function monthSummary(data: ScheduleListItem[], monthKey: string) {
+export function monthSummary(
+  data: ScheduleListItem[],
+  monthKey: string,
+  now = new Date(),
+) {
   const occurrences = buildOccurrences(data, monthKey, "", "")
-  const active = occurrences.filter((item) => item.status === "aktif").length
+  let active = 0
+  let completed = 0
+  let cancelled = 0
+
+  for (const item of occurrences) {
+    const status = scheduleDisplayStatus(item, now)
+    if (status === "aktif") active += 1
+    if (status === "selesai") completed += 1
+    if (status === "dibatalkan") cancelled += 1
+  }
 
   return {
     total: occurrences.length,
     active,
-    cancelled: occurrences.length - active,
+    completed,
+    cancelled,
   }
+}
+
+function pad(value: number) {
+  return String(value).padStart(2, "0")
+}
+
+function nowParts(date: Date) {
+  return {
+    date: `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`,
+    time: `${pad(date.getHours())}:${pad(date.getMinutes())}`,
+  }
+}
+
+export function scheduleDisplayStatus(
+  item: Pick<ScheduleListItem, "status" | "tanggal" | "jamSelesai">,
+  now = new Date(),
+): ScheduleDisplayStatus {
+  if (item.status === "dibatalkan") return "dibatalkan"
+
+  const current = nowParts(now)
+  if (item.tanggal < current.date) return "selesai"
+  if (item.tanggal === current.date && item.jamSelesai <= current.time) {
+    return "selesai"
+  }
+
+  return "aktif"
 }
 
 export function isDateDisabled(

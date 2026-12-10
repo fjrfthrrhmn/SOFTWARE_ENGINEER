@@ -104,6 +104,7 @@ export const kurikulum = pgTable(
       .notNull()
       .references(() => mataKuliah.id),
     tahunKurikulum: text("tahun_kurikulum").notNull(),
+    semester: integer("semester").notNull(),
     ...timestamps(),
   },
   (table) => [
@@ -136,8 +137,5 @@ export const materi = pgTable("materi", {
   idMataKuliah: bigint("id_mata_kuliah", { mode: "number" })
     .notNull()
     .references(() => mataKuliah.id),
-  idDosen: bigint("id_dosen", { mode: "number" })
-    .notNull()
-    .references(() => dosen.id),
   ...timestamps(),
 });

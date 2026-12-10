@@ -88,6 +88,7 @@ Memudahkan dosen untuk menambahkan materi pembelajaran agar dapat tersedia pada 
 | --- | ------------------------------------------------------------------------------ |
 | 1   | Dosen harus login terlebih dahulu untuk menambahkan materi.                    |
 | 2   | Dosen hanya dapat menambahkan materi pada mata kuliah yang diampunya.          |
+| 2a  | Form tambah materi tidak menyediakan pemilih mata kuliah; target mengikuti filter mata kuliah aktif. |
 | 3   | Data materi wajib diisi sesuai dengan ketentuan yang berlaku.                  |
 | 4   | System harus memvalidasi data sebelum materi disimpan.                         |
 | 5   | Materi hanya disimpan jika data yang dimasukkan valid.                         |
@@ -101,7 +102,7 @@ Memudahkan dosen untuk menambahkan materi pembelajaran agar dapat tersedia pada 
 
 | Field            | Tipe | Wajib | Keterangan                               | Contoh                 |
 | ---------------- | ---- | ----- | ---------------------------------------- | ---------------------- |
-| Mata Kuliah      | Text | Ya    | Mata kuliah yang akan ditambahkan materi | Pemrograman Dasar      |
+| Mata Kuliah      | Teks | Ya    | Dipilih lewat filter halaman, bukan input form; harus mata kuliah yang diampu | Pemrograman Dasar      |
 | Judul Materi     | Text | Ya    | Nama atau judul materi pembelajaran      | Struktur Data          |
 | Deskripsi Materi | Text | Ya    | Penjelasan mengenai materi pembelajaran  | Pengenalan Linked List |
 | File/URL Materi  | Text | Ya    | URL file materi pembelajaran (fileUrl)   | https://univ.ac.id/materi/modul.pdf |
@@ -111,7 +112,7 @@ Memudahkan dosen untuk menambahkan materi pembelajaran agar dapat tersedia pada 
 | Field            | Aturan                                                    | Pesan Error                      |
 | ---------------- | --------------------------------------------------------- | -------------------------------- |
 | Sesi Login       | Dosen harus sudah login                                   | Silakan login terlebih dahulu.   |
-| Mata Kuliah      | Mata kuliah harus merupakan mata kuliah yang diampu dosen | Mata kuliah tidak dapat dipilih. |
+| Mata Kuliah      | Mata kuliah aktif harus diampu dosen; form tidak menyediakan pemilih mata kuliah | Mata kuliah tidak dapat dipilih. |
 | Judul Materi     | Judul materi wajib diisi                                  | Judul materi wajib diisi.        |
 | File/URL Materi  | File/URL materi wajib diisi                               | File/URL materi wajib diisi.     |
 | Deskripsi Materi | Deskripsi materi wajib diisi                              | Deskripsi materi wajib diisi.    |

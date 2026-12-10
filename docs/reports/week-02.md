@@ -20,19 +20,16 @@ Prototype statis halaman jadwal tersedia sebagai acuan tampilan kalender, shortc
 2. **Fitur kelola jadwal kuliah.**
 Halaman `/dashboard/schedule` tersedia untuk admin, dosen, dan mahasiswa dengan tampilan kalender, ringkasan, daftar jadwal per tanggal, pencarian, filter status/prodi/rentang tanggal, serta aksi tambah, ubah, dan batalkan jadwal untuk admin. Referensi: `src/app/(root)/(app)/dashboard/schedule/page.tsx`, `src/modules/schedules/`.
 
-3. **Penyesuaian model data jadwal.**
-Jadwal disimpan per tanggal spesifik, bukan hari berulang. Perubahan ini tercermin pada schema, seed, dan migrasi database. Referensi: `src/db/schema.ts`, `src/db/seed.ts`, `drizzle/0001_jadwal_tanggal_add.sql`, `drizzle/0002_jadwal_tanggal_final.sql`.
-
-4. **Dokumentasi aturan jadwal.**
+3. **Dokumentasi aturan jadwal.**
 Model data, batas modul, dan keputusan proyek diperbarui untuk mencatat penggunaan tanggal spesifik serta validasi bentrok ruangan dan dosen. Referensi: `docs/DATA_MODEL.md`, `docs/MODULES.md`, `docs/OPEN_QUESTIONS.md`.
 
-5. **Pengujian end-to-end jadwal.**
+4. **Pengujian end-to-end jadwal.**
 Skenario pengujian untuk kalender, ringkasan, pencarian dan filter, pembuatan jadwal, penolakan bentrok, tampilan per tanggal, perubahan, pembatalan, dan pembatasan akses non-admin tersedia. Referensi: `tests/schedule.e2e.ts`, `docs/E2E.md`.
 
-6. **Skrip reset database.**
+5. **Skrip reset database.**
 Perintah reset database tersedia untuk mengembalikan skema dan data awal setelah migrasi serta seed. Referensi: `src/db/reset.ts`, `package.json`.
 
-7. **Sistem dokumentasi laporan mingguan.**
+6. **Sistem dokumentasi laporan mingguan.**
 Panduan pembuatan laporan dan laporan Week 01 tersedia sebagai dasar pelaporan progres yang dibuat sesuai permintaan. Referensi: `docs/reports/README.md`, `docs/reports/week-01.md`.
 
 ## 4. Kesimpulan

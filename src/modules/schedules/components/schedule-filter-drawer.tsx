@@ -102,6 +102,7 @@ export function ScheduleFilterDrawer({
                 <SelectContent>
                   <SelectItem value="all">Semua status</SelectItem>
                   <SelectItem value="aktif">Aktif</SelectItem>
+                  <SelectItem value="selesai">Selesai</SelectItem>
                   <SelectItem value="dibatalkan">Dibatalkan</SelectItem>
                 </SelectContent>
               </Select>

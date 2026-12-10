@@ -1,10 +1,11 @@
-import { asc, eq, sql } from "drizzle-orm"
+import { asc, count, eq, sql } from "drizzle-orm"
 import { db } from "@/db"
 import { admin, dosen, mahasiswa, pengguna, programStudi } from "@/db/schema"
 import type {
   StudyProgramOption,
   User,
   UserListItem,
+  UserRoleCounts,
   UserRoleInput,
   UserStatus,
   UserWithProfile,
@@ -146,6 +147,19 @@ export async function listUsers(): Promise<UserListItem[]> {
       idProgramStudi: null,
     }
   })
+}
+
+export async function countUsersByRole(): Promise<UserRoleCounts> {
+  const rows = await db
+    .select({ role: pengguna.role, total: count() })
+    .from(pengguna)
+    .groupBy(pengguna.role)
+
+  const counts: UserRoleCounts = { mahasiswa: 0, dosen: 0, admin: 0 }
+
+  for (const row of rows) counts[row.role] = Number(row.total)
+
+  return counts
 }
 
 type CreateUserRecord =

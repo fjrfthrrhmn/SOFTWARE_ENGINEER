@@ -57,3 +57,4 @@ node_modules/
 .cursor/
 .codex/
 resources/
+.vercel

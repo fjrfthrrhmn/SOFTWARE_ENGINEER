@@ -53,6 +53,7 @@ type UserFormDrawerProps = {
   studyPrograms: StudyProgramOption[]
   open: boolean
   onOpenChange: (open: boolean) => void
+  onSuccess?: () => void
 }
 
 const emptyValues: FormValues = {
@@ -108,6 +109,7 @@ export function UserFormDrawer({
   studyPrograms,
   open,
   onOpenChange,
+  onSuccess,
 }: UserFormDrawerProps) {
   const schema = mode === "create" ? createUserSchema : updateUserSchema
   const form = useForm({
@@ -157,6 +159,7 @@ export function UserFormDrawer({
 
       form.reset({ ...emptyValues })
       onOpenChange(false)
+      onSuccess?.()
     },
   })
 

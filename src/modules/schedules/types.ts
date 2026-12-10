@@ -1,6 +1,7 @@
 import type { UserRole } from "@/modules/users/types"
 
 export type ScheduleStatus = "aktif" | "dibatalkan"
+export type ScheduleDisplayStatus = ScheduleStatus | "selesai"
 
 export type ScheduleActor = {
   role: UserRole
@@ -35,6 +36,7 @@ export type CurriculumOption = {
   namaMataKuliah: string
   sks: number
   tahunKurikulum: string
+  semester: number
   programStudiId: number
   programStudiNama: string
   dosenId: number
@@ -48,7 +50,7 @@ export type StudyProgramOption = {
 
 export type ScheduleFilters = {
   q: string
-  status: ScheduleStatus | "all"
+  status: ScheduleDisplayStatus | "all"
   prodi: string
   from: string
   to: string

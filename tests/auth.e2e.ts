@@ -20,7 +20,14 @@ test("mahasiswa can sign in, sees dashboard, and can sign out", async ({
 
   await app.open("/dashboard")
   await expect(browser).toHaveURL("/dashboard")
-  await expect(screen.getByText("Sepertinya ada kendala")).toBeVisible()
+  await expect(screen.getByText(/Selamat .*, Mahasiswa/)).toBeVisible()
+  await expect(
+    screen.getByRole("heading", "Jadwal terdekat"),
+  ).toBeVisible()
+  await expect(
+    screen.getByRole("heading", "Rak materi kuliahmu"),
+  ).toBeVisible()
+  await expect(screen.getByRole("heading", "Materi terbaru")).toBeVisible()
 
   await screen.getByRole("button", "Buka profil pengguna").click()
   await screen.getByRole("button", "Keluar").click()

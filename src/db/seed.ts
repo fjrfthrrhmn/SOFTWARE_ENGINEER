@@ -117,6 +117,7 @@ async function main() {
       idProgramStudi: prodi.id,
       idMataKuliah: mataKuliahRow.id,
       tahunKurikulum: "2024/2025",
+      semester: 1,
     })
     .returning({ id: kurikulum.id });
 
@@ -138,7 +139,6 @@ async function main() {
     deskripsi: "Materi pertemuan pertama.",
     fileUrl: "https://example.com/materi/rpl-01.pdf",
     idMataKuliah: mataKuliahRow.id,
-    idDosen: dosenRow.id,
   });
 
   console.log("Seed selesai.");

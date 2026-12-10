@@ -3,6 +3,8 @@ import { redirect } from "next/navigation"
 import { requireRole } from "@/lib/auth"
 import { DashboardShell } from "@/modules/dashboard/components/dashboard-shell"
 import { SchedulesPage } from "@/modules/schedules/components/schedules-page"
+import { StudentSchedulePage } from "@/modules/schedules/components/student-schedule/student-schedule-page"
+import { LecturerSchedulePage } from "@/modules/schedules/components/lecturer-schedule/lecturer-schedule-page"
 import {
   listCurriculumOptions,
   listSchedules,
@@ -13,7 +15,7 @@ import { getUserProfile } from "@/modules/users/repository"
 import type { UserWithProfile } from "@/modules/users/types"
 
 export const metadata: Metadata = {
-  title: "StudentConnect | Kelola Jadwal",
+  title: "StudentConnect | Jadwal",
 }
 
 function actorFromUser(user: UserWithProfile): ScheduleActor {
@@ -45,12 +47,18 @@ export default async function JadwalPage() {
 
   return (
     <DashboardShell user={user}>
-      <SchedulesPage
-        data={schedules}
-        curriculumOptions={curriculumOptions}
-        studyPrograms={studyPrograms}
-        canManage={user.role === "admin"}
-      />
+      {user.role === "mahasiswa" ? (
+        <StudentSchedulePage schedules={schedules} />
+      ) : user.role === "dosen" ? (
+        <LecturerSchedulePage schedules={schedules} />
+      ) : (
+        <SchedulesPage
+          data={schedules}
+          curriculumOptions={curriculumOptions}
+          studyPrograms={studyPrograms}
+          canManage
+        />
+      )}
     </DashboardShell>
   )
 }

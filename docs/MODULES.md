@@ -104,8 +104,8 @@ Alur pemanggilan: `page.tsx` → `actions.ts` → `service.ts` → `repository.t
 
 ### 4. Modul Materials (`src/modules/materials`)
 
-- **Deskripsi:** Menampilkan daftar dan detail materi sesuai hak akses, serta menyediakan CRUD materi bagi dosen pengampu. File dapat berupa URL eksternal atau URL Vercel Blob.
-- **Entity:** `materi`, `mata_kuliah`, `kurikulum`, `dosen` (baca).
+- **Deskripsi:** Menampilkan daftar dan detail materi sesuai hak akses, serta menyediakan CRUD materi bagi dosen pengampu. File dapat berupa URL eksternal atau file Vercel Blob private.
+- **Entity:** `materi`, `mata_kuliah`, `kurikulum`.
 - **FR terkait:** FR-4, FR-5, FR-9, FR-10, FR-11, FR-12, FR-13.
 - **Antarmuka Publik / Layanan Utama:**
   - `listMaterials(actor, courseId?)`: Daftar materi sesuai peran dan filter mata kuliah.
@@ -114,12 +114,15 @@ Alur pemanggilan: `page.tsx` → `actions.ts` → `service.ts` → `repository.t
   - `updateMaterial(id, input)`: Mengubah materi milik dosen.
   - `deleteMaterial(id)`: Hard delete setelah konfirmasi.
   - `assertMaterialAccess(actor, material)`: Fungsi internal untuk memeriksa kepemilikan dan visibilitas.
+  - `GET /api/materials/[materiId]/file`: Route handler yang memeriksa session dan kepemilikan, lalu mengalirkan file Blob private.
 - **Aturan Bisnis:**
   - Dosen hanya mengelola materi pada mata kuliah yang diampu.
   - Mahasiswa hanya melihat materi pada mata kuliah di kurikulum program studinya.
-  - `fileUrl` mendukung URL eksternal dan URL Vercel Blob (Q-03, Q-11, Q-14).
+  - `fileUrl` mendukung URL eksternal dan URL Vercel Blob private (Q-03, Q-11, Q-14).
+  - URL Blob tidak dibuka langsung; file diakses lewat route handler ber-otorisasi.
   - Upload dan validasi file dilakukan di server action.
-  - `materi.id_dosen` dan `materi.id_mata_kuliah` harus konsisten dengan dosen pengampu.
+  - Kepemilikan materi diturunkan dari `mata_kuliah.id_dosen`; `materi` tidak menyimpan `id_dosen`.
+  - Form materi tidak memilih mata kuliah; target diambil dari mata kuliah aktif di halaman dan divalidasi ulang di server.
   - Hapus materi adalah hard delete; konfirmasi wajib.
   - File di storage tidak otomatis terhapus sampai aturan retensi ditentukan.
 - **Ketergantungan (Dependencies):**
@@ -156,13 +159,12 @@ ProgramStudi 1---* Kurikulum *---1 MataKuliah
                                      * Materi
                                      |
 Dosen 1---* MataKuliah
-Dosen 1---* Materi
 Kurikulum 1---* JadwalKuliah
 ```
 
 Aturan kepemilikan:
 
-- Materi milik dosen pengampu: `materi.id_dosen` harus sama dengan `mata_kuliah.id_dosen` untuk mata kuliah terkait.
+- Materi milik dosen pengampu diturunkan dari `mata_kuliah.id_dosen`; tidak ada kolom dosen terpisah di `materi`.
 - Jadwal tidak menyimpan `id_dosen`; dosen jadwal sama dengan dosen pengampu mata kuliah dan diturunkan melalui `kurikulum` (Q-05).
 - Modul tidak mengakses tabel modul lain secara langsung. Akses lintas modul lewat repository atau service modul pemilik data.
 - Server action adalah satu-satunya pintu mutasi; halaman hanya membaca lewat repository/service.

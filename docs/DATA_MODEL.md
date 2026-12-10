@@ -108,6 +108,7 @@ Relasi 1-1 dengan `pengguna`.
 |---|---|---|
 | `id` | bigserial | PK |
 | `tahun_kurikulum` | text | not null |
+| `semester` | integer | not null |
 | `id_program_studi` | bigint | not null, FK `program_studi.id` |
 | `id_mata_kuliah` | bigint | not null, FK `mata_kuliah.id` |
 | `created_at` | timestamptz | not null, default now |
@@ -115,7 +116,7 @@ Relasi 1-1 dengan `pengguna`.
 
 Unique gabungan: `(id_program_studi, id_mata_kuliah, tahun_kurikulum)`.
 
-Tabel ini adalah join table antara program studi dan mata kuliah. `tahun_kurikulum` memakai teks periode, mis. `2024/2025` (Q-07, Q-15).
+Tabel ini memetakan mata kuliah ke paket kurikulum prodi-tahun per semester. Header kurikulum bersifat implisit: `(id_program_studi, tahun_kurikulum)`. `tahun_kurikulum` memakai teks periode, mis. `2026/2027` (Q-07, Q-15, D-31). `semester` menandai semester rekomendasi mata kuliah; total SKS per semester dihitung dari `mata_kuliah.sks` (aturan batas SKS KRS di luar scope).
 
 ### 2.8 `jadwal_kuliah`
 
@@ -144,11 +145,12 @@ Jadwal bersifat per tanggal spesifik, bukan template mingguan (D-30): satu baris
 | `deskripsi` | text | nullable |
 | `file_url` | text | not null |
 | `id_mata_kuliah` | bigint | not null, FK `mata_kuliah.id` |
-| `id_dosen` | bigint | not null, FK `dosen.id` |
 | `created_at` | timestamptz | not null, default now |
 | `updated_at` | timestamptz | not null, default now |
 
 `file_url` menampung URL eksternal atau URL hasil upload Vercel Blob (Q-03, Q-11, Q-14).
+
+`materi` tidak menyimpan `id_dosen`. Kepemilikan materi diturunkan dari `mata_kuliah.id_dosen`; satu mata kuliah hanya memiliki satu dosen pengampu.
 
 ---
 
@@ -164,7 +166,6 @@ Jadwal bersifat per tanggal spesifik, bukan template mingguan (D-30): satu baris
 | `mata_kuliah` | `kurikulum` | 1-N |
 | `dosen` | `mata_kuliah` | 1-N |
 | `kurikulum` | `jadwal_kuliah` | 1-N |
-| `dosen` | `materi` | 1-N |
 | `mata_kuliah` | `materi` | 1-N |
 
 Dosen pada jadwal diakses melalui `kurikulum → mata_kuliah`; tidak ada FK langsung dari `jadwal_kuliah` ke `dosen` (Q-05).
@@ -181,7 +182,7 @@ Aturan berikut berada di service layer karena melibatkan beberapa baris atau log
 | Bentrok ruangan pada tanggal dan interval waktu | Service jadwal | Butuh query overlap |
 | Bentrok dosen pada tanggal dan interval waktu | Service jadwal | Butuh query overlap; dosen diambil dari `mata_kuliah` |
 | Dosen jadwal = dosen pengampu | Service jadwal | Diturunkan melalui `kurikulum → mata_kuliah` (Q-05) |
-| Kepemilikan materi oleh dosen pengampu | Service materi | Butuh join `materi` dan `mata_kuliah` |
+| Kepemilikan materi oleh dosen pengampu | Repository/service materi | Diturunkan dari `materi.id_mata_kuliah → mata_kuliah.id_dosen`; tidak ada `materi.id_dosen` |
 | Status akun aktif saat login | Auth | Butuh cek `pengguna.status` |
 | Jadwal dibatalkan tidak tampil | Query read | Filter `status = 'aktif'` |
 
@@ -205,20 +206,15 @@ Perbedaan sudah diputuskan di `docs/OPEN_QUESTIONS.md` dan wajib diikuti impleme
 
 ## 6. Data Seed
 
-`src/db/seed.ts` membuat:
+### Demo (`src/db/seed.ts`, `npm run db:seed`)
 
-- 1 admin: email dari `SEED_ADMIN_EMAIL`.
-- 1 program studi: Teknik Informatika.
-- 1 dosen: Budi Santoso, M.Kom.
-- 1 mahasiswa: email `dhandy.amir@studentconnect.local`, NIM `23123456`, angkatan 2023.
-- 1 mata kuliah: COMP6047 Rekayasa Perangkat Lunak.
-- 1 kurikulum, 1 jadwal Senin depan (dihitung saat seed) 08:00-10:30 di B201, 1 materi.
+Membuat data demo: 1 admin (env), 1 program studi (Teknik Informatika), 1 dosen, 1 mahasiswa, 1 mata kuliah (COMP6047), 1 kurikulum (semester 1), 1 jadwal Senin depan 08:00-10:30 di B201, 1 materi. Idempoten kasar: dilewati jika tabel `pengguna` sudah berisi data.
 
-`SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD` wajib diisi. Seed gagal jika salah satu kosong; tidak ada password default (Q-08, Q-18).
+### Production master (`src/db/seed.masterdata.ts`, `npm run db:seed:master`)
 
-Seed bersifat idempoten secara kasar: jika tabel `pengguna` sudah berisi data, seed dilewati.
+Membuat data master fiksi-realistis yang aman rerun (untuk deployment/tugas kuliah): admin (env) + 5 program studi + 6 dosen + 10 mahasiswa (2/prodi, angkatan 2026) + 30 mata kuliah (6/prodi, semester 1-2, 18 SKS/semester, `tahunKurikulum` `2026/2027`) + baris kurikulum. **Tidak** membuat `jadwal_kuliah` dan `materi` (diisi terakhir).
 
-Implementasi `src/db/seed.ts` memakai `bcryptjs` (`hashSync`, cost 10) agar hash seed dapat diverifikasi auth M1 (D-11). Email admin diambil dari `SEED_ADMIN_EMAIL`; seed gagal sebelum menulis database jika email/password kosong atau password kurang dari 8 karakter. Database yang sudah ter-seed sebelum D-29 perlu backfill sekali: ubah `pengguna.email` mahasiswa dari NIM menjadi email seed. Login memakai email, bukan NIM.
+Env wajib: `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_DOSEN_DEFAULT_PASSWORD`, `SEED_MAHASISWA_DEFAULT_PASSWORD` (min. 8). Hash `bcryptjs` cost 10 (D-11). Idempoten: data yang sudah ada (email/nim/kode/nama/unique kurikulum) dilewati; tidak menimpa password/data existing.
 
 ---
 
@@ -230,7 +226,7 @@ npm run db:migrate    # menerapkan ke Neon
 npm run db:seed       # data awal
 ```
 
-File migrasi awal: `drizzle/0000_tense_rocket_raccoon.sql`.
+File migrasi awal: `drizzle/0000_tense_rocket_raccoon.sql`. Migrasi `drizzle/0003_third_stellaris.sql` menghapus `materi.id_dosen` dan FK-nya.
 
 Baseline migrasi diregenerasi pada M0 setelah schema disinkronkan dengan Q-05, Q-06, Q-07, dan Q-15 (`jadwal_kuliah.id_dosen` dan `nama` dihapus, `kurikulum.tahun_kurikulum` ditambah). Regenerasi aman karena database Neon belum pernah dimigrasikan (D-26). Perubahan schema berikutnya wajib lewat `db:generate`; jangan mengubah database manual tanpa migrasi.
 

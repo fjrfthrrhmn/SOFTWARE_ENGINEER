@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react"
 import { cancelSchedule } from "@/modules/schedules/actions"
+import { scheduleDisplayStatus } from "@/modules/schedules/filter-schedules"
 import type { ScheduleListItem } from "@/modules/schedules/types"
 import {
   firstScheduleFieldError,
@@ -52,6 +53,8 @@ export function ScheduleActions({
     })
   }
 
+  const displayStatus = scheduleDisplayStatus(schedule)
+
   return (
     <>
       <div className="flex items-center gap-1">
@@ -63,7 +66,7 @@ export function ScheduleActions({
         >
           Ubah
         </Button>
-        {schedule.status === "aktif" ? (
+        {displayStatus === "aktif" ? (
           <Button
             type="button"
             variant="ghost"

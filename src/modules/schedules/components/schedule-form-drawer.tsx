@@ -52,6 +52,7 @@ type ScheduleFormDrawerProps = {
   selectedDate: string
   open: boolean
   onOpenChange: (open: boolean) => void
+  onSuccess?: () => void
 }
 
 export const scheduleMutationCopy: Record<ScheduleMutationError, string> = {
@@ -109,6 +110,7 @@ export function ScheduleFormDrawer({
   selectedDate,
   open,
   onOpenChange,
+  onSuccess,
 }: ScheduleFormDrawerProps) {
   const todayKey = useMemo(() => toDateKey(new Date()), [])
   const schema = mode === "create" ? createScheduleSchema : updateScheduleSchema
@@ -160,6 +162,7 @@ export function ScheduleFormDrawer({
             : "Perubahan jadwal disimpan.",
       })
       onOpenChange(false)
+      onSuccess?.()
     },
   })
 
@@ -232,7 +235,7 @@ export function ScheduleFormDrawer({
                       <SelectContent>
                         {curriculumOptions.map((option) => (
                           <SelectItem key={option.id} value={String(option.id)}>
-                            {option.kodeMataKuliah} · {option.namaMataKuliah}
+                            {option.kodeMataKuliah} - {option.namaMataKuliah} (Smt {option.semester}, {option.tahunKurikulum})
                           </SelectItem>
                         ))}
                       </SelectContent>

@@ -34,6 +34,8 @@ type SchedulesPageProps = {
   curriculumOptions: CurriculumOption[]
   studyPrograms: StudyProgramOption[]
   canManage: boolean
+  title?: string
+  description?: string
 }
 
 export function SchedulesPage({
@@ -41,28 +43,31 @@ export function SchedulesPage({
   curriculumOptions,
   studyPrograms,
   canManage,
+  title = "Kelola Jadwal",
+  description = "Atur jadwal perkuliahan dan cegah bentrok ruangan serta dosen.",
 }: SchedulesPageProps) {
   const [filters, setFilters] = useQueryStates(scheduleFiltersParsers)
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<ScheduleListItem | null>(null)
 
-  const todayKey = useMemo(() => toDateKey(new Date()), [])
+  const now = useMemo(() => new Date(), [])
+  const todayKey = useMemo(() => toDateKey(now), [now])
   const selectedDate =
     filters.date && parseDateKey(filters.date) ? filters.date : todayKey
   const monthKey =
     filters.month && parseDateKey(`${filters.month}-01`)
       ? filters.month
-      : toMonthKey(parseDateKey(todayKey) ?? new Date())
+      : toMonthKey(parseDateKey(todayKey) ?? now)
 
   const monthEvents = useMemo(
-    () => occurrencesForMonth(data, filters, monthKey),
-    [data, filters, monthKey],
+    () => occurrencesForMonth(data, filters, monthKey, now),
+    [data, filters, monthKey, now],
   )
   const dayEvents = useMemo(
-    () => occurrencesForDate(data, filters, selectedDate),
-    [data, filters, selectedDate],
+    () => occurrencesForDate(data, filters, selectedDate, now),
+    [data, filters, selectedDate, now],
   )
-  const summary = useMemo(() => monthSummary(data, monthKey), [data, monthKey])
+  const summary = useMemo(() => monthSummary(data, monthKey, now), [data, monthKey, now])
 
   function updateFilters(updates: Partial<ScheduleFilters>) {
     const next = { ...filters, ...updates }
@@ -109,11 +114,9 @@ export function SchedulesPage({
       <section className="flex flex-col items-start gap-3">
         <div className="min-w-0 space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Kelola Jadwal
+            {title}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Atur jadwal perkuliahan dan cegah bentrok ruangan serta dosen.
-          </p>
+          <p className="text-sm text-muted-foreground">{description}</p>
         </div>
         {canManage ? (
           <Button
@@ -166,6 +169,10 @@ export function SchedulesPage({
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-primary" />
             <span className="tabular-nums">{summary.active}</span> aktif
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            <span className="tabular-nums">{summary.completed}</span> selesai
           </span>
           <span className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-muted-foreground" />

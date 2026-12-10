@@ -8,7 +8,7 @@ const roleLabel: Record<UserRole, string> = {
   admin: "Admin",
 }
 
-function jakartaDate(date = new Date()) {
+export function jakartaDate(date = new Date()) {
   return new Date(date.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }))
 }
 
@@ -51,4 +51,17 @@ export function getInitials(name: string) {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("")
+}
+
+export function timeToMinutes(value: string) {
+  const [h, m] = value.split(":").map(Number)
+  return h * 60 + (m ?? 0)
+}
+
+export function formatDuration(totalMinutes: number) {
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+  if (hours && minutes) return `${hours} jam ${minutes} menit`
+  if (hours) return `${hours} jam`
+  return `${minutes} menit`
 }

@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
 import { useTheme } from "next-themes"
 import {
-  BookOpen,
   CalendarDays,
   Folder,
   Home,
@@ -31,12 +30,12 @@ export const bottomNavItems: Record<UserRole, NavItem[]> = {
   mahasiswa: [
     { label: "Beranda", href: "/dashboard", icon: Home },
     { label: "Jadwal", href: "/dashboard/schedule", icon: CalendarDays },
-    { label: "Mata Kuliah", href: "/dashboard/mata-kuliah", icon: BookOpen },
+    { label: "Materi", href: "/dashboard/materials", icon: Folder },
   ],
   dosen: [
     { label: "Beranda", href: "/dashboard", icon: Home },
     { label: "Jadwal", href: "/dashboard/schedule", icon: CalendarDays },
-    { label: "Materi", href: "/dashboard/materi", icon: Folder },
+    { label: "Materi", href: "/dashboard/materials", icon: Folder },
   ],
 }
 

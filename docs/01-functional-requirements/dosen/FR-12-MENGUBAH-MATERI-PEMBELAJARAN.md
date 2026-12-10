@@ -104,7 +104,7 @@ Dosen membuka daftar materi, memilih materi yang ingin diubah, memperbarui judul
 
 | Field | Tipe | Wajib | Keterangan | Contoh |
 |---|---|---|---|---|
-| Mata Kuliah | Text | Ya | Mata kuliah yang berkaitan dengan materi | Pemrograman Dasar |
+| Mata Kuliah | Teks | Ya | Ditampilkan read-only; materi tidak dapat dipindah mata kuliah | Pemrograman Dasar |
 | Judul Materi | Text | Ya | Nama atau judul materi pembelajaran | Struktur Data |
 | File/URL Materi | Text | Ya | URL file materi pembelajaran (fileUrl) | https://univ.ac.id/materi/modul.pdf |
 | Deskripsi Materi | Text | Ya | Penjelasan mengenai materi pembelajaran | Pengenalan Linked List |
@@ -115,7 +115,7 @@ Dosen membuka daftar materi, memilih materi yang ingin diubah, memperbarui judul
 |---|---|---|
 | Sesi Login | Dosen harus sudah login | Silakan login terlebih dahulu. |
 | Materi | Materi yang akan diubah harus tersedia | Materi pembelajaran tidak ditemukan. |
-| Mata Kuliah | Materi harus berkaitan dengan mata kuliah yang diampu dosen | Materi tidak dapat diubah. |
+| Mata Kuliah | Materi harus berkaitan dengan mata kuliah yang diampu dosen; mata kuliah tidak dapat diubah dari form | Materi tidak dapat diubah. |
 | Judul Materi | Judul materi wajib diisi | Judul materi wajib diisi. |
 | File/URL Materi | File/URL materi wajib diisi | File/URL materi wajib diisi. |
 | Deskripsi Materi | Deskripsi materi wajib diisi | Deskripsi materi wajib diisi. |

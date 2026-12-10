@@ -20,7 +20,7 @@
     <style type="text/tailwindcss">
       @theme {
         --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-        --radius: 0.95rem;
+        --radius: 0.8rem;
         --radius-sm: calc(var(--radius) * 0.6);
         --radius-md: calc(var(--radius) * 0.8);
         --radius-lg: var(--radius);
@@ -32,8 +32,12 @@
         --color-foreground: oklch(0.141 0.005 285.823);
         --color-card: oklch(1 0 0);
         --color-card-foreground: oklch(0.141 0.005 285.823);
+        --color-popover: oklch(1 0 0);
+        --color-popover-foreground: oklch(0.141 0.005 285.823);
         --color-primary: #1c9cf0;
         --color-primary-foreground: oklch(0.97 0.014 254.604);
+        --color-primary-light: color-mix(in oklab, var(--color-primary) 70%, white);
+        --color-primary-dark: color-mix(in oklab, var(--color-primary) 82%, black);
         --color-secondary: oklch(0.967 0.001 286.375);
         --color-secondary-foreground: oklch(0.21 0.006 285.885);
         --color-muted: oklch(0.967 0.001 286.375);
@@ -42,6 +46,7 @@
         --color-accent-foreground: oklch(0.21 0.006 285.885);
         --color-destructive: oklch(0.577 0.245 27.325);
         --color-border: oklch(0.92 0.004 286.32);
+        --color-input: oklch(0.92 0.004 286.32);
         --color-ring: oklch(0.705 0.015 286.067);
       }
     </style>
@@ -65,11 +70,7 @@
             transparent 1px
           );
         background-size: 26px 26px;
-        -webkit-mask-image: linear-gradient(
-          to bottom,
-          #000 0%,
-          transparent 80%
-        );
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
         mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
       }
       @keyframes rise {
@@ -112,9 +113,21 @@
           transform: rotate(12deg);
         }
       }
+      @keyframes sheet-up {
+        from {
+          transform: translateY(100%);
+        }
+      }
+      @keyframes swap {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
       @media (prefers-reduced-motion: no-preference) {
         .enter {
           animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          animation-delay: var(--d, 0ms);
         }
         .bob {
           animation: bob 6s ease-in-out infinite;
@@ -122,6 +135,123 @@
         .wave {
           animation: wave 2.4s ease-in-out infinite;
           transform-origin: 50% 90%;
+        }
+        .spine-in {
+          animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+        }
+        .swap > * {
+          animation: swap 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        dialog.sheet[open] {
+          animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+      }
+      .no-scrollbar {
+        scrollbar-width: none;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Bottom sheet (notifikasi, profil) */
+      dialog.sheet {
+        position: fixed;
+        inset: auto 0 0 0;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 640px;
+        max-height: 85dvh;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        background: linear-gradient(to bottom, var(--color-popover), color-mix(in oklab, var(--color-muted) 60%, var(--color-popover)));
+        color: var(--color-popover-foreground);
+        box-shadow: 0 -16px 40px -16px rgba(15, 23, 42, 0.35);
+      }
+      dialog.sheet::backdrop {
+        background: rgba(15, 23, 42, 0.4);
+        backdrop-filter: blur(2px);
+      }
+
+      /* Rak materi: course spines */
+      .spine {
+        position: relative;
+        display: flex;
+        width: 62px;
+        height: var(--spine-h, 156px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 10px 4px 9px;
+        border-radius: 9px 9px 3px 3px;
+        color: var(--spine-ink, #fff);
+        background:
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.3),
+            rgba(255, 255, 255, 0) 24%,
+            rgba(0, 0, 0, 0.14) 86%,
+            rgba(0, 0, 0, 0.26)
+          ),
+          linear-gradient(
+            160deg,
+            color-mix(in oklab, var(--spine) 78%, white) 0%,
+            var(--spine) 58%,
+            color-mix(in oklab, var(--spine) 88%, black) 100%
+          );
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          0 8px 14px -8px rgba(15, 23, 42, 0.45);
+        transition:
+          transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.22s;
+      }
+      .spine::after {
+        content: "";
+        position: absolute;
+        top: 33px;
+        right: 7px;
+        left: 7px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.28);
+      }
+      .spine-code {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        opacity: 0.82;
+      }
+      .spine-title {
+        max-height: 92px;
+        overflow: hidden;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-overflow: ellipsis;
+      }
+      .spine-count {
+        font-size: 9px;
+        font-weight: 700;
+        opacity: 0.9;
+      }
+      .spine:hover {
+        transform: translateY(-4px);
+      }
+      .shelf-ledge {
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+        box-shadow:
+          0 6px 12px -6px rgba(30, 64, 175, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spine {
+          transition: none;
         }
       }
     </style>
@@ -132,23 +262,24 @@
     >
       <div aria-hidden="true" class="pointer-events-none absolute inset-0">
         <div class="paper-grid absolute inset-0 opacity-60"></div>
+        <div class="absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-primary-light/20 to-transparent"></div>
         <div
           class="absolute -top-28 left-1/2 size-64 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
         ></div>
       </div>
 
       <header
-        class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-background/50 px-5 py-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] backdrop-blur-md sm:px-6"
+        class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-gradient-to-b from-background/90 to-background/50 px-5 py-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] backdrop-blur-md sm:px-6"
       >
         <a
           href="#"
           aria-label="StudentConnect"
-          class="flex items-center gap-2 rounded-lg focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          class="flex items-center gap-2 rounded-xl focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
         >
           <img
             src="../public/brand/icon.png"
             alt=""
-            class="size-9 rounded-lg ring-1 ring-border"
+            class="size-9 rounded-xl ring-1 ring-border"
           />
           <span class="text-sm font-extrabold tracking-tight">
             StudentConnect
@@ -158,18 +289,21 @@
         <div class="flex items-center gap-2">
           <button
             type="button"
+            data-open="notif-sheet"
             aria-label="Notifikasi"
-            class="relative flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-sm ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+            class="relative flex size-10 items-center justify-center rounded-xl bg-gradient-to-b from-card to-muted/60 text-foreground shadow-sm ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
           >
             <re-icon icon="bell" size="18" class="stroke-2"></re-icon>
             <span
+              id="notif-dot"
               class="absolute top-2.5 right-2.5 size-2 rounded-full bg-destructive ring-2 ring-card"
             ></span>
           </button>
           <button
             type="button"
+            data-open="profile-sheet"
             aria-label="Buka profil Nadia"
-            class="flex size-10 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground shadow-sm ring-2 ring-card active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+            class="flex size-10 items-center justify-center rounded-xl bg-gradient-to-b from-primary to-primary-dark text-xs font-extrabold text-primary-foreground shadow-sm ring-2 ring-card active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
           >
             NP
           </button>
@@ -212,464 +346,383 @@
           </figure>
         </section>
 
+        <!-- Ringkasan hari ini -->
+        <section aria-label="Ringkasan hari ini" class="enter flex flex-col gap-2.5" style="--d: 90ms">
+          <div
+            id="next-class"
+            class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-primary-dark p-4 text-primary-foreground shadow-lg shadow-primary/25"
+          ></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a
+              href="#schedule-heading"
+              class="group flex flex-col justify-between rounded-xl bg-gradient-to-br from-primary/10 to-card p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold text-muted-foreground">Kelas hari ini</span>
+                <span class="flex size-6 items-center justify-center rounded-xl bg-gradient-to-b from-primary-light/20 to-primary/20 text-primary">
+                  <svg viewBox="0 0 24 24" class="size-3.5 fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </span>
+              </div>
+              <p id="stat-classes" class="mt-3 text-3xl leading-none font-extrabold tabular-nums"></p>
+              <p id="stat-hours" class="mt-1.5 text-[11px] font-semibold text-muted-foreground"></p>
+            </a>
+            <a
+              href="ui-student-materials.html"
+              class="group flex flex-col justify-between rounded-xl bg-gradient-to-b from-card to-muted/60 p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold text-muted-foreground">Total materi</span>
+                <span class="flex size-6 items-center justify-center rounded-xl bg-gradient-to-b from-primary-light/20 to-primary/20 text-primary">
+                  <svg viewBox="0 0 24 24" class="size-3.5 fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </span>
+              </div>
+              <p class="mt-3 text-3xl leading-none font-extrabold tabular-nums">12</p>
+              <p class="mt-1.5 text-[11px] font-semibold text-muted-foreground">dari 4 mata kuliah</p>
+            </a>
+          </div>
+        </section>
+
         <section aria-labelledby="schedule-heading">
           <div class="flex items-baseline justify-between gap-3">
             <h2
               id="schedule-heading"
-              class="text-base font-bold tracking-tight"
+              class="scroll-mt-20 text-base font-bold tracking-tight"
             >
               Jadwal terdekat
             </h2>
             <a
               href="#"
-              class="shrink-0 rounded-lg text-xs font-bold text-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+              class="shrink-0 rounded-xl text-xs font-bold text-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
             >
               Lihat semua
             </a>
           </div>
 
-          <div class="mt-3 flex flex-col gap-2.5">
-            <!-- Basis Data -->
-            <a
-              href="#"
-              class="flex gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <div class="min-w-0 flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="truncate text-sm font-bold">Basis Data</h3>
-                  <span
-                    class="inline-flex h-6 shrink-0 items-center rounded-full bg-emerald-100 px-2.5 text-[10px] font-bold text-emerald-700"
-                  >
-                    Hari ini
-                  </span>
-                </div>
-
-                <p class="mt-1 truncate text-xs text-muted-foreground">
-                  Dr. Rina Kartika
-                </p>
-
-                <div
-                  class="mt-2 flex items-center gap-3 text-[11px] font-semibold text-foreground/70"
-                >
-                  <span class="flex items-center gap-1">
-                    <re-icon
-                      icon="location"
-                      size="12"
-                      class="stroke-2"
-                    ></re-icon>
-                    Ruang 3.12
-                  </span>
-
-                  <span
-                    class="flex items-center gap-1 tabular-nums text-foreground/70"
-                  >
-                    <re-icon icon="clock" size="12" class="stroke-2"></re-icon>
-                    08.00 – 10.30
-                  </span>
-                  <span
-                    class="flex items-center gap-1 tabular-nums text-foreground/70"
-                  >
-                    <re-icon
-                      icon="circle-info"
-                      size="12"
-                      class="stroke-2"
-                    ></re-icon>
-                    F2F
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Pemrograman Web -->
-            <a
-              href="#"
-              class="flex gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <div class="min-w-0 flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="truncate text-sm font-bold">Pemrograman Web</h3>
-                  <span
-                    class="inline-flex h-6 shrink-0 items-center rounded-full bg-emerald-100 px-2.5 text-[10px] font-bold text-emerald-700"
-                  >
-                    Hari ini
-                  </span>
-                </div>
-
-                <p class="mt-1 truncate text-xs text-muted-foreground">
-                  Bayu Prasetyo, M.Kom.
-                </p>
-
-                <div
-                  class="mt-2 flex items-center gap-3 text-[11px] font-semibold text-foreground/70"
-                >
-                  <span class="flex items-center gap-1">
-                    <re-icon
-                      icon="location"
-                      size="12"
-                      class="stroke-2"
-                    ></re-icon>
-                    Lab Komputer 2
-                  </span>
-
-                  <span
-                    class="flex items-center gap-1 tabular-nums text-foreground/70"
-                  >
-                    <re-icon icon="clock" size="12" class="stroke-2"></re-icon>
-                    13.00 – 15.30
-                  </span>
-                  <span
-                    class="flex items-center gap-1 tabular-nums text-foreground/70"
-                  >
-                    <re-icon
-                      icon="circle-info"
-                      size="12"
-                      class="stroke-2"
-                    ></re-icon>
-                    F2F
-                  </span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Algoritma & Struktur Data -->
-            <a
-              href="#"
-              class="flex gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <div class="min-w-0 flex-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="truncate text-sm font-bold">
-                    Algoritma &amp; Struktur Data
-                  </h3>
-                  <span
-                    class="inline-flex h-6 shrink-0 items-center rounded-full bg-emerald-100 px-2.5 text-[10px] font-bold text-emerald-700"
-                  >
-                    Hari ini
-                  </span>
-                </div>
-
-                <p class="mt-1 truncate text-xs text-muted-foreground">
-                  Sari Wulandari, M.Sc.
-                </p>
-
-                <div
-                  class="mt-2 flex items-center gap-3 text-[11px] font-semibold text-foreground/70"
-                >
-                  <span class="flex items-center gap-1">
-                    <re-icon
-                      icon="location"
-                      size="12"
-                      class="stroke-2"
-                    ></re-icon>
-                    Ruang 2.04
-                  </span>
-
-                  <span
-                    class="flex items-center gap-1 tabular-nums text-foreground/70"
-                  >
-                    <re-icon icon="clock" size="12" class="stroke-2"></re-icon>
-                    09.00 – 11.30
-                  </span>
-                  <span
-                    class="flex items-center gap-1 tabular-nums text-foreground/70"
-                  >
-                    <re-icon
-                      icon="circle-info"
-                      size="12"
-                      class="stroke-2"
-                    ></re-icon>
-                    F2F
-                  </span>
-                </div>
-              </div>
-            </a>
-          </div>
+          <div id="week" role="group" aria-label="Pilih hari" class="mt-3 grid grid-cols-6 gap-2"></div>
+          <p id="day-summary" class="mt-3 text-xs font-semibold text-muted-foreground"></p>
+          <div id="schedule-list" aria-live="polite" class="swap mt-2 flex flex-col gap-2.5"></div>
         </section>
 
-        <section aria-labelledby="courses-heading">
-          <h2 id="courses-heading" class="text-base font-bold tracking-tight">
-            Mata kuliahmu
-          </h2>
-
-          <div class="mt-3 grid grid-cols-2 gap-3">
-            <!-- Basis Data -->
+        <section aria-labelledby="shelf-heading">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 id="shelf-heading" class="text-base font-bold tracking-tight">
+              Rak materi kuliahmu
+            </h2>
             <a
-              href="#"
-              class="group relative isolate flex flex-col gap-3 overflow-hidden rounded-lg bg-card p-4 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+              href="ui-student-materials.html"
+              class="shrink-0 rounded-lg text-xs font-bold text-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
             >
-              <img
-                src="/public/brand/folder.png"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute -bottom-6 -right-8 z-[-1] h-32 w-32 object-contain opacity-25 transition-all duration-300 group-hover:-translate-y-2 group-hover:opacity-30 group-hover:-scale-x-100 -scale-x-100 rotate-12"
-              />
-
-              <span class="relative z-10 flex flex-col gap-3">
-                <span class="flex items-center justify-between">
-                  <span
-                    class="inline-flex w-fit rounded-md bg-zinc-100 px-2 py-1 text-[10px] font-semibold tracking-wide text-zinc-600"
-                  >
-                    IF204
-                  </span>
-                </span>
-
-                <span class="min-w-0">
-                  <span class="block text-sm font-bold">Basis Data</span>
-                  <span
-                    class="mt-1 block text-xs leading-5 text-muted-foreground"
-                  >
-                    Relasi, normalisasi, dan SQL.
-                  </span>
-                </span>
-              </span>
-            </a>
-
-            <!-- Pemrograman Web -->
-            <a
-              href="#"
-              class="group relative isolate flex flex-col gap-3 overflow-hidden rounded-lg bg-card p-4 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <img
-                src="/public/brand/folder.png"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute -bottom-6 -right-8 z-[-1] h-32 w-32 object-contain opacity-25 transition-all duration-300 group-hover:-translate-y-2 group-hover:opacity-30 group-hover:-scale-x-100 -scale-x-100 rotate-12"
-              />
-
-              <span class="relative z-10 flex flex-col gap-3">
-                <span
-                  class="inline-flex w-fit rounded-md bg-zinc-100 px-2 py-1 text-[10px] font-semibold tracking-wide text-zinc-600"
-                >
-                  IF205
-                </span>
-
-                <span class="min-w-0">
-                  <span class="block text-sm font-bold">Pemrograman Web</span>
-                  <span
-                    class="mt-1 block text-xs leading-5 text-muted-foreground"
-                  >
-                    HTML, CSS, dan React.
-                  </span>
-                </span>
-              </span>
-            </a>
-
-            <!-- Algoritma -->
-            <a
-              href="#"
-              class="group relative isolate flex flex-col gap-3 overflow-hidden rounded-lg bg-card p-4 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <img
-                src="/public/brand/folder.png"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute -bottom-6 -right-8 z-[-1] h-32 w-32 object-contain opacity-25 transition-all duration-300 group-hover:-translate-y-2 group-hover:opacity-30 group-hover:-scale-x-100 -scale-x-100 rotate-12"
-              />
-
-              <span class="relative z-10 flex flex-col gap-3">
-                <span
-                  class="inline-flex w-fit rounded-md bg-zinc-100 px-2 py-1 text-[10px] font-semibold tracking-wide text-zinc-600"
-                >
-                  IF206
-                </span>
-
-                <span class="min-w-0">
-                  <span class="block text-sm font-bold">Algoritma</span>
-                  <span
-                    class="mt-1 block text-xs leading-5 text-muted-foreground"
-                  >
-                    Struktur data dan kompleksitas.
-                  </span>
-                </span>
-              </span>
-            </a>
-
-            <!-- Jaringan Komputer -->
-            <a
-              href="#"
-              class="group relative isolate flex flex-col gap-3 overflow-hidden rounded-lg bg-card p-4 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <img
-                src="/public/brand/folder.png"
-                alt=""
-                aria-hidden="true"
-                class="pointer-events-none absolute -bottom-6 -right-8 z-[-1] h-32 w-32 object-contain opacity-25 transition-all duration-300 group-hover:-translate-y-2 group-hover:opacity-30 group-hover:-scale-x-100 -scale-x-100 rotate-12"
-              />
-
-              <span class="relative z-10 flex flex-col gap-3">
-                <span
-                  class="inline-flex w-fit rounded-md bg-zinc-100 px-2 py-1 text-[10px] font-semibold tracking-wide text-zinc-600"
-                >
-                  IF207
-                </span>
-
-                <span class="min-w-0">
-                  <span class="block text-sm font-bold">Jaringan Komputer</span>
-                  <span
-                    class="mt-1 block text-xs leading-5 text-muted-foreground"
-                  >
-                    Protokol dan keamanan jaringan.
-                  </span>
-                </span>
-              </span>
+              Buka rak
             </a>
           </div>
+
+          <div
+            class="no-scrollbar -mx-5 mt-3 overflow-x-auto px-5 pt-2 sm:-mx-6 sm:px-6"
+          >
+            <div class="w-max">
+              <ul role="list" class="flex items-end gap-2.5">
+                <li>
+                  <a
+                    href="ui-student-materials.html#basis-data"
+                    aria-label="Buka materi Basis Data"
+                    class="spine spine-in"
+                    style="
+                      --spine: #1e40af;
+                      --spine-ink: #ffffff;
+                      --spine-h: 158px;
+                      --i: 0;
+                    "
+                  >
+                    <span class="spine-code">IF204</span>
+                    <span class="spine-title">Basis Data</span>
+                    <span class="spine-count">3 materi</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="ui-student-materials.html#pemrograman-web"
+                    aria-label="Buka materi Pemrograman Web"
+                    class="spine spine-in"
+                    style="
+                      --spine: #0ea5e9;
+                      --spine-ink: #ffffff;
+                      --spine-h: 150px;
+                      --i: 1;
+                    "
+                  >
+                    <span class="spine-code">IF205</span>
+                    <span class="spine-title">Pemweb</span>
+                    <span class="spine-count">3 materi</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="ui-student-materials.html#algoritma"
+                    aria-label="Buka materi Algoritma dan Struktur Data"
+                    class="spine spine-in"
+                    style="
+                      --spine: #3b82f6;
+                      --spine-ink: #ffffff;
+                      --spine-h: 162px;
+                      --i: 2;
+                    "
+                  >
+                    <span class="spine-code">IF206</span>
+                    <span class="spine-title">Algoritma</span>
+                    <span class="spine-count">3 materi</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="ui-student-materials.html#jaringan"
+                    aria-label="Buka materi Jaringan Komputer"
+                    class="spine spine-in"
+                    style="
+                      --spine: #60a5fa;
+                      --spine-ink: #0f172a;
+                      --spine-h: 154px;
+                      --i: 3;
+                    "
+                  >
+                    <span class="spine-code">IF207</span>
+                    <span class="spine-title">Jaringan</span>
+                    <span class="spine-count">3 materi</span>
+                  </a>
+                </li>
+              </ul>
+              <div aria-hidden="true" class="shelf-ledge -mt-1"></div>
+            </div>
+          </div>
+
+          <p class="mt-2 text-[11px] leading-4 text-muted-foreground">
+            Ketuk buku untuk membuka materi mata kuliah itu.
+          </p>
         </section>
 
         <section aria-labelledby="materials-heading">
-          <h2 id="materials-heading" class="text-base font-bold tracking-tight">
-            Materi pembelajaran terbaru
-          </h2>
-
-          <div
-            class="py-2 mt-3 -mx-1 flex gap-3 overflow-x-auto px-1 pb-3 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <!-- PDF -->
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 id="materials-heading" class="text-base font-bold tracking-tight">
+              Materi terbaru
+            </h2>
             <a
-              href="#"
-              class="group flex w-64 shrink-0 snap-start items-center gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+              href="ui-student-materials.html"
+              class="shrink-0 rounded-xl text-xs font-bold text-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
             >
-              <img
-                src="/public/brand/pdf.png"
-                alt="PDF"
-                class="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110"
-              />
-
-              <div class="min-w-0 flex-1">
-                <h3 class="line-clamp-2 text-xs leading-4 font-bold">
-                  Modul 4: Normalisasi
-                </h3>
-                <p class="mt-1 truncate text-[11px] text-muted-foreground">
-                  Basis Data
-                </p>
-              </div>
-
-              <div
-                class="flex shrink-0 flex-col items-end justify-center gap-1 border-l border-border pl-3"
-              >
-                <span
-                  class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400"
-                >
-                  Hari ini
-                </span>
-                <span
-                  class="text-[11px] font-bold tabular-nums text-foreground"
-                >
-                  08.30
-                </span>
-              </div>
-            </a>
-
-            <!-- PPT -->
-            <a
-              href="#"
-              class="group flex w-64 shrink-0 snap-start items-center gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <img
-                src="/public/brand/ppt.png"
-                alt="PPT"
-                class="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110"
-              />
-
-              <div class="min-w-0 flex-1">
-                <h3 class="line-clamp-2 text-xs leading-4 font-bold">
-                  Panduan React Hooks
-                </h3>
-                <p class="mt-1 truncate text-[11px] text-muted-foreground">
-                  Pemrograman Web
-                </p>
-              </div>
-
-              <div
-                class="flex shrink-0 flex-col items-end justify-center gap-1 border-l border-border pl-3"
-              >
-                <span
-                  class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400"
-                >
-                  Hari ini
-                </span>
-                <span
-                  class="text-[11px] font-bold tabular-nums text-foreground"
-                >
-                  10.15
-                </span>
-              </div>
-            </a>
-
-            <!-- DOC -->
-            <a
-              href="#"
-              class="group flex w-64 shrink-0 snap-start items-center gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <img
-                src="/public/brand/doc.png"
-                alt="DOC"
-                class="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110"
-              />
-
-              <div class="min-w-0 flex-1">
-                <h3 class="line-clamp-2 text-xs leading-4 font-bold">
-                  Tugas 3: Algoritma Sorting
-                </h3>
-                <p class="mt-1 truncate text-[11px] text-muted-foreground">
-                  Algoritma
-                </p>
-              </div>
-
-              <div
-                class="flex shrink-0 flex-col items-end justify-center gap-1 border-l border-border pl-3"
-              >
-                <span
-                  class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400"
-                >
-                  Hari ini
-                </span>
-                <span
-                  class="text-[11px] font-bold tabular-nums text-foreground"
-                >
-                  13.00
-                </span>
-              </div>
-            </a>
-
-            <!-- MP4 -->
-            <a
-              href="#"
-              class="group flex w-64 shrink-0 snap-start items-center gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
-            >
-              <img
-                src="/public/brand/mp4.png"
-                alt="MP4"
-                class="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110"
-              />
-
-              <div class="min-w-0 flex-1">
-                <h3 class="line-clamp-2 text-xs leading-4 font-bold">
-                  Rekaman Kuliah 7
-                </h3>
-                <p class="mt-1 truncate text-[11px] text-muted-foreground">
-                  Jaringan Komputer
-                </p>
-              </div>
-
-              <div
-                class="flex shrink-0 flex-col items-end justify-center gap-1 border-l border-border pl-3"
-              >
-                <span
-                  class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400"
-                >
-                  Hari ini
-                </span>
-                <span
-                  class="text-[11px] font-bold tabular-nums text-foreground"
-                >
-                  15.30
-                </span>
-              </div>
+              Semua materi
             </a>
           </div>
+
+          <div id="type-filter" role="group" aria-label="Filter tipe materi" class="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 sm:-mx-6 sm:px-6"></div>
+
+          <div
+            id="materials"
+            class="py-2 mt-1 -mx-1 flex gap-3 overflow-x-auto px-1 pb-3 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          ></div>
         </section>
       </main>
     </div>
+
+    <!-- Notifikasi -->
+    <dialog id="notif-sheet" class="sheet" aria-labelledby="notif-title">
+      <div class="px-5 pt-3 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))]">
+        <div aria-hidden="true" class="mx-auto h-1 w-10 rounded-full bg-border"></div>
+        <div class="mt-4 flex items-center justify-between gap-3">
+          <h2 id="notif-title" class="text-base font-bold tracking-tight">Notifikasi</h2>
+          <button type="button" id="read-all" class="rounded-xl text-xs font-bold text-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+            Tandai semua dibaca
+          </button>
+        </div>
+        <ul id="notif-list" class="mt-3 flex flex-col gap-2"></ul>
+        <button type="button" data-close class="mt-4 flex h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-card to-muted text-sm font-bold text-secondary-foreground ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+          Tutup
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Profil -->
+    <dialog id="profile-sheet" class="sheet" aria-labelledby="profile-title">
+      <div class="px-5 pt-3 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))]">
+        <div aria-hidden="true" class="mx-auto h-1 w-10 rounded-full bg-border"></div>
+        <div class="mt-4 flex items-center gap-3">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-b from-primary to-primary-dark text-sm font-extrabold text-primary-foreground">NP</span>
+          <div class="min-w-0">
+            <h2 id="profile-title" class="truncate text-base font-bold tracking-tight">Nadia</h2>
+            <p class="truncate text-xs text-muted-foreground">Mahasiswa, Teknik Informatika</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-col gap-2">
+          <a href="ui-login.html" class="flex h-11 items-center justify-center rounded-xl bg-gradient-to-b from-destructive/10 to-destructive/20 text-sm font-bold text-destructive active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+            Keluar
+          </a>
+          <button type="button" data-close class="flex h-11 items-center justify-center rounded-xl bg-gradient-to-b from-card to-muted text-sm font-bold text-secondary-foreground ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      // Data demo. Waktu "sekarang" dikunci agar prototipe konsisten.
+      const NOW = 7 * 60 + 45; // 07.45, Senin 16 Nov 2026
+      const DAYS = [
+        { k: "Sen", d: 16, n: "Senin" },
+        { k: "Sel", d: 17, n: "Selasa" },
+        { k: "Rab", d: 18, n: "Rabu" },
+        { k: "Kam", d: 19, n: "Kamis" },
+        { k: "Jum", d: 20, n: "Jumat" },
+        { k: "Sab", d: 21, n: "Sabtu" },
+      ];
+      const BD = ["Basis Data", "Dr. Rina Kartika"];
+      const PW = ["Pemrograman Web", "Bayu Prasetyo, M.Kom."];
+      const AL = ["Algoritma &amp; Struktur Data", "Sari Wulandari, M.Sc."];
+      const JK = ["Jaringan Komputer", "Ahmad Fauzi, M.T."];
+      const cls = ([t, l], r, s, e, m = "F2F") => ({ t, l, r, s, e, m });
+      const SCHEDULE = [
+        [cls(BD, "Ruang 3.12", "08.00", "10.30"), cls(AL, "Ruang 2.04", "10.30", "12.30"), cls(PW, "Lab Komputer 2", "13.00", "15.30")],
+        [cls(JK, "Ruang 2.01", "10.00", "12.30")],
+        [cls(PW, "Zoom Meeting", "19.00", "20.30", "Daring")],
+        [cls(AL, "Ruang 2.04", "08.00", "10.00"), cls(JK, "Lab Jaringan", "13.00", "15.30")],
+        [cls(BD, "Zoom Meeting", "09.00", "10.30", "Daring")],
+        [],
+      ];
+      const MATERIALS = [
+        { type: "MP4", icon: "mp4", t: "Rekaman Kuliah 7", c: "Jaringan Komputer", mo: "Nov", d: 10, h: "jaringan" },
+        { type: "DOC", icon: "doc", t: "Tugas 3: Algoritma Sorting", c: "Algoritma", mo: "Nov", d: 2, h: "algoritma" },
+        { type: "PPT", icon: "ppt", t: "Panduan React Hooks", c: "Pemrograman Web", mo: "Okt", d: 18, h: "pemrograman-web" },
+        { type: "PDF", icon: "pdf", t: "Modul 4: Normalisasi", c: "Basis Data", mo: "Sep", d: 25, h: "basis-data" },
+      ];
+      const NOTIFS = [
+        { t: "Kelas Basis Data dimulai 08.00", s: "Ruang 3.12, 15 menit lagi", unread: true },
+        { t: "Materi baru: Rekaman Kuliah 7", s: "Jaringan Komputer, 10 Nov", unread: true },
+        { t: "Jadwal Jaringan Komputer berubah", s: "Selasa pindah ke Ruang 2.01", unread: false },
+      ];
+
+      const $ = (s) => document.querySelector(s);
+      const mins = (t) => { const [h, m] = t.split(".").map(Number); return h * 60 + m; };
+      const dur = (c) => mins(c.e) - mins(c.s);
+      const fmt = (n) => { const h = Math.floor(n / 60), m = n % 60; return h && m ? `${h} jam ${m} menit` : h ? `${h} jam` : `${m} menit`; };
+      const ring = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40";
+
+      // Ringkasan hari ini
+      const today = SCHEDULE[0];
+      const nextIdx = today.findIndex((c) => mins(c.s) >= NOW);
+      const nx = today[nextIdx];
+      $("#stat-classes").textContent = today.length;
+      $("#stat-hours").textContent = `total ${fmt(today.reduce((a, c) => a + dur(c), 0))}`;
+      $("#next-class").innerHTML = `
+        <span aria-hidden="true" class="absolute -top-10 -right-8 size-36 rounded-full bg-gradient-to-b from-primary-foreground/20 to-transparent"></span>
+        <span aria-hidden="true" class="absolute -right-2 -bottom-14 size-32 rounded-full bg-gradient-to-b from-primary-foreground/15 to-transparent"></span>
+        <div class="relative flex items-start justify-between gap-3">
+          <span class="inline-flex h-6 items-center rounded-xl bg-primary-foreground/20 px-2.5 text-[11px] font-bold">Kelas berikutnya</span>
+          <a href="#schedule-heading" aria-label="Lihat jadwal" class="flex size-8 items-center justify-center rounded-xl bg-primary-foreground/20 active:translate-y-px ${ring}">
+            <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current stroke-[2.5]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </a>
+        </div>
+        <h2 class="relative mt-3 text-xl leading-tight font-extrabold tracking-tight">${nx.t}</h2>
+        <p class="relative mt-0.5 text-sm opacity-90">${nx.l}</p>
+        <div class="relative mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="flex h-7 items-center gap-1.5 rounded-xl bg-primary-foreground/15 px-2.5"><re-icon icon="location" size="12" class="stroke-2"></re-icon>${nx.r}</span>
+          <span class="flex h-7 items-center gap-1.5 rounded-xl bg-primary-foreground/15 px-2.5 tabular-nums"><re-icon icon="clock" size="12" class="stroke-2"></re-icon>${nx.s.replace(".", ".")} – ${nx.e}</span>
+        </div>
+        <p class="relative mt-4 inline-flex h-8 items-center rounded-xl bg-gradient-to-b from-card to-primary-foreground px-3 text-xs font-bold text-primary-dark">Dimulai dalam ${fmt(mins(nx.s) - NOW)}</p>`;
+
+      // Jadwal per hari
+      const dayBtn = (x, i, on) => `
+        <button type="button" data-day="${i}" aria-pressed="${on}" class="flex h-16 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-bold transition-colors active:translate-y-px ${ring} ${on ? "bg-gradient-to-b from-primary to-primary-dark text-primary-foreground shadow-sm shadow-primary/30" : "bg-gradient-to-b from-card to-muted/60 text-foreground ring-1 ring-border"}">
+          <span class="${on ? "opacity-90" : "text-muted-foreground"} text-[11px] font-semibold">${x.k}</span>
+          <span class="text-base tabular-nums">${x.d}</span>
+          <span class="size-1 rounded-full ${SCHEDULE[i].length ? (on ? "bg-primary-foreground" : "bg-primary") : "bg-transparent"}"></span>
+        </button>`;
+      const badge = (txt, tone) => `<span class="inline-flex h-6 shrink-0 items-center rounded-xl px-2.5 text-[10px] font-bold ${tone}">${txt}</span>`;
+      const classCard = (c, b, isNext) => `
+        <a href="#" class="flex gap-3 rounded-xl bg-gradient-to-b ${isNext ? "from-primary/10 to-card" : "from-card to-muted/60"} p-3 shadow-sm ring-1 ${isNext ? "ring-primary/50" : "ring-border"} transition-all hover:shadow-md ${ring}">
+          <div class="flex w-14 shrink-0 flex-col items-center justify-center rounded-xl ${isNext ? "bg-gradient-to-b from-primary/20 to-primary/10 text-primary-dark" : "bg-gradient-to-b from-card to-muted text-foreground ring-1 ring-border"} tabular-nums">
+            <span class="text-[13px] font-extrabold">${c.s}</span>
+            <span class="text-[10px] font-semibold opacity-70">${c.e}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="truncate text-sm font-bold">${c.t}</h3>${b}
+            </div>
+            <p class="mt-1 truncate text-xs text-muted-foreground">${c.l}</p>
+            <div class="mt-2 flex items-center gap-3 text-[11px] font-semibold text-foreground/70">
+              <span class="flex min-w-0 items-center gap-1"><re-icon icon="location" size="12" class="stroke-2"></re-icon><span class="truncate">${c.r}</span></span>
+              <span class="flex shrink-0 items-center gap-1"><re-icon icon="circle-info" size="12" class="stroke-2"></re-icon>${c.m}</span>
+            </div>
+          </div>
+        </a>`;
+      function renderDay(i) {
+        const x = DAYS[i], list = SCHEDULE[i];
+        $("#week").innerHTML = DAYS.map((d, j) => dayBtn(d, j, j === i)).join("");
+        $("#day-summary").textContent = list.length
+          ? `${x.n}, ${x.d} November: ${list.length} kelas`
+          : `${x.n}, ${x.d} November`;
+        $("#schedule-list").innerHTML = list.length
+          ? list.map((c, k) => {
+              const isNext = i === 0 && k === nextIdx;
+              const b = i !== 0 ? badge(`${x.k}, ${x.d} Nov`, "bg-gradient-to-b from-card to-muted text-secondary-foreground ring-1 ring-border")
+                : isNext ? badge("Berikutnya", "bg-gradient-to-b from-primary to-primary-dark text-primary-foreground")
+                : badge("Hari ini", "bg-gradient-to-b from-primary/10 to-primary/20 text-primary-dark");
+              return classCard(c, b, isNext);
+            }).join("")
+          : `<div class="rounded-xl border border-dashed border-border bg-gradient-to-b from-card/80 to-muted/60 p-5 text-center">
+               <p class="text-sm font-bold">Tidak ada kuliah</p>
+               <p class="mt-1 text-xs leading-5 text-muted-foreground">Waktu yang pas untuk membaca materi di rak kuliahmu.</p>
+               <a href="ui-student-materials.html" class="mt-3 inline-flex h-9 items-center rounded-xl bg-gradient-to-b from-primary to-primary-dark px-4 text-xs font-bold text-primary-foreground ${ring}">Buka materi</a>
+             </div>`;
+      }
+      $("#week").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-day]");
+        if (b) renderDay(+b.dataset.day);
+      });
+      renderDay(0);
+
+      // Materi terbaru + filter tipe
+      const TYPES = ["Semua", "PDF", "PPT", "DOC", "MP4"];
+      function renderMaterials(type) {
+        $("#type-filter").innerHTML = TYPES.map((t) => {
+          const on = t === type;
+          return `<button type="button" data-type="${t}" aria-pressed="${on}" class="inline-flex h-8 shrink-0 items-center rounded-xl px-3.5 text-xs font-bold transition-colors active:translate-y-px ${ring} ${on ? "bg-gradient-to-b from-primary to-primary-dark text-primary-foreground" : "bg-gradient-to-b from-card to-muted/60 text-muted-foreground ring-1 ring-border"}">${t}</button>`;
+        }).join("");
+        const rows = MATERIALS.filter((m) => type === "Semua" || m.type === type);
+        $("#materials").innerHTML = rows.length ? rows.map((m) => `
+          <a href="ui-student-materials.html#${m.h}" class="group flex w-64 shrink-0 snap-start items-center gap-3 rounded-xl bg-gradient-to-b from-card to-muted/60 p-3 shadow-sm ring-1 ring-border transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${ring}">
+            <img src="/public/brand/${m.icon}.png" alt="${m.type}" class="size-11 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110" />
+            <div class="min-w-0 flex-1">
+              <h3 class="line-clamp-2 text-xs leading-4 font-bold">${m.t}</h3>
+              <p class="mt-1 truncate text-[11px] text-muted-foreground">${m.c}</p>
+            </div>
+            <div class="flex shrink-0 flex-col items-end justify-center gap-1 border-l border-border pl-3">
+              <span class="text-[10px] font-semibold text-muted-foreground">${m.mo}</span>
+              <span class="text-[13px] font-extrabold tabular-nums text-foreground">${m.d}</span>
+            </div>
+          </a>`).join("") : `<p class="w-full py-4 text-center text-xs text-muted-foreground">Belum ada materi bertipe ${type}.</p>`;
+      }
+      $("#type-filter").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-type]");
+        if (b) renderMaterials(b.dataset.type);
+      });
+      renderMaterials("Semua");
+
+      // Notifikasi
+      function renderNotifs() {
+        $("#notif-list").innerHTML = NOTIFS.map((n) => `
+          <li class="flex items-start gap-3 rounded-xl p-3 ring-1 ring-border ${n.unread ? "bg-gradient-to-br from-primary/10 to-card" : "bg-gradient-to-b from-card to-muted/60"}">
+            <span class="mt-1.5 size-2 shrink-0 rounded-full ${n.unread ? "bg-primary" : "bg-border"}"></span>
+            <div class="min-w-0"><p class="text-sm font-bold">${n.t}</p><p class="mt-0.5 text-xs text-muted-foreground">${n.s}</p></div>
+          </li>`).join("");
+        $("#notif-dot").hidden = !NOTIFS.some((n) => n.unread);
+      }
+      $("#read-all").addEventListener("click", () => { NOTIFS.forEach((n) => (n.unread = false)); renderNotifs(); });
+      renderNotifs();
+
+      // Bottom sheet
+      document.addEventListener("click", (e) => {
+        const o = e.target.closest("[data-open]");
+        if (o) return document.getElementById(o.dataset.open).showModal();
+        if (e.target.closest("[data-close]")) return e.target.closest("dialog").close();
+        if (e.target.matches("dialog.sheet")) e.target.close();
+      });
+    </script>
   </body>
 </html>

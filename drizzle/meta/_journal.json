@@ -22,6 +22,20 @@
       "when": 1795447666535,
       "tag": "0002_jadwal_tanggal_final",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796271384189,
+      "tag": "0003_third_stellaris",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796899478238,
+      "tag": "0004_redundant_lockjaw",
+      "breakpoints": true
     }
   ]
 }

@@ -113,6 +113,7 @@ studentconnect/
     │   │   └── components/
     │   └── materials/
     │       ├── actions.ts
+    │       ├── file-url.ts         # Helper URL file Blob private
     │       ├── repository.ts
     │       ├── service.ts          # Kepemilikan materi oleh dosen
     │       ├── schema.ts
@@ -153,7 +154,8 @@ src/app/
 │   │   └── settings/page.tsx       # /settings
 │   ├── onboarding/page.tsx         # /onboarding
 │   └── unauthorized/page.tsx       # /unauthorized
-├── api/                            # route handler bila diperlukan
+├── api/
+│   └── materials/[materiId]/file/route.ts # stream file Blob private
 ├── layout.tsx                      # root layout
 ├── manifest.ts                     # manifest PWA
 ├── globals.css                     # Tailwind dan token shadcn
@@ -205,15 +207,17 @@ src/app/
 
 Contoh tambah materi:
 
-1. Dosen membuka `/materials` dan memilih aksi tambah materi.
-2. Drawer form memakai TanStack Form dan schema Zod di klien.
+1. Dosen membuka `/materials`, memilih mata kuliah pada filter, lalu memilih aksi tambah materi.
+2. Drawer form memakai TanStack Form dan schema Zod di klien; mata kuliah ditampilkan read-only dari filter aktif.
 3. Form memanggil server action `createMaterial` di `src/modules/materials/actions.ts`.
-4. Action memeriksa session, peran `dosen`, dan kepemilikan mata kuliah.
+4. Action memeriksa session, peran `dosen`, dan kepemilikan mata kuliah; kepemilikan diturunkan dari `mata_kuliah.id_dosen`.
 5. Action memvalidasi input dengan schema Zod yang sama.
 6. Action memanggil `src/modules/materials/service.ts`.
 7. Service memanggil `src/modules/materials/repository.ts`; query Drizzle menulis ke Neon.
 8. Action memanggil `revalidatePath("/materials")` dan menutup drawer.
 9. Halaman daftar menampilkan data terbaru.
+
+Untuk file Vercel Blob yang bersifat private, tautan “Buka materi” mengarah ke `/api/materials/[materiId]/file`. Route handler memeriksa session, peran, dan kepemilikan, lalu mengalirkan file dari Blob memakai `get(..., { access: "private" })`.
 
 ---
 

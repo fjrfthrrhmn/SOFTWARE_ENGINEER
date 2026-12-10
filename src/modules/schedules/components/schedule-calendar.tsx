@@ -16,6 +16,7 @@ import {
   formatFullDate,
   formatMonth,
   isDateDisabled,
+  scheduleDisplayStatus,
   shiftMonth,
 } from "@/modules/schedules/filter-schedules"
 import type {
@@ -61,10 +62,13 @@ export function ScheduleCalendar({
 }: ScheduleCalendarProps) {
   const cells = useMemo(() => calendarCells(monthKey), [monthKey])
   const dots = useMemo(() => {
-    const map = new Map<string, "aktif" | "dibatalkan">()
+    const map = new Map<string, "aktif" | "selesai" | "dibatalkan">()
+    const priority = { aktif: 3, selesai: 2, dibatalkan: 1 } as const
     for (const event of monthEvents) {
-      if (event.status === "aktif" || !map.has(event.tanggal)) {
-        map.set(event.tanggal, event.status)
+      const status = scheduleDisplayStatus(event)
+      const current = map.get(event.tanggal)
+      if (!current || priority[status] > priority[current]) {
+        map.set(event.tanggal, status)
       }
     }
     return map
@@ -146,20 +150,22 @@ export function ScheduleCalendar({
                 )}
               >
                 <span className="tabular-nums">{cell.day}</span>
-                <span className="flex h-1 items-center justify-center">
-                  {dot ? (
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "size-1 rounded-full",
-                        dot === "aktif"
-                          ? "bg-primary"
-                          : "bg-muted-foreground/50",
-                        selected ? "!bg-primary-foreground" : "",
-                      )}
-                    />
-                  ) : null}
-                </span>
+                    <span className="flex h-1 items-center justify-center">
+                      {dot ? (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "size-1 rounded-full",
+                            dot === "aktif"
+                              ? "bg-primary"
+                              : dot === "selesai"
+                                ? "bg-emerald-500"
+                                : "bg-muted-foreground/50",
+                            selected ? "!bg-primary-foreground" : "",
+                          )}
+                        />
+                      ) : null}
+                    </span>
               </button>
             )
           })}
@@ -170,6 +176,10 @@ export function ScheduleCalendar({
             <span className="flex items-center gap-1.5">
               <span className="size-1.5 rounded-full bg-primary" />
               Jadwal aktif
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              Selesai
             </span>
             <span className="flex items-center gap-1.5">
               <span className="size-1.5 rounded-full bg-muted-foreground/50" />
@@ -209,7 +219,8 @@ export function ScheduleCalendar({
       {dayEvents.length ? (
         <div className="flex flex-col gap-2.5">
           {dayEvents.map((event) => {
-            const active = event.status === "aktif"
+            const status = scheduleDisplayStatus(event)
+            const active = status === "aktif"
 
             return (
               <article
@@ -227,9 +238,16 @@ export function ScheduleCalendar({
                   </div>
                   <Badge
                     variant={active ? "default" : "secondary"}
-                    className="rounded-full"
+                    className={cn(
+                      "rounded-full",
+                      status === "selesai" && "bg-emerald-500/10 text-emerald-700",
+                    )}
                   >
-                    {active ? "Aktif" : "Dibatalkan"}
+                    {status === "aktif"
+                      ? "Aktif"
+                      : status === "selesai"
+                        ? "Selesai"
+                        : "Dibatalkan"}
                   </Badge>
                 </div>
 

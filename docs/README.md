@@ -74,7 +74,8 @@ npm run build       # production build
 npm run start       # jalankan hasil build
 npm run db:generate # generate migrasi dari schema Drizzle
 npm run db:migrate  # terapkan migrasi ke Neon
-npm run db:seed     # isi data awal
+npm run db:seed     # isi data awal demo
+npm run db:seed:master # isi data master production (admin + prodi + dosen + mahasiswa + MK + kurikulum)
 npm run test:e2e    # jalankan E2E (APP_URL default localhost:3000)
 ```
 
@@ -83,7 +84,7 @@ npm run test:e2e    # jalankan E2E (APP_URL default localhost:3000)
 - `DATABASE_URL` tidak terbaca: pastikan file bernama `.env.local` di root proyek, bukan `.env`.
 - Port 3000 dipakai proses lain: jalankan `npm run dev -- -p 3001`.
 - Migrasi gagal: periksa connection string Neon, SSL, dan hak akses database.
-- Seed gagal: pastikan `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD` terisi; seed juga berhenti jika tabel `pengguna` sudah berisi data.
+- Seed gagal: pastikan `SEED_ADMIN_EMAIL` dan `SEED_ADMIN_PASSWORD` terisi; `db:seed` (demo) berhenti jika tabel `pengguna` sudah berisi data. `db:seed:master` idempoten (aman dijalankan ulang) dan butuh `SEED_DOSEN_DEFAULT_PASSWORD` + `SEED_MAHASISWA_DEFAULT_PASSWORD`.
 - E2E gagal terhubung: jalankan aplikasi lebih dulu atau set `APP_URL`. E2E dijalankan di CI.
 
 ```bash

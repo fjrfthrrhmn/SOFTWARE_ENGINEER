@@ -48,6 +48,8 @@ export type UserSort = UserFilters["sort"]
 
 export type StudyProgramOption = Pick<StudyProgram, "id" | "nama">
 
+export type UserRoleCounts = Record<UserRole, number>
+
 export type UserRoleInput = Extract<UserRole, "mahasiswa" | "dosen">
 
 export type CreateUserInput = {

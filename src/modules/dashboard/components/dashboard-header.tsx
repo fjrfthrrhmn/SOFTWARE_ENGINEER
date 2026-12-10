@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Bell } from "reicon-react"
+import { Bell, ChevronRight } from "reicon-react"
 import { LogoutButton } from "@/modules/auth/components/logout-button"
 import type { UserWithProfile } from "@/modules/users/types"
 import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar"
@@ -80,6 +80,13 @@ export function DashboardHeader({ user }: { user: UserWithProfile }) {
                 </PopoverDescription>
               </div>
               <Separator />
+              <Link
+                href="/dashboard/profile"
+                className="flex h-9 items-center justify-between rounded-lg px-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+              >
+                Lihat profil
+                <ChevronRight size={16} className="text-muted-foreground" />
+              </Link>
               <div>
                 <LogoutButton />
               </div>

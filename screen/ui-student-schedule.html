@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c9cf0" />
+    <title>StudentConnect | Jadwal Kuliah</title>
+    <link rel="icon" href="../public/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3/dist/index.global.js"></script>
+    <script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        --radius: 0.95rem;
+        --radius-sm: calc(var(--radius) * 0.6);
+        --radius-md: calc(var(--radius) * 0.8);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) * 1.4);
+        --radius-2xl: calc(var(--radius) * 1.8);
+        --radius-3xl: calc(var(--radius) * 2.2);
+        --color-background: oklch(1 0 0);
+        --color-foreground: oklch(0.141 0.005 285.823);
+        --color-card: oklch(1 0 0);
+        --color-primary: #1c9cf0;
+        --color-primary-foreground: oklch(0.97 0.014 254.604);
+        --color-secondary: oklch(0.967 0.001 286.375);
+        --color-muted: oklch(0.967 0.001 286.375);
+        --color-muted-foreground: oklch(0.552 0.016 285.938);
+        --color-accent: oklch(0.967 0.001 286.375);
+        --color-destructive: oklch(0.577 0.245 27.325);
+        --color-border: oklch(0.92 0.004 286.32);
+        --color-ring: oklch(0.705 0.015 286.067);
+      }
+    </style>
+    <style>
+      html { -webkit-tap-highlight-color: transparent; }
+      .paper-grid {
+        background-image:
+          linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px),
+          linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px, transparent 1px);
+        background-size: 26px 26px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+      }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+      @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: no-preference) {
+        .enter { animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .bob { animation: bob 6s ease-in-out infinite; }
+        #sheet .panel { animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        #sheet .scrim { animation: fade 0.25s ease both; }
+      }
+      .no-bar { scrollbar-width: none; }
+      .no-bar::-webkit-scrollbar { display: none; }
+    </style>
+  </head>
+  <body class="min-h-dvh bg-background text-foreground antialiased">
+    <div class="relative mx-auto flex min-h-dvh w-full max-w-[640px] flex-col bg-background sm:border-x sm:border-border">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="paper-grid absolute inset-0 opacity-60"></div>
+        <div class="absolute -top-28 left-1/2 size-64 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"></div>
+      </div>
+
+      <header class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-background/50 px-5 py-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] backdrop-blur-md sm:px-6">
+        <a href="#" aria-label="StudentConnect" class="flex items-center gap-2 rounded-lg focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+          <img src="../public/brand/icon.png" alt="" class="size-9 rounded-lg ring-1 ring-border" />
+          <span class="text-sm font-extrabold tracking-tight">StudentConnect</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Notifikasi" class="relative flex size-10 items-center justify-center rounded-full bg-card shadow-sm ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+            <re-icon icon="bell" size="18" class="stroke-2"></re-icon>
+            <span class="absolute top-2.5 right-2.5 size-2 rounded-full bg-destructive ring-2 ring-card"></span>
+          </button>
+          <button type="button" aria-label="Buka profil Nadia" class="flex size-10 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground shadow-sm ring-2 ring-card active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">NP</button>
+        </div>
+      </header>
+
+      <main class="relative flex flex-1 flex-col gap-5 px-5 pt-6 pb-32 sm:px-6">
+        <section class="enter flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="todayLabel" class="text-xs font-semibold text-primary"></p>
+            <h1 class="mt-1.5 text-[22px] leading-tight font-extrabold tracking-tight text-balance sm:text-2xl">Jadwal Kuliah</h1>
+            <p class="mt-1.5 max-w-[30ch] text-sm leading-6 text-muted-foreground">Lihat jadwal kelas pada kurikulum program studimu, per bulan atau per minggu.</p>
+          </div>
+          <img src="../public/brand/calendar.png" alt="" aria-hidden="true" class="bob size-24 shrink-0 object-contain drop-shadow-sm sm:size-28" />
+        </section>
+
+        <section aria-label="Ringkasan" class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-lg bg-linear-to-b from-primary to-primary/50 p-3 ring-1 ring-primary/30">
+            <p class="text-[11px] font-semibold text-foreground/80">Kelas hari ini</p>
+            <p id="stToday" class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums">0</p>
+          </div>
+          <div class="rounded-lg bg-card p-3 shadow-sm ring-1 ring-border">
+            <p class="text-[11px] font-semibold text-muted-foreground">Kelas per minggu</p>
+            <p id="stWeek" class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums">0</p>
+          </div>
+          <div class="rounded-lg bg-card p-3 shadow-sm ring-1 ring-border">
+            <p class="text-[11px] font-semibold text-muted-foreground">Total SKS</p>
+            <p id="stSks" class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums">0</p>
+          </div>
+        </section>
+
+        <section aria-label="Cari dan filter jadwal">
+          <div class="flex items-center gap-2">
+            <form id="searchForm" role="search" class="relative flex-1">
+              <label for="q" class="sr-only">Cari mata kuliah</label>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input id="q" type="search" autocomplete="off" maxlength="60" placeholder="Cari mata kuliah atau dosen" class="h-11 w-full rounded-full bg-card pr-12 pl-10 text-sm shadow-sm ring-1 ring-border placeholder:text-muted-foreground focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden" />
+              <button type="submit" aria-label="Cari jadwal" class="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-foreground active:translate-y-[-45%] focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+                <re-icon icon="chevron-right" size="16" class="stroke-2"></re-icon>
+              </button>
+            </form>
+            <button id="filterBtn" type="button" aria-haspopup="dialog" class="relative flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-foreground shadow-sm active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
+              Filter
+              <span id="fCount" class="hidden size-5 items-center justify-center rounded-full bg-foreground text-[10px] font-extrabold text-background"></span>
+            </button>
+          </div>
+          <p class="mt-2 px-1 text-[11px] text-muted-foreground">Tekan Enter untuk melihat hasil pencarian.</p>
+        </section>
+
+        <section aria-label="Tampilan jadwal">
+          <div role="tablist" aria-label="Mode tampilan" class="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
+            <button type="button" role="tab" id="tab-calendar" aria-selected="true" aria-controls="panel-calendar" data-view="calendar" class="h-9 rounded-md text-xs font-bold text-muted-foreground transition-colors active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-border">Kalender</button>
+            <button type="button" role="tab" id="tab-week" aria-selected="false" aria-controls="panel-week" data-view="week" class="h-9 rounded-md text-xs font-bold text-muted-foreground transition-colors active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-border">Mingguan</button>
+          </div>
+
+          <div role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" data-panel="calendar" class="mt-4">
+            <div class="rounded-lg bg-card p-3 shadow-sm ring-1 ring-border">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" id="calPrev" aria-label="Bulan sebelumnya" class="flex size-9 items-center justify-center rounded-full bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="chevron-left" size="16" class="stroke-2"></re-icon></button>
+                <h2 id="calLabel" class="text-sm font-bold" aria-live="polite"></h2>
+                <button type="button" id="calNext" aria-label="Bulan berikutnya" class="flex size-9 items-center justify-center rounded-full bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="chevron-right" size="16" class="stroke-2"></re-icon></button>
+              </div>
+              <div class="mt-3 grid grid-cols-7 text-center text-[11px] font-semibold text-muted-foreground" aria-hidden="true">
+                <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+              </div>
+              <div id="calGrid" class="mt-1 grid grid-cols-7 gap-y-1"></div>
+            </div>
+
+            <div class="mt-5 flex items-baseline justify-between gap-3">
+              <h2 id="dayTitle" class="text-base font-bold tracking-tight"></h2>
+              <span id="dayCount" class="text-xs font-semibold text-muted-foreground"></span>
+            </div>
+            <div id="dayList" class="mt-3 flex flex-col gap-2.5"></div>
+          </div>
+
+          <div role="tabpanel" id="panel-week" aria-labelledby="tab-week" data-panel="week" class="mt-4 hidden">
+            <div class="flex items-center justify-between gap-2 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border">
+              <button type="button" id="weekPrev" aria-label="Minggu sebelumnya" class="flex size-9 items-center justify-center rounded-full bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="chevron-left" size="16" class="stroke-2"></re-icon></button>
+              <div class="text-center">
+                <h2 id="weekLabel" class="text-sm font-bold" aria-live="polite"></h2>
+                <button type="button" id="weekNow" class="mt-0.5 rounded text-[11px] font-bold text-primary focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">Ke minggu ini</button>
+              </div>
+              <button type="button" id="weekNext" aria-label="Minggu berikutnya" class="flex size-9 items-center justify-center rounded-full bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="chevron-right" size="16" class="stroke-2"></re-icon></button>
+            </div>
+            <div id="weekList" class="mt-5 flex flex-col gap-6"></div>
+          </div>
+        </section>
+      </main>
+
+      <div class="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[640px] px-5 pb-[calc(1rem_+_env(safe-area-inset-bottom))]">
+        <nav aria-label="Navigasi utama" class="pointer-events-auto mx-auto flex w-fit items-center gap-1 rounded-full bg-card/90 p-1.5 shadow-lg ring-1 ring-border backdrop-blur-md">
+          <a href="ui-dashboard-student.html" aria-label="Beranda" class="flex size-11 items-center justify-center rounded-full text-muted-foreground focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="home" size="20" class="stroke-2"></re-icon></a>
+          <a href="ui-student-schedule.html" aria-current="page" class="flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-xs font-bold text-foreground focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="calendar-days" size="20" class="stroke-2"></re-icon>Jadwal</a>
+          <a href="#" aria-label="Mata Kuliah" class="flex size-11 items-center justify-center rounded-full text-muted-foreground focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"><re-icon icon="book-open" size="20" class="stroke-2"></re-icon></a>
+        </nav>
+      </div>
+    </div>
+
+    <div id="sheet" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button type="button" data-close aria-label="Tutup" tabindex="-1" class="scrim absolute inset-0 bg-foreground/40 backdrop-blur-[2px]"></button>
+      <div class="panel absolute inset-x-0 bottom-0 mx-auto flex max-h-[85dvh] w-full max-w-[640px] flex-col rounded-t-3xl bg-background shadow-2xl ring-1 ring-border">
+        <div class="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-border"></div>
+        <div class="flex shrink-0 items-start justify-between gap-3 px-5 pt-3 pb-3">
+          <div class="min-w-0">
+            <h2 id="sheetTitle" class="text-base font-extrabold tracking-tight"></h2>
+            <p id="sheetSub" class="mt-0.5 text-xs text-muted-foreground"></p>
+          </div>
+          <button type="button" data-close id="sheetClose" aria-label="Tutup" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div id="sheetBody" class="overflow-y-auto px-5 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))]"></div>
+      </div>
+    </div>
+
+    <script>
+      const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      // dow mengikuti Date.getDay(): 1 = Senin ... 6 = Sabtu
+      const S = [
+        { n: "Basis Data", c: "IF204", d: "Dr. Rina Kartika", r: "Ruang 3.12", w: 1, s: "08:00", e: "10:30", k: 3 },
+        { n: "Pemrograman Web", c: "IF205", d: "Bayu Prasetyo, M.Kom.", r: "Lab Komputer 2", w: 1, s: "13:00", e: "15:30", k: 3 },
+        { n: "Algoritma & Struktur Data", c: "IF206", d: "Sari Wulandari, M.Sc.", r: "Ruang 2.04", w: 2, s: "09:00", e: "11:30", k: 3 },
+        { n: "Jaringan Komputer", c: "IF207", d: "Hendra Gunawan, M.T.", r: "Lab Jaringan", w: 3, s: "10:00", e: "12:30", k: 3 },
+        { n: "Basis Data", c: "IF204", d: "Dr. Rina Kartika", r: "Lab Basis Data", w: 4, s: "08:00", e: "09:40", k: 3 },
+        { n: "Pemrograman Web", c: "IF205", d: "Bayu Prasetyo, M.Kom.", r: "Lab Komputer 1", w: 4, s: "13:00", e: "15:30", k: 3 },
+        { n: "Jaringan Komputer", c: "IF207", d: "Hendra Gunawan, M.T.", r: "Lab Jaringan", w: 5, s: "08:00", e: "10:30", k: 3 },
+        { n: "Algoritma & Struktur Data", c: "IF206", d: "Sari Wulandari, M.Sc.", r: "Ruang 2.04", w: 5, s: "13:30", e: "16:00", k: 3 },
+      ];
+      const DOSEN = [...new Set(S.map((i) => i.d))];
+      const F = { days: new Set(), dosen: "" };
+      const today = new Date();
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const same = (a, b) => a.toDateString() === b.toDateString();
+      const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+      const mondayOf = (d) => add(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -((d.getDay() + 6) % 7));
+      const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+      const dot = (t) => t.replace(":", ".");
+      const fLong = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long" });
+      const fMonth = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" });
+      const fShort = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short" });
+      const pass = (i) => (!F.days.size || F.days.has(i.w)) && (!F.dosen || i.d === F.dosen);
+      const on = (d) => S.filter((i) => i.w === d.getDay() && pass(i)).sort((a, b) => a.s.localeCompare(b.s));
+      const chip = (c, t) => `<span class="inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-[10px] font-bold ${c}">${t}</span>`;
+
+      function badge(i, d) {
+        if (!d) return chip("bg-sky-100 text-sky-700", DAYS[i.w]);
+        if (!same(d, today)) return "";
+        const n = today.getHours() * 60 + today.getMinutes();
+        if (n >= mins(i.e)) return chip("bg-muted text-muted-foreground", "Selesai");
+        if (n >= mins(i.s)) return chip("bg-emerald-100 text-emerald-700", "Berlangsung");
+        return chip("bg-sky-100 text-sky-700", "Hari ini");
+      }
+      const meta = (icon, t) => `<span class="flex items-center gap-1"><re-icon icon="${icon}" size="12" class="stroke-2"></re-icon>${esc(t)}</span>`;
+      const card = (i, d) => `
+        <article class="flex gap-3 rounded-lg bg-card p-3 shadow-sm ring-1 ring-border">
+          <div class="flex w-14 shrink-0 flex-col items-center justify-center rounded-md bg-primary/10 py-2 tabular-nums">
+            <span class="text-sm font-extrabold">${dot(i.s)}</span>
+            <span class="text-[10px] font-semibold text-muted-foreground">${dot(i.e)}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="truncate text-sm font-bold">${esc(i.n)}</h3>${badge(i, d)}
+            </div>
+            <p class="mt-1 truncate text-xs text-muted-foreground">${esc(i.d)}</p>
+            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-foreground/70">
+              ${meta("location", i.r)}${meta("user", i.c)}<span class="tabular-nums">${i.k} SKS</span>
+            </div>
+          </div>
+        </article>`;
+      const empty = (t) => `<div class="flex flex-col items-center gap-2 rounded-lg bg-muted/60 px-4 py-6 text-center"><img src="../public/brand/calendar.png" alt="" class="size-12 object-contain opacity-40 grayscale" /><p class="text-xs leading-5 text-muted-foreground">${t}</p></div>`;
+
+      /* Kalender */
+      const cal = { y: today.getFullYear(), m: today.getMonth() };
+      let sel = new Date(today);
+      function renderCal() {
+        $("#calLabel").textContent = fMonth.format(new Date(cal.y, cal.m, 1));
+        const lead = (new Date(cal.y, cal.m, 1).getDay() + 6) % 7;
+        const dim = new Date(cal.y, cal.m + 1, 0).getDate();
+        let h = "<span></span>".repeat(lead);
+        for (let d = 1; d <= dim; d++) {
+          const date = new Date(cal.y, cal.m, d);
+          const n = on(date).length, isSel = same(date, sel), isToday = same(date, today);
+          const cls = isSel ? "bg-primary font-extrabold text-foreground" : isToday ? "font-extrabold text-primary ring-1 ring-primary" : "hover:bg-muted";
+          h += `<button type="button" data-d="${d}" aria-pressed="${isSel}" aria-label="${fLong.format(date)}, ${n} kelas" class="mx-auto flex h-11 w-10 flex-col items-center justify-center rounded-md text-sm font-semibold tabular-nums transition-colors focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none ${cls}">${d}<span class="mt-0.5 flex h-1 gap-0.5">${`<i class="size-1 rounded-full ${isSel ? "bg-foreground" : "bg-primary"}"></i>`.repeat(Math.min(n, 3))}</span></button>`;
+        }
+        $("#calGrid").innerHTML = h;
+      }
+      function renderDay() {
+        const list = on(sel);
+        $("#dayTitle").textContent = fLong.format(sel);
+        $("#dayCount").textContent = `${list.length} kelas`;
+        $("#dayList").innerHTML = list.length ? list.map((i) => card(i, sel)).join("") : empty(F.days.size || F.dosen ? "Tidak ada kelas yang cocok dengan filter di tanggal ini." : "Tidak ada kelas di tanggal ini. Waktunya istirahat atau mengulang materi.");
+      }
+      function shiftMonth(n) {
+        const x = new Date(cal.y, cal.m + n, 1);
+        cal.y = x.getFullYear(); cal.m = x.getMonth();
+        if (sel.getFullYear() !== cal.y || sel.getMonth() !== cal.m) sel = same(new Date(today.getFullYear(), today.getMonth(), 1), x) ? new Date(today) : x;
+        renderCal(); renderDay();
+      }
+      $("#calPrev").onclick = () => shiftMonth(-1);
+      $("#calNext").onclick = () => shiftMonth(1);
+      $("#calGrid").onclick = (e) => {
+        const b = e.target.closest("[data-d]");
+        if (!b) return;
+        sel = new Date(cal.y, cal.m, +b.dataset.d);
+        renderCal(); renderDay();
+      };
+
+      /* Mingguan */
+      let wk = mondayOf(today);
+      function renderWeek() {
+        $("#weekLabel").textContent = `${fShort.format(wk)} – ${fShort.format(add(wk, 5))} ${add(wk, 5).getFullYear()}`;
+        let h = "";
+        for (let k = 0; k < 6; k++) {
+          const d = add(wk, k), list = on(d);
+          h += `<section aria-label="${fLong.format(d)}">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="flex items-center gap-2 text-sm font-bold">${DAYS[d.getDay()]}, ${fShort.format(d)}${same(d, today) ? chip("bg-primary text-foreground", "Hari ini") : ""}</h3>
+              <span class="text-[11px] font-semibold text-muted-foreground">${list.length} kelas</span>
+            </div>
+            <div class="mt-2 flex flex-col gap-2.5">${list.length ? list.map((i) => card(i, d)).join("") : `<p class="rounded-lg bg-muted/60 px-3 py-3 text-xs text-muted-foreground">Tidak ada kelas.</p>`}</div>
+          </section>`;
+        }
+        $("#weekList").innerHTML = h;
+      }
+      $("#weekPrev").onclick = () => { wk = add(wk, -7); renderWeek(); };
+      $("#weekNext").onclick = () => { wk = add(wk, 7); renderWeek(); };
+      $("#weekNow").onclick = () => { wk = mondayOf(today); renderWeek(); };
+
+      /* Mode tampilan */
+      const tabs = [...document.querySelectorAll("[data-view]")];
+      function showView(v) {
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === v)));
+        document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== v));
+      }
+      tabs.forEach((t, i) => {
+        t.onclick = () => showView(t.dataset.view);
+        t.onkeydown = (e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          n.focus(); showView(n.dataset.view);
+        };
+      });
+
+      /* Drawer (bottom sheet) */
+      const sheet = $("#sheet");
+      let lastFocus = null;
+      function openSheet(title, sub, html) {
+        lastFocus = document.activeElement;
+        $("#sheetTitle").textContent = title;
+        $("#sheetSub").textContent = sub;
+        $("#sheetBody").innerHTML = html;
+        sheet.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        $("#sheetClose").focus();
+      }
+      function closeSheet() {
+        sheet.classList.add("hidden");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      sheet.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.classList.contains("hidden")) closeSheet(); });
+
+      /* Pencarian → drawer berisi kartu jadwal */
+      const filterNote = () => {
+        const p = [...F.days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => DAYS[d]);
+        if (F.dosen) p.push(F.dosen);
+        return p.length ? `<p class="mb-3 rounded-lg bg-muted px-3 py-2 text-[11px] font-semibold text-muted-foreground">Filter aktif: ${esc(p.join(", "))}</p>` : "";
+      };
+      $("#searchForm").onsubmit = (e) => {
+        e.preventDefault();
+        const raw = $("#q").value.trim();
+        if (!raw) { $("#q").focus(); return; }
+        const k = raw.toLowerCase();
+        const r = S.filter((i) => pass(i) && `${i.n} ${i.c} ${i.d}`.toLowerCase().includes(k)).sort((a, b) => ((a.w + 6) % 7) - ((b.w + 6) % 7) || a.s.localeCompare(b.s));
+        openSheet("Hasil pencarian", `${r.length} jadwal untuk “${raw}”`, filterNote() + (r.length ? `<div class="flex flex-col gap-2.5">${r.map((i) => card(i, null)).join("")}</div>` : empty(`Tidak ada jadwal untuk “${esc(raw)}”. Coba kata kunci lain atau ubah filter.`)));
+      };
+
+      /* Filter */
+      const chipCls = "h-10 rounded-full px-4 text-xs font-bold ring-1 ring-border bg-card text-muted-foreground transition-colors focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none aria-pressed:bg-primary aria-pressed:text-foreground aria-pressed:ring-primary";
+      function updateCount() {
+        const n = F.days.size + (F.dosen ? 1 : 0), el = $("#fCount");
+        el.textContent = n; el.classList.toggle("hidden", !n); el.classList.toggle("flex", !!n);
+      }
+      function refresh() { updateCount(); renderCal(); renderDay(); renderWeek(); }
+      $("#filterBtn").onclick = () => {
+        const chips = [1, 2, 3, 4, 5, 6].map((d) => `<button type="button" data-chip="${d}" aria-pressed="${F.days.has(d)}" class="${chipCls}">${DAYS[d]}</button>`).join("");
+        const opts = ['<option value="">Semua dosen</option>'].concat(DOSEN.map((d) => `<option ${d === F.dosen ? "selected" : ""}>${esc(d)}</option>`)).join("");
+        openSheet("Filter jadwal", "Berlaku untuk tampilan kalender, mingguan, dan pencarian.", `
+          <p class="text-xs font-bold">Hari kuliah</p>
+          <div class="mt-2 flex flex-wrap gap-2">${chips}</div>
+          <label for="fDosen" class="mt-5 block text-xs font-bold">Dosen pengampu</label>
+          <select id="fDosen" class="mt-2 h-11 w-full rounded-lg bg-card px-3 text-sm ring-1 ring-border focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">${opts}</select>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <button type="button" id="fReset" class="h-11 rounded-full bg-muted text-sm font-bold active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">Reset</button>
+            <button type="button" id="fApply" class="h-11 rounded-full bg-primary text-sm font-bold text-foreground active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none">Terapkan filter</button>
+          </div>`);
+      };
+      $("#sheetBody").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-chip]");
+        if (c) { c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); return; }
+        if (e.target.closest("#fReset")) {
+          F.days.clear(); F.dosen = ""; refresh(); closeSheet();
+        } else if (e.target.closest("#fApply")) {
+          F.days = new Set([...document.querySelectorAll("[data-chip][aria-pressed=true]")].map((b) => +b.dataset.chip));
+          F.dosen = $("#fDosen").value; refresh(); closeSheet();
+        }
+      });
+
+      /* Init */
+      $("#todayLabel").textContent = fLong.format(today) + " " + today.getFullYear();
+      $("#stToday").textContent = S.filter((i) => i.w === today.getDay()).length;
+      $("#stWeek").textContent = S.length;
+      $("#stSks").textContent = [...new Map(S.map((i) => [i.c, i.k]))].reduce((a, [, k]) => a + k, 0);
+      refresh();
+    </script>
+  </body>
+</html>

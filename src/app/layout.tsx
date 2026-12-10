@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         fontHeading.variable,
       )}
     >
-      <body className="min-h-full">
+      <body className="min-h-full" suppressHydrationWarning>
         <ThemeProvider>
           <NuqsAdapter>
             <div className="mx-auto flex min-h-dvh w-full max-w-160 flex-col">

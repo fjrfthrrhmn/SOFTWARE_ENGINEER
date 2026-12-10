@@ -4,7 +4,15 @@ import { requireRole } from "@/lib/auth";
 import { AdminDashboard } from "@/modules/dashboard/admin/admin-dashboard";
 import { LecturerDashboard } from "@/modules/dashboard/lecturer/lecturer-dashboard";
 import { StudentDashboard } from "@/modules/dashboard/student/student-dashboard";
-import { getUserProfile } from "@/modules/users/repository";
+import {
+  listCoursesForLecturer,
+  listCoursesForStudent,
+  listMaterialsForLecturer,
+  listMaterialsForStudent,
+} from "@/modules/materials/repository";
+import { toDateKey } from "@/modules/schedules/filter-schedules";
+import { listCurriculumOptions, listSchedules } from "@/modules/schedules/repository";
+import { countUsersByRole, getUserProfile, listStudyPrograms } from "@/modules/users/repository";
 
 export const metadata: Metadata = {
   title: "StudentConnect | Dashboard",
@@ -21,8 +29,69 @@ export default async function DashboardPage() {
   await delay(1000);
 
   if (!user) redirect("/login");
-  if (user.role === "admin") return <AdminDashboard user={user} />;
-  if (user.role === "dosen") return <LecturerDashboard user={user} />;
-  if (user.role === "mahasiswa") return <StudentDashboard user={user} />;
+
+  if (user.role === "admin") {
+    const [counts, studyPrograms, curriculumOptions] = await Promise.all([
+      countUsersByRole(),
+      listStudyPrograms(),
+      listCurriculumOptions(),
+    ]);
+
+    return (
+      <AdminDashboard
+        user={user}
+        counts={counts}
+        studyPrograms={studyPrograms}
+        curriculumOptions={curriculumOptions}
+        selectedDate={toDateKey(new Date())}
+      />
+    );
+  }
+
+  if (user.role === "dosen") {
+    if (!user.profile) {
+      return <LecturerDashboard user={user} schedules={[]} materials={[]} courses={[]} />;
+    }
+
+    const [schedules, materials, courses] = await Promise.all([
+      listSchedules({ role: "dosen", idDosen: user.profile.id }),
+      listMaterialsForLecturer(user.profile.id),
+      listCoursesForLecturer(user.profile.id),
+    ]);
+
+    return <LecturerDashboard user={user} schedules={schedules} materials={materials} courses={courses} />;
+  }
+
+  if (user.role === "mahasiswa") {
+    if (!user.profile) {
+      return (
+        <StudentDashboard
+          user={user}
+          schedules={[]}
+          materials={[]}
+          courses={[]}
+        />
+      );
+    }
+
+    const [schedules, materials, courses] = await Promise.all([
+      listSchedules({
+        role: "mahasiswa",
+        idProgramStudi: user.profile.idProgramStudi,
+      }),
+      listMaterialsForStudent(user.profile.idProgramStudi),
+      listCoursesForStudent(user.profile.idProgramStudi),
+    ]);
+
+    return (
+      <StudentDashboard
+        user={user}
+        schedules={schedules}
+        materials={materials}
+        courses={courses}
+      />
+    );
+  }
+
   return null;
 }

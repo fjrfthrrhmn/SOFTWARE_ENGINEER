@@ -11,6 +11,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/db/seed.ts",
+    "db:seed:master": "tsx src/db/seed.masterdata.ts",
     "db:reset": "tsx src/db/reset.ts"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "@tabler/icons-react": "^3.51.0",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-table": "^9.3.1",
+    "@vercel/blob": "^2.9.0",
     "axios": "^1.21.1",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",

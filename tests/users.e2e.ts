@@ -306,6 +306,46 @@ describe("dashboard pengguna", () => {
   })
 })
 
+test("creates a lecturer from the dashboard quick action", async ({
+  app,
+  screen,
+  browser,
+}) => {
+  const user = makeDosen()
+  const email = process.env.SEED_ADMIN_EMAIL
+  const password = process.env.SEED_ADMIN_PASSWORD
+
+  if (!email || !password) {
+    throw new Error("SEED_ADMIN_EMAIL dan SEED_ADMIN_PASSWORD wajib diisi.")
+  }
+
+  await app.open("/login")
+  await screen.getByLabel("Email").fill(email)
+  await screen.getByLabel("Kata Sandi").fill(password)
+  await screen.getByRole("button", "Masuk").click()
+  await expect(browser).toHaveURL("/onboarding")
+
+  await app.open("/dashboard")
+  await screen
+    .getByRole("button", "Tambah Pengguna", { exact: false })
+    .click()
+
+  const drawer = screen.getByRole("dialog", "Tambah Pengguna Baru")
+  await drawer.getByLabel("Email").fill(user.email)
+  await drawer.getByLabel("Nama Lengkap").fill(user.name)
+  await drawer.getByLabel("NIM / Kode Dosen").fill(user.code)
+  await drawer.getByRole("combobox", "Peran").click()
+  await screen.getByRole("option", "Dosen").click()
+  await drawer.getByLabel("Kata Sandi").fill(user.password)
+  await drawer.getByRole("button", "Simpan Pengguna").click()
+
+  await expect(browser).toHaveURL("/dashboard/users")
+  await expect(screen.getByRole("heading", "Kelola Pengguna")).toBeVisible()
+
+  await screen.getByLabel("Cari pengguna").fill(user.code)
+  await expect(screen.getByText(user.name)).toBeVisible()
+})
+
 test("non-admin cannot open the users page", async ({ app, screen, browser }) => {
   await app.open("/login")
   await screen.getByLabel("Email").fill("dhandy.amir@studentconnect.local")

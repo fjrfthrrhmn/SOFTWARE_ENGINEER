@@ -98,6 +98,7 @@ export async function listCurriculumOptions(): Promise<CurriculumOption[]> {
       namaMataKuliah: mataKuliah.namaMataKuliah,
       sks: mataKuliah.sks,
       tahunKurikulum: kurikulum.tahunKurikulum,
+      semester: kurikulum.semester,
       programStudiId: programStudi.id,
       programStudiNama: programStudi.nama,
       dosenId: dosen.id,
@@ -107,7 +108,11 @@ export async function listCurriculumOptions(): Promise<CurriculumOption[]> {
     .innerJoin(mataKuliah, eq(mataKuliah.id, kurikulum.idMataKuliah))
     .innerJoin(programStudi, eq(programStudi.id, kurikulum.idProgramStudi))
     .innerJoin(dosen, eq(dosen.id, mataKuliah.idDosen))
-    .orderBy(asc(mataKuliah.kodeMataKuliah), asc(kurikulum.tahunKurikulum))
+    .orderBy(
+      asc(mataKuliah.kodeMataKuliah),
+      asc(kurikulum.tahunKurikulum),
+      asc(kurikulum.semester),
+    )
 
   return rows
 }
@@ -122,6 +127,7 @@ export async function findCurriculumOption(
       namaMataKuliah: mataKuliah.namaMataKuliah,
       sks: mataKuliah.sks,
       tahunKurikulum: kurikulum.tahunKurikulum,
+      semester: kurikulum.semester,
       programStudiId: programStudi.id,
       programStudiNama: programStudi.nama,
       dosenId: dosen.id,

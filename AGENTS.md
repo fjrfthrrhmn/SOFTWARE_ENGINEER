@@ -24,7 +24,8 @@ npm run start        # jalankan hasil build
 
 npm run db:generate  # generate migrasi dari src/db/schema.ts
 npm run db:migrate   # terapkan migrasi ke Neon
-npm run db:seed      # data awal
+npm run db:seed      # data awal demo
+npm run db:seed:master # data master production (admin+prodi+dosen+mahasiswa+MK+kurikulum)
 
 npm run test:e2e     # E2E, APP_URL default http://localhost:3000
 ```

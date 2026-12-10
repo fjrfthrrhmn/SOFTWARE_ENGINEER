@@ -1,0 +1,961 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1c9cf0" />
+    <title>StudentConnect | Materi Pembelajaran</title>
+    <link rel="icon" href="../public/brand/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3/dist/index.global.js"></script>
+    <script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        --radius: 0.95rem;
+        --radius-sm: calc(var(--radius) * 0.6);
+        --radius-md: calc(var(--radius) * 0.8);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) * 1.4);
+        --radius-2xl: calc(var(--radius) * 1.8);
+        --radius-3xl: calc(var(--radius) * 2.2);
+        --radius-4xl: calc(var(--radius) * 2.6);
+        --color-background: oklch(1 0 0);
+        --color-foreground: oklch(0.141 0.005 285.823);
+        --color-card: oklch(1 0 0);
+        --color-card-foreground: oklch(0.141 0.005 285.823);
+        --color-primary: #1c9cf0;
+        --color-primary-foreground: oklch(0.97 0.014 254.604);
+        --color-secondary: oklch(0.967 0.001 286.375);
+        --color-secondary-foreground: oklch(0.21 0.006 285.885);
+        --color-muted: oklch(0.967 0.001 286.375);
+        --color-muted-foreground: oklch(0.552 0.016 285.938);
+        --color-accent: oklch(0.967 0.001 286.375);
+        --color-accent-foreground: oklch(0.21 0.006 285.885);
+        --color-destructive: oklch(0.577 0.245 27.325);
+        --color-border: oklch(0.92 0.004 286.32);
+        --color-ring: oklch(0.705 0.015 286.067);
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+      html {
+        -webkit-tap-highlight-color: transparent;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .paper-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            color-mix(in oklab, var(--color-foreground) 6%, transparent) 1px,
+            transparent 1px
+          );
+        background-size: 26px 26px;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          #000 0%,
+          transparent 80%
+        );
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+      }
+      .no-scrollbar {
+        scrollbar-width: none;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Rak materi: course spines */
+      .spine {
+        position: relative;
+        display: flex;
+        width: 62px;
+        height: var(--spine-h, 156px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 10px 4px 9px;
+        border-radius: 9px 9px 3px 3px;
+        color: var(--spine-ink, #fff);
+        background:
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.3),
+            rgba(255, 255, 255, 0) 24%,
+            rgba(0, 0, 0, 0.14) 86%,
+            rgba(0, 0, 0, 0.26)
+          ),
+          linear-gradient(
+            160deg,
+            color-mix(in oklab, var(--spine) 78%, white) 0%,
+            var(--spine) 58%,
+            color-mix(in oklab, var(--spine) 88%, black) 100%
+          );
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          0 8px 14px -8px rgba(15, 23, 42, 0.45);
+        transition:
+          transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.22s;
+      }
+      .spine::after {
+        content: "";
+        position: absolute;
+        top: 33px;
+        right: 7px;
+        left: 7px;
+        border-top: 1px dashed rgba(255, 255, 255, 0.28);
+      }
+      .spine-code {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        opacity: 0.82;
+      }
+      .spine-title {
+        max-height: 92px;
+        overflow: hidden;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-overflow: ellipsis;
+      }
+      .spine-count {
+        font-size: 9px;
+        font-weight: 700;
+        opacity: 0.9;
+      }
+      .spine:hover {
+        transform: translateY(-4px);
+      }
+      .spine[aria-pressed="true"] {
+        transform: translateY(-6px);
+        box-shadow:
+          0 0 0 2px var(--color-background),
+          0 0 0 4px var(--spine),
+          0 12px 18px -10px rgba(15, 23, 42, 0.5);
+      }
+      .shelf-ledge {
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 55%, #93c5fd 100%);
+        box-shadow:
+          0 6px 12px -6px rgba(30, 64, 175, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes spine-in {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .enter {
+          animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .spine-in {
+          animation: spine-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+          animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spine,
+        .material-card {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-dvh bg-background text-foreground antialiased">
+    <div
+      class="relative mx-auto flex min-h-dvh w-full max-w-[640px] flex-col bg-background sm:border-x sm:border-border"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+        <div class="paper-grid absolute inset-0 opacity-50"></div>
+        <div
+          class="absolute -top-24 left-1/2 size-56 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
+        ></div>
+      </div>
+
+      <header
+        class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-background/50 px-5 py-3 pt-[calc(0.75rem_+_env(safe-area-inset-top))] backdrop-blur-md sm:px-6"
+      >
+        <a
+          href="ui-dashboard-student.html"
+          aria-label="StudentConnect"
+          class="flex items-center gap-2 rounded-lg focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+        >
+          <img
+            src="../public/brand/icon.png"
+            alt=""
+            class="size-9 rounded-lg ring-1 ring-border"
+          />
+          <span class="text-sm font-extrabold tracking-tight">
+            StudentConnect
+          </span>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Notifikasi"
+            class="relative flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-sm ring-1 ring-border active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            <re-icon icon="bell" size="18" class="stroke-2"></re-icon>
+            <span
+              class="absolute top-2.5 right-2.5 size-2 rounded-full bg-destructive ring-2 ring-card"
+            ></span>
+          </button>
+          <button
+            type="button"
+            aria-label="Buka profil Nadia"
+            class="flex size-10 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground shadow-sm ring-2 ring-card active:translate-y-px focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
+          >
+            NP
+          </button>
+        </div>
+      </header>
+
+      <main
+        class="relative flex flex-1 flex-col gap-6 px-5 pt-6 pb-[calc(6.5rem_+_env(safe-area-inset-bottom))] sm:px-6"
+      >
+        <section class="enter">
+          <h1
+            class="text-[22px] leading-tight font-extrabold tracking-tight text-balance sm:text-2xl"
+          >
+            Materi pembelajaran
+          </h1>
+          <p class="mt-1.5 max-w-[34ch] text-sm leading-6 text-muted-foreground">
+            Materi dari mata kuliah di kurikulum Teknik Informatika 2024/2025,
+            siap dibuka kapan saja.
+          </p>
+        </section>
+
+        <section aria-labelledby="shelf-heading" class="enter">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 id="shelf-heading" class="text-base font-bold tracking-tight">
+              Rak materi
+            </h2>
+            <span class="text-[11px] font-semibold text-muted-foreground"
+              >4 mata kuliah</span
+            >
+          </div>
+
+          <div
+            id="shelf-scroll"
+            class="no-scrollbar -mx-5 mt-3 overflow-x-auto px-5 pt-2 sm:-mx-6 sm:px-6"
+          >
+            <div class="w-max">
+              <ul
+                id="shelf"
+                role="list"
+                class="flex items-end gap-2.5"
+              >
+                <li>
+                  <button
+                    type="button"
+                    class="spine spine-in"
+                    data-course="basis-data"
+                    aria-pressed="false"
+                    style="
+                      --spine: #1e40af;
+                      --spine-ink: #ffffff;
+                      --spine-h: 158px;
+                      --i: 0;
+                    "
+                  >
+                    <span class="spine-code">IF204</span>
+                    <span class="spine-title">Basis Data</span>
+                    <span class="spine-count" data-spine-count>3 materi</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="spine spine-in"
+                    data-course="pemrograman-web"
+                    aria-pressed="false"
+                    style="
+                      --spine: #0ea5e9;
+                      --spine-ink: #ffffff;
+                      --spine-h: 150px;
+                      --i: 1;
+                    "
+                  >
+                    <span class="spine-code">IF205</span>
+                    <span class="spine-title">Pemweb</span>
+                    <span class="spine-count" data-spine-count>3 materi</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="spine spine-in"
+                    data-course="algoritma"
+                    aria-pressed="false"
+                    style="
+                      --spine: #3b82f6;
+                      --spine-ink: #ffffff;
+                      --spine-h: 162px;
+                      --i: 2;
+                    "
+                  >
+                    <span class="spine-code">IF206</span>
+                    <span class="spine-title">Algoritma</span>
+                    <span class="spine-count" data-spine-count>3 materi</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="spine spine-in"
+                    data-course="jaringan"
+                    aria-pressed="false"
+                    style="
+                      --spine: #60a5fa;
+                      --spine-ink: #0f172a;
+                      --spine-h: 154px;
+                      --i: 3;
+                    "
+                  >
+                    <span class="spine-code">IF207</span>
+                    <span class="spine-title">Jaringan</span>
+                    <span class="spine-count" data-spine-count>3 materi</span>
+                  </button>
+                </li>
+              </ul>
+              <div aria-hidden="true" class="shelf-ledge -mt-1"></div>
+            </div>
+          </div>
+
+          <p class="mt-2 text-[11px] leading-4 text-muted-foreground">
+            Ketuk buku untuk menyaring materi mata kuliah itu.
+          </p>
+        </section>
+
+        <section aria-labelledby="list-heading" class="enter flex-1">
+          <h2 id="list-heading" class="sr-only">Daftar materi</h2>
+
+          <div class="relative">
+            <re-icon
+              icon="search"
+              size="16"
+              class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+            ></re-icon>
+            <label for="search" class="sr-only">Cari materi</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Cari judul, mata kuliah, atau dosen"
+              class="h-11 w-full rounded-xl border border-border bg-card pr-3 pl-9 text-sm font-medium outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+            />
+          </div>
+
+          <div class="mt-3 flex items-baseline justify-between gap-3">
+            <p
+              id="material-count"
+              class="text-[11px] font-semibold text-muted-foreground"
+              aria-live="polite"
+            ></p>
+            <button
+              type="button"
+              id="reset-filter"
+              hidden
+              class="flex shrink-0 items-center gap-1 rounded-lg text-xs font-bold text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+            >
+              <re-icon icon="x" size="12" class="stroke-2"></re-icon>
+              Tampilkan semua
+            </button>
+          </div>
+
+          <ul id="material-list" class="mt-2 space-y-2"></ul>
+
+          <div
+            id="empty-state"
+            hidden
+            class="mt-2 flex flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-card/70 px-6 py-10 text-center"
+          >
+            <img
+              src="../public/brand/data-not-found.png"
+              alt=""
+              class="size-24 object-contain"
+            />
+            <p id="empty-title" class="text-sm font-bold">
+              Belum ada materi pembelajaran.
+            </p>
+            <p
+              id="empty-body"
+              class="max-w-[32ch] text-xs leading-5 text-muted-foreground"
+            >
+              Materi untuk kurikulummu belum tersedia. Coba periksa kembali
+              nanti.
+            </p>
+            <button
+              type="button"
+              id="empty-reset"
+              class="mt-2 inline-flex h-9 items-center justify-center rounded-xl bg-primary px-4 text-xs font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+            >
+              Tampilkan semua materi
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <nav
+        aria-label="Navigasi utama"
+        class="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto flex h-[52px] w-fit items-center gap-1 rounded-full border border-border bg-card p-2 shadow-xl"
+      >
+        <a
+          href="ui-dashboard-student.html"
+          aria-label="Beranda"
+          class="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="home" size="20" class="stroke-2"></re-icon>
+        </a>
+        <a
+          href="ui-dashboard-schedule.html"
+          aria-label="Jadwal"
+          class="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="calendar-days" size="20" class="stroke-2"></re-icon>
+        </a>
+        <a
+          href="ui-student-materials.html"
+          aria-current="page"
+          class="flex h-10 items-center gap-2 rounded-full bg-primary/10 px-3 text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="folder" size="20" class="stroke-2"></re-icon>
+          <span class="text-sm font-semibold">Materi</span>
+        </a>
+      </nav>
+    </div>
+
+    <div
+      id="detail-backdrop"
+      hidden
+      class="fixed inset-0 z-40 bg-foreground/30 backdrop-blur-[2px]"
+    ></div>
+    <section
+      id="detail-sheet"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-title"
+      class="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[88dvh] w-full max-w-[640px] overflow-y-auto rounded-t-3xl border border-b-0 border-border bg-background px-5 pt-2 pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] shadow-2xl"
+    >
+      <div class="mx-auto h-1 w-10 rounded-full bg-border"></div>
+
+      <div class="mt-4 flex items-start justify-between gap-3">
+        <p id="detail-course" class="text-[11px] font-bold"></p>
+        <button
+          type="button"
+          id="detail-close"
+          aria-label="Tutup detail materi"
+          class="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          <re-icon icon="x" size="18" class="stroke-2"></re-icon>
+        </button>
+      </div>
+
+      <h2
+        id="detail-title"
+        class="mt-2 text-xl leading-snug font-extrabold tracking-tight text-balance"
+      ></h2>
+      <p
+        id="detail-meta"
+        class="mt-1.5 text-xs leading-5 font-medium text-muted-foreground"
+      ></p>
+
+      <div class="mt-4 rounded-2xl border border-border p-3.5">
+        <h3 class="text-xs font-bold">Deskripsi</h3>
+        <p
+          id="detail-description"
+          class="mt-1 text-sm leading-6 text-muted-foreground"
+        ></p>
+      </div>
+
+      <div class="mt-3 flex items-center gap-3 rounded-2xl bg-muted/60 p-3">
+        <img
+          id="detail-icon"
+          src="../public/brand/pdf.png"
+          alt=""
+          class="size-11 shrink-0 object-contain"
+        />
+        <div class="min-w-0">
+          <p
+            id="detail-file-meta"
+            class="truncate text-[11px] font-semibold text-muted-foreground"
+          ></p>
+          <p class="mt-0.5 text-[11px] font-medium text-muted-foreground">
+            File dibuka di tab baru.
+          </p>
+        </div>
+      </div>
+
+      <a
+        id="detail-file"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-b from-primary to-sky-700 text-sm font-bold text-primary-foreground shadow-sm active:translate-y-px focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+      >
+        <re-icon icon="arrow-up-right" size="16" class="stroke-2"></re-icon>
+        Buka file materi
+      </a>
+    </section>
+
+    <script>
+      const courses = {
+        "basis-data": {
+          name: "Basis Data",
+          code: "IF204",
+          color: "#1e40af",
+          ink: "#1e40af",
+          dosen: "Dr. Rina Kartika",
+        },
+        "pemrograman-web": {
+          name: "Pemrograman Web",
+          code: "IF205",
+          color: "#0ea5e9",
+          ink: "#0369a1",
+          dosen: "Bayu Prasetyo, M.Kom.",
+        },
+        algoritma: {
+          name: "Algoritma & Struktur Data",
+          code: "IF206",
+          color: "#3b82f6",
+          ink: "#1d4ed8",
+          dosen: "Sari Wulandari, M.Sc.",
+        },
+        jaringan: {
+          name: "Jaringan Komputer",
+          code: "IF207",
+          color: "#60a5fa",
+          ink: "#1d4ed8",
+          dosen: "Agus Pramono, M.T.",
+        },
+      };
+
+      const materials = [
+        {
+          id: 1,
+          course: "basis-data",
+          judul: "Modul 4: Normalisasi",
+          deskripsi:
+            "Normalisasi 1NF hingga 3NF dengan contoh tabel nilai mahasiswa.",
+          tipe: "pdf",
+          ukuran: "2,4 MB",
+          tanggal: "2026-09-25",
+          file: "https://univ.ac.id/materi/basis-data/modul-4-normalisasi.pdf",
+        },
+        {
+          id: 2,
+          course: "basis-data",
+          judul: "Modul 5: Pemodelan Relasi",
+          deskripsi:
+            "Relasi antar tabel, kunci asing, dan latihan merancang skema.",
+          tipe: "ppt",
+          ukuran: "5,1 MB",
+          tanggal: "2026-10-02",
+          file: "https://univ.ac.id/materi/basis-data/modul-5-relasi.pptx",
+        },
+        {
+          id: 3,
+          course: "basis-data",
+          judul: "Latihan SQL: JOIN",
+          deskripsi:
+            "Kumpulan soal join antar tabel beserta kunci jawaban singkat.",
+          tipe: "doc",
+          ukuran: "180 KB",
+          tanggal: "2026-10-09",
+          file: "https://univ.ac.id/materi/basis-data/latihan-sql-join.docx",
+        },
+        {
+          id: 4,
+          course: "pemrograman-web",
+          judul: "Modul 2: HTML Semantik",
+          deskripsi:
+            "Struktur halaman yang mudah dibaca mesin dan ramah aksesibilitas.",
+          tipe: "pdf",
+          ukuran: "1,7 MB",
+          tanggal: "2026-09-30",
+          file: "https://univ.ac.id/materi/pemrograman-web/html-semantik.pdf",
+        },
+        {
+          id: 5,
+          course: "pemrograman-web",
+          judul: "Panduan React Hooks",
+          deskripsi:
+            "useState, useEffect, dan pola pemisahan logika pada komponen.",
+          tipe: "ppt",
+          ukuran: "3,8 MB",
+          tanggal: "2026-10-18",
+          file: "https://univ.ac.id/materi/pemrograman-web/react-hooks.pptx",
+        },
+        {
+          id: 6,
+          course: "pemrograman-web",
+          judul: "Rekaman Praktik CSS Grid",
+          deskripsi: "Rekaman sesi membangun layout dua dimensi dengan Grid.",
+          tipe: "mp4",
+          ukuran: "48 MB",
+          tanggal: "2026-11-06",
+          file: "https://univ.ac.id/materi/pemrograman-web/praktik-css-grid.mp4",
+        },
+        {
+          id: 7,
+          course: "algoritma",
+          judul: "Kompleksitas Big-O",
+          deskripsi:
+            "Membaca kompleksitas waktu dan ruang dari potongan kode sederhana.",
+          tipe: "ppt",
+          ukuran: "1,2 MB",
+          tanggal: "2026-10-26",
+          file: "https://univ.ac.id/materi/algoritma/kompleksitas-big-o.pptx",
+        },
+        {
+          id: 8,
+          course: "algoritma",
+          judul: "Tugas 3: Algoritma Sorting",
+          deskripsi: "Instruksi dan rubrik penilaian tugas sorting.",
+          tipe: "doc",
+          ukuran: "320 KB",
+          tanggal: "2026-11-02",
+          file: "https://univ.ac.id/materi/algoritma/tugas-3-sorting.docx",
+        },
+        {
+          id: 9,
+          course: "algoritma",
+          judul: "Modul 6: Graf dan Travelling",
+          deskripsi:
+            "Representasi graf, penelusuran, dan studi kasus rute terpendek.",
+          tipe: "pdf",
+          ukuran: "2,9 MB",
+          tanggal: "2026-11-09",
+          file: "https://univ.ac.id/materi/algoritma/modul-6-graf.pdf",
+        },
+        {
+          id: 10,
+          course: "jaringan",
+          judul: "Modul 3: Subnetting",
+          deskripsi:
+            "Membagi jaringan dengan subnet mask dan menghitung rentang alamat.",
+          tipe: "pdf",
+          ukuran: "3,1 MB",
+          tanggal: "2026-10-21",
+          file: "https://univ.ac.id/materi/jaringan/modul-3-subnetting.pdf",
+        },
+        {
+          id: 11,
+          course: "jaringan",
+          judul: "Rekaman Kuliah 7",
+          deskripsi:
+            "Rekaman sesi praktik konfigurasi jaringan lokal di laboratorium.",
+          tipe: "mp4",
+          ukuran: "94 MB",
+          tanggal: "2026-11-10",
+          file: "https://univ.ac.id/materi/jaringan/kuliah-7.mp4",
+        },
+        {
+          id: 12,
+          course: "jaringan",
+          judul: "Slide Keamanan Jaringan",
+          deskripsi:
+            "Ancaman umum pada jaringan kampus dan langkah pencegahan dasarnya.",
+          tipe: "ppt",
+          ukuran: "4,4 MB",
+          tanggal: "2026-11-12",
+          file: "https://univ.ac.id/materi/jaringan/keamanan-jaringan.pptx",
+        },
+      ];
+
+      const icons = {
+        pdf: "../public/brand/pdf.png",
+        ppt: "../public/brand/ppt.png",
+        doc: "../public/brand/doc.png",
+        mp4: "../public/brand/mp4.png",
+      };
+
+      const shelf = document.getElementById("shelf");
+      const list = document.getElementById("material-list");
+      const count = document.getElementById("material-count");
+      const emptyState = document.getElementById("empty-state");
+      const emptyTitle = document.getElementById("empty-title");
+      const emptyBody = document.getElementById("empty-body");
+      const emptyReset = document.getElementById("empty-reset");
+      const resetFilter = document.getElementById("reset-filter");
+      const search = document.getElementById("search");
+
+      const detailSheet = document.getElementById("detail-sheet");
+      const detailBackdrop = document.getElementById("detail-backdrop");
+      let lastTrigger = null;
+
+      const dateFormat = new Intl.DateTimeFormat("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+      let activeCourse = "all";
+      let query = "";
+
+      function courseName(id) {
+        return courses[id]?.name ?? "";
+      }
+
+      function setSpineCounts() {
+        shelf.querySelectorAll("[data-course]").forEach((spine) => {
+          const id = spine.dataset.course;
+          const total = materials.filter((item) => item.course === id).length;
+          const label = spine.querySelector("[data-spine-count]");
+          if (label) label.textContent = `${total} materi`;
+        });
+      }
+
+      function renderSpines() {
+        shelf.querySelectorAll("[data-course]").forEach((spine) => {
+          spine.setAttribute(
+            "aria-pressed",
+            spine.dataset.course === activeCourse ? "true" : "false",
+          );
+        });
+      }
+
+      function visibleMaterials() {
+        const needle = query.trim().toLowerCase();
+
+        return materials
+          .filter((item) => activeCourse === "all" || item.course === activeCourse)
+          .filter((item) => {
+            if (!needle) return true;
+            const haystack = [
+              item.judul,
+              item.deskripsi,
+              item.tipe,
+              courseName(item.course),
+              courses[item.course]?.code,
+              courses[item.course]?.dosen,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return haystack.includes(needle);
+          })
+          .sort((a, b) => (a.tanggal < b.tanggal ? 1 : -1));
+      }
+
+      function renderList() {
+        const items = visibleMaterials();
+        const hasFilter = activeCourse !== "all" || query.trim().length > 0;
+
+        resetFilter.hidden = !hasFilter;
+
+        if (activeCourse === "all") {
+          count.textContent = `${items.length} materi di ${Object.keys(courses).length} mata kuliah`;
+        } else {
+          count.textContent = `${items.length} materi di ${courseName(activeCourse)}`;
+        }
+
+        const isEmpty = items.length === 0;
+        emptyState.hidden = !isEmpty;
+        list.hidden = isEmpty;
+
+        if (isEmpty) {
+          if (query.trim()) {
+            emptyTitle.textContent = "Materi tidak ditemukan.";
+            emptyBody.textContent =
+              "Tidak ada materi yang cocok dengan pencarianmu. Coba kata kunci lain atau tampilkan semua materi.";
+          } else {
+            emptyTitle.textContent = "Belum ada materi pembelajaran.";
+            emptyBody.textContent =
+              "Materi untuk mata kuliah ini belum tersedia. Coba periksa kembali nanti.";
+          }
+          return;
+        }
+
+        list.innerHTML = items
+          .map((item) => {
+            const course = courses[item.course];
+            return `
+              <li>
+                <button
+                  type="button"
+                  data-material="${item.id}"
+                  class="material-card group flex w-full items-stretch gap-3 rounded-lg bg-card p-3 text-left shadow-sm ring-1 ring-border transition hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="w-1.5 shrink-0 rounded-full"
+                    style="background: ${course.color}"
+                  ></span>
+                  <img
+                    src="${icons[item.tipe]}"
+                    alt=""
+                    class="size-10 shrink-0 self-center object-contain"
+                  />
+                  <span class="min-w-0 flex-1 self-center">
+                    <span class="block truncate text-sm font-bold">${item.judul}</span>
+                    <span class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium text-muted-foreground">
+                      <span class="font-semibold" style="color: ${course.ink}">${course.name}</span>
+                      <span aria-hidden="true" class="size-1 rounded-full bg-border"></span>
+                      <span class="tabular-nums">${dateFormat.format(new Date(`${item.tanggal}T00:00:00`))}</span>
+                      <span aria-hidden="true" class="size-1 rounded-full bg-border"></span>
+                      <span>${item.ukuran}</span>
+                    </span>
+                  </span>
+                  <re-icon
+                    icon="chevron-right"
+                    size="16"
+                    class="shrink-0 self-center text-muted-foreground"
+                  ></re-icon>
+                </button>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      function setCourse(id) {
+        activeCourse = courses[id] ? id : "all";
+        renderSpines();
+        renderList();
+        try {
+          history.replaceState(
+            null,
+            "",
+            activeCourse === "all" ? location.pathname : `#${activeCourse}`,
+          );
+        } catch {
+          // ponytail: file:// previews can block history writes
+        }
+      }
+
+      function showDetail(id) {
+        const item = materials.find((material) => material.id === id);
+        if (!item) return;
+
+        const course = courses[item.course];
+
+        const courseLabel = document.getElementById("detail-course");
+        courseLabel.textContent = `${course.code} Â· ${item.tipe.toUpperCase()}`;
+        courseLabel.style.color = course.ink;
+
+        document.getElementById("detail-icon").src = icons[item.tipe];
+        document.getElementById("detail-icon").alt = item.tipe.toUpperCase();
+        document.getElementById("detail-title").textContent = item.judul;
+        document.getElementById("detail-meta").textContent =
+          `${course.dosen} Â· ${dateFormat.format(new Date(`${item.tanggal}T00:00:00`))}`;
+        document.getElementById("detail-description").textContent =
+          item.deskripsi;
+        document.getElementById("detail-file-meta").textContent =
+          `${item.tipe.toUpperCase()} Â· ${item.ukuran} Â· ${course.name}`;
+        document.getElementById("detail-file").href = item.file;
+
+        detailSheet.hidden = false;
+        detailBackdrop.hidden = false;
+        document.body.classList.add("overflow-hidden");
+        document.getElementById("detail-close").focus();
+      }
+
+      function closeDetail() {
+        detailSheet.hidden = true;
+        detailBackdrop.hidden = true;
+        document.body.classList.remove("overflow-hidden");
+        lastTrigger?.focus();
+      }
+
+      function clearFilters() {
+        activeCourse = "all";
+        query = "";
+        search.value = "";
+        renderSpines();
+        renderList();
+        try {
+          history.replaceState(null, "", location.pathname);
+        } catch {
+          // ponytail: file:// previews can block history writes
+        }
+      }
+
+      shelf.addEventListener("click", (event) => {
+        const spine = event.target.closest("[data-course]");
+        if (!spine) return;
+        const id = spine.dataset.course;
+        setCourse(activeCourse === id ? "all" : id);
+      });
+
+      list.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-material]");
+        if (!button) return;
+        lastTrigger = button;
+        showDetail(Number(button.dataset.material));
+      });
+
+      search.addEventListener("input", (event) => {
+        query = event.target.value;
+        renderList();
+      });
+
+      resetFilter.addEventListener("click", clearFilters);
+      emptyReset.addEventListener("click", clearFilters);
+
+      document.getElementById("detail-close").addEventListener("click", closeDetail);
+      detailBackdrop.addEventListener("click", closeDetail);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (detailSheet.hidden) return;
+        closeDetail();
+      });
+
+      function applyHash() {
+        const id = decodeURIComponent(location.hash.replace("#", ""));
+        activeCourse = courses[id] ? id : "all";
+        renderSpines();
+        renderList();
+      }
+
+      window.addEventListener("hashchange", applyHash);
+
+      setSpineCounts();
+      applyHash();
+      if (!location.hash) renderList();
+    </script>
+  </body>
+</html>
+
