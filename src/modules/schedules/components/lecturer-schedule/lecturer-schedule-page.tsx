@@ -12,10 +12,10 @@ import { StudentScheduleSearchDrawer } from "../student-schedule/student-schedul
 import { LecturerScheduleHero } from "./lecturer-schedule-hero"
 import { LecturerScheduleFilterDrawer } from "./lecturer-schedule-filter-drawer"
 
-type Props = { schedules: ScheduleListItem[] }
+type Props = { schedules: ScheduleListItem[]; initialDate?: string; initialMonth?: string; initialQuery?: string }
 
-export function LecturerSchedulePage({ schedules }: Props) {
-  const m = useStudentSchedule(schedules)
+export function LecturerSchedulePage({ schedules, initialDate, initialMonth, initialQuery }: Props) {
+  const m = useStudentSchedule(schedules, { initialDate, initialMonth, initialQuery })
   const filterNote = [...m.filterDays].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => m.dayNames[d]).join(", ")
 
   return (

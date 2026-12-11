@@ -5,13 +5,18 @@ import { AdminDashboard } from "@/modules/dashboard/admin/admin-dashboard";
 import { LecturerDashboard } from "@/modules/dashboard/lecturer/lecturer-dashboard";
 import { StudentDashboard } from "@/modules/dashboard/student/student-dashboard";
 import {
+  countMaterials,
   listCoursesForLecturer,
   listCoursesForStudent,
   listMaterialsForLecturer,
   listMaterialsForStudent,
 } from "@/modules/materials/repository";
 import { toDateKey } from "@/modules/schedules/filter-schedules";
-import { listCurriculumOptions, listSchedules } from "@/modules/schedules/repository";
+import {
+  countActiveSchedules,
+  listCurriculumOptions,
+  listSchedules,
+} from "@/modules/schedules/repository";
 import { countUsersByRole, getUserProfile, listStudyPrograms } from "@/modules/users/repository";
 
 export const metadata: Metadata = {
@@ -31,16 +36,24 @@ export default async function DashboardPage() {
   if (!user) redirect("/login");
 
   if (user.role === "admin") {
-    const [counts, studyPrograms, curriculumOptions] = await Promise.all([
-      countUsersByRole(),
-      listStudyPrograms(),
-      listCurriculumOptions(),
-    ]);
+    const [counts, studyPrograms, curriculumOptions, materi, jadwalAktif] =
+      await Promise.all([
+        countUsersByRole(),
+        listStudyPrograms(),
+        listCurriculumOptions(),
+        countMaterials(),
+        countActiveSchedules(),
+      ]);
 
     return (
       <AdminDashboard
         user={user}
         counts={counts}
+        dataCounts={{
+          prodi: studyPrograms.length,
+          materi,
+          jadwalAktif,
+        }}
         studyPrograms={studyPrograms}
         curriculumOptions={curriculumOptions}
         selectedDate={toDateKey(new Date())}

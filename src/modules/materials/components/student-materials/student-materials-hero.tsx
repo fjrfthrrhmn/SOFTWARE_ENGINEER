@@ -11,7 +11,7 @@ export function StudentMaterialsHero({ courseCount }: Props) {
         <div className="min-w-0">
           <p className="text-xs font-semibold text-primary-foreground/85">{courseCount} mata kuliah</p>
           <h1 className="mt-1.5 text-[22px] leading-tight font-extrabold tracking-tight text-balance sm:text-2xl">
-            Materi pembelajaran
+            Materi Pembelajaran
           </h1>
           <p className="mt-1.5 max-w-[32ch] text-sm leading-6 text-primary-foreground/85">
             Materi dari kurikulummu, siap dibuka kapan saja.

@@ -14,10 +14,13 @@ import { StudentScheduleSearchDrawer } from "./student-schedule-search-drawer"
 
 type Props = {
   schedules: ScheduleListItem[]
+  initialDate?: string
+  initialMonth?: string
+  initialQuery?: string
 }
 
-export function StudentSchedulePage({ schedules }: Props) {
-  const m = useStudentSchedule(schedules)
+export function StudentSchedulePage({ schedules, initialDate, initialMonth, initialQuery }: Props) {
+  const m = useStudentSchedule(schedules, { initialDate, initialMonth, initialQuery })
 
   const filterNote = [
     ...[...m.filterDays].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => m.dayNames[d]),

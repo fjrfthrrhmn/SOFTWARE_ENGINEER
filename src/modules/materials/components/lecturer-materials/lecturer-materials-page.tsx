@@ -32,8 +32,6 @@ export function LecturerMaterialsPage({ materials, courses, initialCourseId }: P
           query={m.query}
           onQueryChange={m.setQuery}
           resultCount={m.filtered.length}
-          hasFilter={m.courseId !== "all" || m.query.trim().length > 0}
-          onReset={m.resetFilter}
         />
         <LecturerMaterialsList
           items={m.filtered}

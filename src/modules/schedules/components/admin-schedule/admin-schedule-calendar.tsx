@@ -26,12 +26,12 @@ import type {
 import { cn } from "@/lib/utils"
 import { Badge } from "@/shared/components/ui/badge"
 import { Button } from "@/shared/components/ui/button"
-import { ScheduleActions } from "./schedule-actions"
+import { AdminScheduleActions } from "./admin-schedule-actions"
 
 const weekdays = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"]
 const numberFormat = new Intl.NumberFormat("id-ID")
 
-type ScheduleCalendarProps = {
+type AdminScheduleCalendarProps = {
   monthKey: string
   selectedDate: string
   todayKey: string
@@ -46,7 +46,7 @@ type ScheduleCalendarProps = {
   onAdd: () => void
 }
 
-export function ScheduleCalendar({
+export function AdminScheduleCalendar({
   monthKey,
   selectedDate,
   todayKey,
@@ -59,7 +59,7 @@ export function ScheduleCalendar({
   onDateChange,
   onEdit,
   onAdd,
-}: ScheduleCalendarProps) {
+}: AdminScheduleCalendarProps) {
   const cells = useMemo(() => calendarCells(monthKey), [monthKey])
   const dots = useMemo(() => {
     const map = new Map<string, "aktif" | "selesai" | "dibatalkan">()
@@ -273,7 +273,7 @@ export function ScheduleCalendar({
                     {event.kodeMataKuliah}
                   </span>
                   {canManage ? (
-                    <ScheduleActions schedule={event} onEdit={onEdit} />
+                    <AdminScheduleActions schedule={event} onEdit={onEdit} />
                   ) : null}
                 </div>
               </article>

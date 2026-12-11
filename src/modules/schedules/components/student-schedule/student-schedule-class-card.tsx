@@ -40,6 +40,7 @@ export function StudentScheduleClassCard({ item, isToday, nowMinutes }: Props) {
       >
         <span className="text-[13px] font-extrabold">{item.jamMulai}</span>
         <span className="text-[10px] font-semibold opacity-70">{item.jamSelesai}</span>
+        <span className="sr-only">{item.jamMulai} – {item.jamSelesai}</span>
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">

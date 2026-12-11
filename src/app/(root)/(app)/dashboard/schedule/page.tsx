@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { requireRole } from "@/lib/auth"
 import { DashboardShell } from "@/modules/dashboard/components/dashboard-shell"
-import { SchedulesPage } from "@/modules/schedules/components/schedules-page"
+import { AdminSchedulePage } from "@/modules/schedules/components/admin-schedule/admin-schedule-page"
 import { StudentSchedulePage } from "@/modules/schedules/components/student-schedule/student-schedule-page"
 import { LecturerSchedulePage } from "@/modules/schedules/components/lecturer-schedule/lecturer-schedule-page"
 import {
@@ -33,7 +33,12 @@ function actorFromUser(user: UserWithProfile): ScheduleActor {
   return { role: "admin" }
 }
 
-export default async function JadwalPage() {
+export default async function JadwalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ date?: string; month?: string; q?: string }>
+}) {
+  const params = await searchParams
   const session = await requireRole(["admin", "mahasiswa", "dosen"])
   const user = await getUserProfile(session.userId)
 
@@ -48,15 +53,14 @@ export default async function JadwalPage() {
   return (
     <DashboardShell user={user}>
       {user.role === "mahasiswa" ? (
-        <StudentSchedulePage schedules={schedules} />
+        <StudentSchedulePage schedules={schedules} initialDate={params.date} initialMonth={params.month} initialQuery={params.q} />
       ) : user.role === "dosen" ? (
-        <LecturerSchedulePage schedules={schedules} />
+        <LecturerSchedulePage schedules={schedules} initialDate={params.date} initialMonth={params.month} initialQuery={params.q} />
       ) : (
-        <SchedulesPage
+        <AdminSchedulePage
           data={schedules}
           curriculumOptions={curriculumOptions}
           studyPrograms={studyPrograms}
-          canManage
         />
       )}
     </DashboardShell>

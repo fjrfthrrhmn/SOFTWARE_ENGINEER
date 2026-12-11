@@ -45,7 +45,7 @@ type FormValues = {
   status: ScheduleStatus
 }
 
-type ScheduleFormDrawerProps = {
+type AdminScheduleFormDrawerProps = {
   mode: "create" | "update"
   schedule: ScheduleListItem | null
   curriculumOptions: CurriculumOption[]
@@ -103,7 +103,7 @@ function valuesFromSchedule(
   }
 }
 
-export function ScheduleFormDrawer({
+export function AdminScheduleFormDrawer({
   mode,
   schedule,
   curriculumOptions,
@@ -111,7 +111,7 @@ export function ScheduleFormDrawer({
   open,
   onOpenChange,
   onSuccess,
-}: ScheduleFormDrawerProps) {
+}: AdminScheduleFormDrawerProps) {
   const todayKey = useMemo(() => toDateKey(new Date()), [])
   const schema = mode === "create" ? createScheduleSchema : updateScheduleSchema
 

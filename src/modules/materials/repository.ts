@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm"
+import { and, asc, count, desc, eq } from "drizzle-orm"
 import { db } from "@/db"
 import { kurikulum, mataKuliah, materi } from "@/db/schema"
 import type { MaterialCourseOption, MaterialListItem } from "./types"
@@ -113,6 +113,12 @@ export async function findCourseForLecturer(
     .limit(1)
 
   return row ?? null
+}
+
+export async function countMaterials(): Promise<number> {
+  const [row] = await db.select({ total: count() }).from(materi)
+
+  return Number(row.total)
 }
 
 export async function insertMaterial(values: {

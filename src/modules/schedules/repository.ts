@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, lt, ne, sql } from "drizzle-orm"
+import { and, asc, count, eq, gt, lt, ne, sql } from "drizzle-orm"
 import { db } from "@/db"
 import {
   dosen,
@@ -88,6 +88,15 @@ export async function listSchedules(
     .orderBy(asc(jadwalKuliah.tanggal), asc(jadwalKuliah.jamMulai))
 
   return rows.map(mapSchedule)
+}
+
+export async function countActiveSchedules(): Promise<number> {
+  const [row] = await db
+    .select({ total: count() })
+    .from(jadwalKuliah)
+    .where(eq(jadwalKuliah.status, "aktif"))
+
+  return Number(row.total)
 }
 
 export async function listCurriculumOptions(): Promise<CurriculumOption[]> {

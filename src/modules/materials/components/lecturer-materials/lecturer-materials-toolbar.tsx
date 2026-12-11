@@ -1,18 +1,16 @@
 "use client"
 
-import { IconSearch, IconX } from "@tabler/icons-react"
+import { IconSearch } from "@tabler/icons-react"
 
 type Props = {
   query: string
   onQueryChange: (v: string) => void
   resultCount: number
-  hasFilter: boolean
-  onReset: () => void
 }
 
 const ring = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40"
 
-export function LecturerMaterialsToolbar({ query, onQueryChange, resultCount, hasFilter, onReset }: Props) {
+export function LecturerMaterialsToolbar({ query, onQueryChange, resultCount }: Props) {
   return (
     <div>
       <div className="relative">
@@ -24,11 +22,6 @@ export function LecturerMaterialsToolbar({ query, onQueryChange, resultCount, ha
       </div>
       <div className="mt-3 flex items-baseline justify-between gap-3">
         <p className="text-[11px] font-semibold text-muted-foreground" aria-live="polite">{resultCount} materi</p>
-        {hasFilter ? (
-          <button type="button" onClick={onReset} className={`flex shrink-0 items-center gap-1 rounded-lg text-xs font-bold text-primary ${ring}`}>
-            <IconX aria-hidden className="size-3" /> Tampilkan semua
-          </button>
-        ) : null}
       </div>
     </div>
   )

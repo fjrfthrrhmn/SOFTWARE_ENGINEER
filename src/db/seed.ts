@@ -36,30 +36,6 @@ async function main() {
 
   const db = drizzle(databaseUrl);
 
-  const [existing] = await db
-    .select({ id: pengguna.id })
-    .from(pengguna)
-    .limit(1);
-
-  if (existing) {
-    console.log("Seed dilewati: data pengguna sudah ada.");
-    return;
-  }
-
-  const [adminUser] = await db
-    .insert(pengguna)
-    .values({
-      email: adminEmail,
-      passwordHash: hashPassword(adminPassword),
-      role: "admin",
-    })
-    .returning({ id: pengguna.id });
-
-  await db.insert(admin).values({
-    nama: "Administrator",
-    idPengguna: adminUser.id,
-  });
-
   const [prodi] = await db
     .insert(programStudi)
     .values({ nama: "Teknik Informatika" })

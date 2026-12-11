@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { ScheduleFormDrawer } from "@/modules/schedules/components/schedule-form-drawer"
+import { AdminScheduleFormDrawer } from "@/modules/schedules/components/admin-schedule/admin-schedule-form-drawer"
 import type { CurriculumOption } from "@/modules/schedules/types"
 import { UserFormDrawer } from "@/modules/users/components/user-form-drawer"
 import type { StudyProgramOption } from "@/modules/users/types"
@@ -81,7 +81,7 @@ export function AdminQuickActions({
         onSuccess={() => router.push("/dashboard/users")}
       />
 
-      <ScheduleFormDrawer
+      <AdminScheduleFormDrawer
         mode="create"
         schedule={null}
         curriculumOptions={curriculumOptions}

@@ -11,19 +11,21 @@ import { AdminQuickActions } from "./components/quick-actions"
 export function AdminDashboard({
   user,
   counts,
+  dataCounts,
   studyPrograms,
   curriculumOptions,
   selectedDate,
 }: {
   user: UserWithProfile & { role: "admin" }
   counts: UserRoleCounts
+  dataCounts: { prodi: number; materi: number; jadwalAktif: number }
   studyPrograms: StudyProgramOption[]
   curriculumOptions: CurriculumOption[]
   selectedDate: string
 }) {
   return (
     <DashboardShell user={user}>
-      <AdminOverview counts={counts} />
+      <AdminOverview counts={counts} dataCounts={dataCounts} />
       <AdminQuickActions
         studyPrograms={studyPrograms}
         curriculumOptions={curriculumOptions}

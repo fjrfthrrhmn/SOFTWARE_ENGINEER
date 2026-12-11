@@ -34,18 +34,23 @@ function minutes(t: string) {
   return h * 60 + m
 }
 
-export function useStudentSchedule(schedules: ScheduleListItem[]) {
+type Initial = { initialDate?: string; initialMonth?: string; initialQuery?: string }
+
+export function useStudentSchedule(schedules: ScheduleListItem[], initial: Initial = {}) {
   const now = useMemo(() => new Date(), [])
   const todayKey = toDateKey(now)
   const nowMinutes = now.getHours() * 60 + now.getMinutes()
+  const initialSelected = initial.initialDate && parseDateKey(initial.initialDate) ? initial.initialDate : todayKey
+  const initialMonthKey = initial.initialMonth && parseDateKey(`${initial.initialMonth}-01`) ? initial.initialMonth : toMonthKey(parseDateKey(initialSelected) ?? now)
+  const initialQuery = initial.initialQuery ?? ""
 
   const [view, setView] = useState<StudentScheduleView>("calendar")
-  const [monthKey, setMonthKey] = useState(toMonthKey(now))
-  const [selectedDate, setSelectedDate] = useState(todayKey)
+  const [monthKey, setMonthKey] = useState(initialMonthKey)
+  const [selectedDate, setSelectedDate] = useState(initialSelected)
   const [weekStart, setWeekStart] = useState(() =>
-    toDateKey(startOfWeek(now, { weekStartsOn: 1 })),
+    toDateKey(startOfWeek(parseDateKey(initialSelected) ?? now, { weekStartsOn: 1 })),
   )
-  const [query, setQuery] = useState("")
+  const [query, setQuery] = useState(initialQuery)
   const [filterDays, setFilterDays] = useState<Set<number>>(new Set())
   const [filterDosen, setFilterDosen] = useState("")
   const [searchOpen, setSearchOpen] = useState(false)

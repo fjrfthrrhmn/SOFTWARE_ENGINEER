@@ -212,7 +212,7 @@ Membuat data demo: 1 admin (env), 1 program studi (Teknik Informatika), 1 dosen,
 
 ### Production master (`src/db/seed.masterdata.ts`, `npm run db:seed:master`)
 
-Membuat data master fiksi-realistis yang aman rerun (untuk deployment/tugas kuliah): admin (env) + 5 program studi + 6 dosen + 10 mahasiswa (2/prodi, angkatan 2026) + 30 mata kuliah (6/prodi, semester 1-2, 18 SKS/semester, `tahunKurikulum` `2026/2027`) + baris kurikulum. **Tidak** membuat `jadwal_kuliah` dan `materi` (diisi terakhir).
+Membuat data master fiksi-realistis yang aman rerun (untuk deployment/tugas kuliah): admin (env) + 5 program studi + 6 dosen + 10 mahasiswa (2/prodi, angkatan 2026) + 30 mata kuliah (6/prodi, semester 1-2, 18 SKS/semester, `tahunKurikulum` `2026/2027`) + baris kurikulum + **120 jadwal kuliah** (30 MK × 4 minggu, tiap MK satu sesi/minggu pada grid hari×slot unik agar bebas bentrok ruangan/dosen) + **90 materi** (3 per MK). Tanggal jadwal relatif terhadap Senin depan saat seed dijalankan; jadwal dilewati bila tabel sudah berisi data, materi dilewati per judul.
 
 Env wajib: `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_DOSEN_DEFAULT_PASSWORD`, `SEED_MAHASISWA_DEFAULT_PASSWORD` (min. 8). Hash `bcryptjs` cost 10 (D-11). Idempoten: data yang sudah ada (email/nim/kode/nama/unique kurikulum) dilewati; tidak menimpa password/data existing.
 

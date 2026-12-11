@@ -75,7 +75,7 @@ npm run start       # jalankan hasil build
 npm run db:generate # generate migrasi dari schema Drizzle
 npm run db:migrate  # terapkan migrasi ke Neon
 npm run db:seed     # isi data awal demo
-npm run db:seed:master # isi data master production (admin + prodi + dosen + mahasiswa + MK + kurikulum)
+npm run db:seed:master # isi data master production (admin + prodi + dosen + mahasiswa + MK + kurikulum + jadwal + materi)
 npm run test:e2e    # jalankan E2E (APP_URL default localhost:3000)
 ```
 

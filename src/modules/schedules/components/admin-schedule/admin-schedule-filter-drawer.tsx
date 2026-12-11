@@ -23,19 +23,19 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select"
 
-type ScheduleFilterDrawerProps = {
+type AdminScheduleFilterDrawerProps = {
   filters: ScheduleFilters
   studyPrograms: StudyProgramOption[]
   onFiltersChange: (updates: Partial<ScheduleFilters>) => void
   onReset: () => void
 }
 
-export function ScheduleFilterDrawer({
+export function AdminScheduleFilterDrawer({
   filters,
   studyPrograms,
   onFiltersChange,
   onReset,
-}: ScheduleFilterDrawerProps) {
+}: AdminScheduleFilterDrawerProps) {
   return (
     <Drawer>
       <DrawerTrigger

@@ -1,40 +1,74 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "reicon-react"
-import type { UserRole, UserRoleCounts } from "@/modules/users/types"
+import type { UserRoleCounts } from "@/modules/users/types"
 import { Button } from "@/shared/components/ui/button"
 import { Card } from "@/shared/components/ui/card"
 import { ScrollArea } from "@/shared/components/ui/scroll-area"
 
 const numberFormat = new Intl.NumberFormat("id-ID")
 
-const stats: {
-  role: UserRole
+type OverviewStat = {
   label: string
+  value: number
   image: string
   tint: string
-}[] = [
-  {
-    role: "mahasiswa",
-    label: "Total mahasiswa",
-    image: "/brand/student.png",
-    tint: "from-orange-200",
-  },
-  {
-    role: "dosen",
-    label: "Total dosen",
-    image: "/brand/lecturer.png",
-    tint: "from-blue-200",
-  },
-  {
-    role: "admin",
-    label: "Total admin",
-    image: "/brand/admin.png",
-    tint: "from-zinc-200",
-  },
-]
+  href?: string
+}
 
-export function AdminOverview({ counts }: { counts: UserRoleCounts }) {
+type DataCounts = { prodi: number; materi: number; jadwalAktif: number }
+
+export function AdminOverview({
+  counts,
+  dataCounts,
+}: {
+  counts: UserRoleCounts
+  dataCounts: DataCounts
+}) {
+  const stats: OverviewStat[] = [
+    {
+      label: "Total mahasiswa",
+      value: counts.mahasiswa,
+      image: "/brand/student.png",
+      tint: "from-orange-200",
+      href: "/dashboard/users?role=mahasiswa",
+    },
+    {
+      label: "Total dosen",
+      value: counts.dosen,
+      image: "/brand/lecturer.png",
+      tint: "from-blue-200",
+      href: "/dashboard/users?role=dosen",
+    },
+    {
+      label: "Total admin",
+      value: counts.admin,
+      image: "/brand/admin.png",
+      tint: "from-zinc-200",
+      href: "/dashboard/users?role=admin",
+    },
+    {
+      label: "Total prodi",
+      value: dataCounts.prodi,
+      image: "/brand/folder.png",
+      tint: "from-emerald-200",
+      href: "/dashboard/users",
+    },
+    {
+      label: "Total materi",
+      value: dataCounts.materi,
+      image: "/brand/doc.png",
+      tint: "from-violet-200",
+    },
+    {
+      label: "Jadwal aktif",
+      value: dataCounts.jadwalAktif,
+      image: "/brand/calendar.png",
+      tint: "from-rose-200",
+      href: "/dashboard/schedule",
+    },
+  ]
+
   return (
     <section aria-labelledby="overview-heading">
       <div className="flex items-center justify-between gap-3">
@@ -66,21 +100,21 @@ export function AdminOverview({ counts }: { counts: UserRoleCounts }) {
                     className="size-12 object-contain drop-shadow-sm"
                   />
                 </div>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label={`Buka tabel data ${stat.label.toLowerCase()}`}
-                  className="size-10 rounded-md"
-                  render={
-                    <Link href={`/dashboard/users?role=${stat.role}`} />
-                  }
-                >
-                  <ArrowUpRight size={20} />
-                </Button>
+                {stat.href ? (
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label={`Buka data ${stat.label.toLowerCase()}`}
+                    className="size-10 rounded-md"
+                    render={<Link href={stat.href} />}
+                  >
+                    <ArrowUpRight size={20} />
+                  </Button>
+                ) : null}
               </div>
 
               <p className="text-2xl font-extrabold tracking-tight tabular-nums">
-                {numberFormat.format(counts[stat.role])}
+                {numberFormat.format(stat.value)}
               </p>
               <p className="text-sm font-semibold text-muted-foreground">
                 {stat.label}

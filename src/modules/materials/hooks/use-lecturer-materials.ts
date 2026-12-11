@@ -21,7 +21,7 @@ export function useLecturerMaterials(
   const [formOpen, setFormOpen] = useState(false)
 
   const activeCourse = useMemo(
-    () => courses.find((c) => String(c.id) === courseId) ?? null,
+    () => courses.find((c) => String(c.id) === courseId) ?? courses[0] ?? null,
     [courses, courseId],
   )
 

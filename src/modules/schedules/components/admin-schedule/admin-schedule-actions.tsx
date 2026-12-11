@@ -7,7 +7,7 @@ import type { ScheduleListItem } from "@/modules/schedules/types"
 import {
   firstScheduleFieldError,
   scheduleMutationCopy,
-} from "./schedule-form-drawer"
+} from "./admin-schedule-form-drawer"
 import { Button } from "@/shared/components/ui/button"
 import {
   Dialog,
@@ -19,7 +19,7 @@ import {
 } from "@/shared/components/ui/dialog"
 import { toast } from "@/shared/components/ui/toast"
 
-export function ScheduleActions({
+export function AdminScheduleActions({
   schedule,
   onEdit,
 }: {

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { useQueryStates } from "nuqs"
-import { Plus, Search } from "reicon-react"
+import { Plus } from "reicon-react"
 import {
   monthSummary,
   occurrencesForDate,
@@ -19,33 +19,23 @@ import type {
   StudyProgramOption,
 } from "@/modules/schedules/types"
 import { Button } from "@/shared/components/ui/button"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/shared/components/ui/input-group"
 import { Toaster } from "@/shared/components/ui/toast"
-import { ScheduleCalendar } from "./schedule-calendar"
-import { ScheduleFilterDrawer } from "./schedule-filter-drawer"
-import { ScheduleFormDrawer } from "./schedule-form-drawer"
+import { AdminScheduleCalendar } from "./admin-schedule-calendar"
+import { AdminScheduleFormDrawer } from "./admin-schedule-form-drawer"
+import { AdminScheduleSummary } from "./admin-schedule-summary"
+import { AdminScheduleToolbar } from "./admin-schedule-toolbar"
 
-type SchedulesPageProps = {
+type AdminSchedulePageProps = {
   data: ScheduleListItem[]
   curriculumOptions: CurriculumOption[]
   studyPrograms: StudyProgramOption[]
-  canManage: boolean
-  title?: string
-  description?: string
 }
 
-export function SchedulesPage({
+export function AdminSchedulePage({
   data,
   curriculumOptions,
   studyPrograms,
-  canManage,
-  title = "Kelola Jadwal",
-  description = "Atur jadwal perkuliahan dan cegah bentrok ruangan serta dosen.",
-}: SchedulesPageProps) {
+}: AdminSchedulePageProps) {
   const [filters, setFilters] = useQueryStates(scheduleFiltersParsers)
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<ScheduleListItem | null>(null)
@@ -67,7 +57,10 @@ export function SchedulesPage({
     () => occurrencesForDate(data, filters, selectedDate, now),
     [data, filters, selectedDate, now],
   )
-  const summary = useMemo(() => monthSummary(data, monthKey, now), [data, monthKey, now])
+  const summary = useMemo(
+    () => monthSummary(data, monthKey, now),
+    [data, monthKey, now],
+  )
 
   function updateFilters(updates: Partial<ScheduleFilters>) {
     const next = { ...filters, ...updates }
@@ -114,21 +107,21 @@ export function SchedulesPage({
       <section className="flex flex-col items-start gap-3">
         <div className="min-w-0 space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            {title}
+            Kelola Jadwal
           </h1>
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="text-sm text-muted-foreground">
+            Atur jadwal perkuliahan dan cegah bentrok ruangan serta dosen.
+          </p>
         </div>
-        {canManage ? (
-          <Button
-            id="add-schedule"
-            type="button"
-            className="shrink-0 w-full"
-            onClick={openCreate}
-          >
-            <Plus aria-hidden />
-            Tambah Jadwal
-          </Button>
-        ) : null}
+        <Button
+          id="add-schedule"
+          type="button"
+          className="shrink-0 w-full"
+          onClick={openCreate}
+        >
+          <Plus aria-hidden />
+          Tambah Jadwal
+        </Button>
       </section>
 
       <div className="h-px border-border border" />
@@ -138,50 +131,23 @@ export function SchedulesPage({
           Pencarian dan filter jadwal
         </h2>
 
-        <div className="flex items-center gap-2">
-          <InputGroup className="flex-1">
-            <InputGroupInput
-              aria-label="Cari mata kuliah, kode, dosen, atau ruangan"
-              placeholder="Cari mata kuliah, kode, atau ruangan"
-              value={filters.q}
-              onChange={(event) => void setFilters({ q: event.target.value })}
-            />
-            <InputGroupAddon>
-              <Search aria-hidden />
-            </InputGroupAddon>
-          </InputGroup>
+        <AdminScheduleToolbar
+          filters={filters}
+          studyPrograms={studyPrograms}
+          onQueryChange={(q) => void setFilters({ q })}
+          onFiltersChange={updateFilters}
+          onReset={() => void setFilters(null)}
+        />
 
-          <ScheduleFilterDrawer
-            filters={filters}
-            studyPrograms={studyPrograms}
-            onFiltersChange={updateFilters}
-            onReset={() => void setFilters(null)}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-muted-foreground">
-          <span>
-            <span className="font-extrabold text-foreground tabular-nums">
-              {summary.total}
-            </span>{" "}
-            jadwal bulan ini
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-primary" />
-            <span className="tabular-nums">{summary.active}</span> aktif
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
-            <span className="tabular-nums">{summary.completed}</span> selesai
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-muted-foreground" />
-            <span className="tabular-nums">{summary.cancelled}</span> dibatalkan
-          </span>
-        </div>
+        <AdminScheduleSummary
+          total={summary.total}
+          active={summary.active}
+          completed={summary.completed}
+          cancelled={summary.cancelled}
+        />
       </section>
 
-      <ScheduleCalendar
+      <AdminScheduleCalendar
         monthKey={monthKey}
         selectedDate={selectedDate}
         todayKey={todayKey}
@@ -189,23 +155,21 @@ export function SchedulesPage({
         to={filters.to}
         monthEvents={monthEvents}
         dayEvents={dayEvents}
-        canManage={canManage}
+        canManage
         onMonthChange={(month) => void setFilters({ month })}
         onDateChange={jumpToDate}
         onEdit={openEdit}
         onAdd={openCreate}
       />
 
-      {canManage ? (
-        <ScheduleFormDrawer
-          mode={editing ? "update" : "create"}
-          schedule={editing}
-          curriculumOptions={curriculumOptions}
-          selectedDate={selectedDate}
-          open={formOpen}
-          onOpenChange={setFormOpen}
-        />
-      ) : null}
+      <AdminScheduleFormDrawer
+        mode={editing ? "update" : "create"}
+        schedule={editing}
+        curriculumOptions={curriculumOptions}
+        selectedDate={selectedDate}
+        open={formOpen}
+        onOpenChange={setFormOpen}
+      />
 
       <Toaster />
     </div>
