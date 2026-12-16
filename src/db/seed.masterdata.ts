@@ -75,7 +75,7 @@ const COURSES: Course[] = [
   { kode: "CS103", nama: "Discrete Mathematics", sks: 3, dosen: "D002", prodi: "Computer Science", tahun: TAHUN, semester: 1 },
   { kode: "CS201", nama: "Data Structures", sks: 3, dosen: "D001", prodi: "Computer Science", tahun: TAHUN, semester: 2 },
   { kode: "CS202", nama: "Database Systems", sks: 3, dosen: "D002", prodi: "Computer Science", tahun: TAHUN, semester: 2 },
-  { kode: "CS203", nama: "Web Programming", sks: 3, dosen: "D006", prodi: "Computer Science", tahun: TAHUN, semester: 2 },
+  { kode: "CS203", nama: "Web Programming", sks: 3, dosen: "D007", prodi: "Computer Science", tahun: TAHUN, semester: 2 },
   { kode: "IS101", nama: "Introduction to Information Systems", sks: 3, dosen: "D006", prodi: "Information Systems", tahun: TAHUN, semester: 1 },
   { kode: "IS102", nama: "Business Process Management", sks: 3, dosen: "D006", prodi: "Information Systems", tahun: TAHUN, semester: 1 },
   { kode: "IS103", nama: "Enterprise Systems", sks: 3, dosen: "D004", prodi: "Information Systems", tahun: TAHUN, semester: 1 },

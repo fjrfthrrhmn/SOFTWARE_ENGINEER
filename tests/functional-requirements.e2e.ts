@@ -3,23 +3,26 @@ import { afterEach, beforeEach, describe, test } from "@e2e-dev/web"
 import { config } from "dotenv"
 import { expect } from "e2e"
 import type { Locator, Screen } from "e2e"
-import { eq, like } from "drizzle-orm"
+import { and, eq, like } from "drizzle-orm"
 
 config({ path: ".env.local" })
 
 type Fixtures = { browser: Browser; app: WebApp; screen: Screen }
 
 const MAHASISWA = {
-  email: "dhandy.amir@studentconnect.local",
-  password: "mahasiswa12345",
+  email: "fajar.ramdhani@student.studentconnect.local",
+  password: process.env.SEED_MAHASISWA_DEFAULT_PASSWORD ?? "mahasiswa123",
 }
 const DOSEN = {
-  email: "budi.santoso@studentconnect.local",
-  password: "dosen12345",
+  email: "dimas.firmansyah@lecturer.studentconnect.local",
+  password: process.env.SEED_DOSEN_DEFAULT_PASSWORD ?? "dosen123",
 }
-const SEED_TITLE = "Pengantar Rekayasa Perangkat Lunak"
-const SEED_COURSE = "Rekayasa Perangkat Lunak"
-const SEED_ROOM = "B201"
+const SEED_COURSE = "Web Programming"
+const SEED_COURSE_CODE = "CS203"
+const SEED_ROOM = "B202"
+const SEED_TITLE = "JavaScript dan DOM"
+const SEED_LECTURER_NAME = "Dimas Firmansyah, S.Kom., M.Cs"
+const SEED_STUDENT_NAME = "Fajar Fathurrahman Ramdhani"
 const SEARCH_LABEL = "Cari mata kuliah, kode, dosen, atau ruangan"
 
 function dateKey(date: Date) {
@@ -115,15 +118,21 @@ async function logout({ screen, browser }: Fixtures) {
 async function resetSeedSchedule() {
   const { db } = await import("@/db")
   const { jadwalKuliah } = await import("@/db/schema")
+  const tanggal = nextWeekday(1)
   await db
     .update(jadwalKuliah)
     .set({
-      tanggal: nextWeekday(1),
+      tanggal,
       jamMulai: "08:00:00",
       jamSelesai: "10:30:00",
       status: "aktif",
     })
-    .where(eq(jadwalKuliah.ruangan, SEED_ROOM))
+    .where(
+      and(
+        eq(jadwalKuliah.ruangan, SEED_ROOM),
+        eq(jadwalKuliah.tanggal, tanggal),
+      ),
+    )
 }
 
 async function fillSchedule(
@@ -481,7 +490,7 @@ describe("FR-9 sampai FR-13 dosen mengelola materi", () => {
     await screen.getByRole("button", "Tambah Materi").first().click()
     const drawer = screen.getByRole("dialog", "Tambah Materi")
     await expect(
-      drawer.getByText(`COMP6047 · ${SEED_COURSE}`),
+      drawer.getByText(`${SEED_COURSE_CODE} · ${SEED_COURSE}`),
     ).toBeVisible()
     await drawer.getByLabel("Judul materi").fill(data.title)
     await drawer.getByLabel("Deskripsi").fill("Materi dibuat oleh E2E FR.")
@@ -598,8 +607,10 @@ describe("FR-16 sampai FR-19 admin mengelola pengguna", () => {
 
   test("FR-16 admin melihat daftar pengguna", async ({ screen }) => {
     await expect(screen.getByRole("table")).toBeVisible()
-    await expect(screen.getByText("Budi Santoso, M.Kom.")).toBeVisible()
-    await expect(screen.getByText("Dhandy Amir Faisal")).toBeVisible()
+    await screen.getByLabel("Cari pengguna").fill("Dimas Firmansyah")
+    await expect(screen.getByText(SEED_LECTURER_NAME)).toBeVisible()
+    await screen.getByLabel("Cari pengguna").fill("Fajar Fathurrahman")
+    await expect(screen.getByText(SEED_STUDENT_NAME)).toBeVisible()
   })
 
   test("FR-17 admin menambahkan pengguna", async ({ screen }) => {
