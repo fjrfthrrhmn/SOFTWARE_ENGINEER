@@ -1,4 +1,4 @@
-# Modules — StudentConnect
+﻿# Modules — StudentConnect
 
 > **Dokumen:** Modul Sistem
 > **Status:** Aktif
@@ -28,7 +28,7 @@ Data referensi akademik (`program_studi`, `mata_kuliah`, `kurikulum`) bukan modu
 | `types.ts`      | Tipe data khusus modul.                                            |
 | `components/`   | Komponen UI yang hanya dipakai modul tersebut.                     |
 
-Alur pemanggilan: `page.tsx` → `actions.ts` → `service.ts` → `repository.ts` → `src/db`.
+Alur pemanggilan: `page.tsx` -> `actions.ts` -> `service.ts` -> `repository.ts` -> `src/db`.
 
 ---
 
@@ -94,7 +94,7 @@ Alur pemanggilan: `page.tsx` → `actions.ts` → `service.ts` → `repository.t
   - Dosen yang sama tidak boleh mengajar di dua ruangan pada waktu yang sama.
   - Jadwal `dibatalkan` tidak tampil untuk mahasiswa dan dosen.
   - Mahasiswa melihat jadwal pada kurikulum program studinya.
-  - Dosen melihat jadwal mata kuliah yang diampu; dosen jadwal diturunkan dari `kurikulum → mata_kuliah`.
+  - Dosen melihat jadwal mata kuliah yang diampu; dosen jadwal diturunkan dari `kurikulum -> mata_kuliah`.
   - Dosen jadwal sama dengan dosen pengampu, tanpa dosen pengganti; `jadwal_kuliah.id_dosen` tidak disimpan (Q-05).
   - `jadwal_kuliah.nama` dihapus (Q-06); jadwal berlaku saat ini tanpa periode/semester (Q-12).
   - Aturan verifikasi riwayat absensi dihapus dari scope (Q-13).

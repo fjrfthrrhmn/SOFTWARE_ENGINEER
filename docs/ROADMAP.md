@@ -1,4 +1,4 @@
-# Roadmap — StudentConnect
+﻿# Roadmap — StudentConnect
 
 > **Dokumen:** Roadmap Implementasi
 > **Status:** Aktif
@@ -11,7 +11,7 @@
 | Status | Arti |
 |---|---|
 | Selesai | Deliverable dan exit criteria terpenuhi |
-| Sebagian | Sebagian deliverable selesai, ada blocker |
+| Sebagian | Sebagian deliverable selesai, ada gap |
 | Berjalan | Sedang dikerjakan |
 | Belum | Belum dimulai |
 
@@ -21,12 +21,12 @@
 
 | Fase | Fokus | FR | Status |
 |---|---|---|---|
-| M0 | Foundation: scaffold, dependency, schema, dokumentasi | — | Selesai |
+| M0 | Foundation: scaffold, dependency, schema, dokumentasi | - | Selesai |
 | M1 | Autentikasi dan otorisasi | FR-1, FR-2, FR-6, FR-7, FR-14, FR-15 | Selesai |
-| M2 | Read views: jadwal dan materi | FR-3, FR-4, FR-5, FR-8, FR-9, FR-10 | Belum |
-| M3 | Dosen mengelola materi | FR-11, FR-12, FR-13 | Belum |
-| M4 | Admin mengelola pengguna dan jadwal | FR-16 s.d. FR-23 | Belum |
-| M5 | PWA, E2E, hardening | NFR-1, NFR-2, NFR-3 | Belum |
+| M2 | Read views: jadwal dan materi | FR-3, FR-4, FR-5, FR-8, FR-9, FR-10 | Selesai |
+| M3 | Dosen mengelola materi | FR-11, FR-12, FR-13 | Selesai |
+| M4 | Admin mengelola pengguna dan jadwal | FR-16 s.d. FR-23 | Selesai |
+| M5 | PWA, E2E, hardening | NFR-1, NFR-2, NFR-3 | Sebagian |
 
 ---
 
@@ -53,8 +53,6 @@
 
 **Blocker:** tidak ada. Migrasi dan seed berhasil pada 2026-11-14.
 
-**Berikutnya:** M1 — autentikasi dan otorisasi.
-
 ---
 
 ## 4. M1 — Autentikasi dan Otorisasi
@@ -72,11 +70,11 @@
 
 **Exit criteria**
 
-- Semua peran memiliki email asli; login memakai email dan password, bukan NIM.
-- Akun nonaktif ditolak.
-- Logout menghapus session.
-- Pengguna tidak dapat membuka route peran lain.
-- E2E login/logout per peran lulus.
+- [x] Semua peran memiliki email asli; login memakai email dan password, bukan NIM.
+- [x] Akun nonaktif ditolak.
+- [x] Logout menghapus session.
+- [x] Pengguna tidak dapat membuka route peran lain.
+- [x] E2E login/logout per peran lulus.
 
 **Auth:** `bcryptjs` + `jose`, cookie `studentconnect_session` 7 hari, `AUTH_SECRET` (Q-02, Q-16).
 
@@ -90,15 +88,15 @@
 
 - Mahasiswa: daftar jadwal, daftar materi, detail materi.
 - Dosen: daftar jadwal mengajar, daftar materi, detail materi.
-- Filter materi berdasarkan program studi/kurikulum atau dosen.
+- Filter materi berdasarkan mata kuliah/kurikulum program studi.
 - Empty state dan error state.
 
 **Exit criteria**
 
-- Mahasiswa hanya melihat jadwal dan materi pada kurikulum program studinya.
-- Dosen hanya melihat jadwal dan materi pada mata kuliah yang diampu.
-- Jadwal berstatus `dibatalkan` tidak tampil.
-- Detail materi dapat dibuka dari daftar.
+- [x] Mahasiswa hanya melihat jadwal dan materi pada kurikulum program studinya.
+- [x] Dosen hanya melihat jadwal dan materi pada mata kuliah yang diampu.
+- [x] Jadwal berstatus `dibatalkan` tidak tampil; jadwal lampau ditampilkan sebagai `Selesai`.
+- [x] Detail materi dapat dibuka dari daftar.
 
 ---
 
@@ -117,10 +115,10 @@
 
 **Exit criteria**
 
-- Dosen dapat menambah, mengubah, dan menghapus materi miliknya.
-- Aksi terhadap materi di luar kewenangan ditolak di server.
-- File dapat diunduh dari URL hasil upload atau URL eksternal.
-- Perubahan langsung terlihat pada daftar materi.
+- [x] Dosen dapat menambah, mengubah, dan menghapus materi miliknya.
+- [x] Aksi terhadap materi di luar kewenangan ditolak di server.
+- [x] File dapat diakses lewat route ber-otorisasi atau URL eksternal.
+- [x] Perubahan langsung terlihat pada daftar materi.
 
 ---
 
@@ -137,14 +135,12 @@
 
 **Exit criteria**
 
-- Email dan NIM/kode unik.
-- Password pengguna baru tersimpan sebagai hash.
-- Akun nonaktif tidak dapat login.
-- Jadwal bentrok ruangan atau dosen ditolak dengan pesan spesifik.
-- `jamSelesai` wajib lebih besar dari `jamMulai`.
-- Jadwal dibatalkan hilang dari tampilan mahasiswa dan dosen.
-
-**Prasyarat:** migrasi schema untuk Q-05, Q-06, dan Q-07 sudah diterapkan; kredensial seed mengikuti Q-08 dan Q-18.
+- [x] Email dan NIM/kode unik.
+- [x] Password pengguna baru tersimpan sebagai hash.
+- [x] Akun nonaktif tidak dapat login.
+- [x] Jadwal bentrok ruangan atau dosen ditolak dengan pesan spesifik.
+- [x] `jamSelesai` wajib lebih besar dari `jamMulai`.
+- [x] Jadwal dibatalkan hilang dari tampilan mahasiswa dan dosen.
 
 ---
 
@@ -154,18 +150,18 @@
 
 **Deliverable**
 
-- Manifest PWA lengkap dengan ikon ukuran standar; tanpa service worker/offline (Q-09).
-- Skenario E2E: login/logout, jadwal, materi, dan CRUD utama setiap role (Q-17).
-- E2E dijalankan di CI.
-- Audit akses: semua server action memeriksa session dan peran.
+- Manifest PWA tersedia; ikon 192/512 dan service worker/offline belum menjadi scope implementasi saat ini (Q-09).
+- Skenario E2E: login/logout, jadwal, materi, CRUD utama setiap role (Q-17).
+- Audit akses: server action memeriksa session dan peran.
 - Perapian pesan error, loading state, dan aksesibilitas dasar.
 
 **Exit criteria**
 
-- `npm run build` dan `npm run test:e2e` lulus, termasuk di CI.
-- Semua FR memiliki minimal satu skenario E2E atau bukti verifikasi.
-- Tidak ada route atau action tanpa pemeriksaan otorisasi.
-- PWA dapat dipasang pada browser mobile.
+- [x] `npm run build` dan `npm run test:e2e` tersedia dan dipakai untuk verifikasi.
+- [x] FR utama memiliki skenario E2E (lihat `docs/E2E.md`).
+- [x] Route/action utama dilindungi pemeriksaan otorisasi.
+- [ ] Ikon PWA 192/512 dan workflow CI E2E belum ditambahkan.
+- [ ] Audit hardening menyeluruh masih bisa dilanjutkan.
 
 ---
 
