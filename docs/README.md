@@ -1,20 +1,18 @@
 ﻿# StudentConnect
 
-StudentConnect adalah Platform mobile untuk menyediakan informasi akademik berbasis Next.js yang menyatukan jadwal perkuliahan dan materi pembelajaran dalam satu tempat.
+StudentConnect adalah Platform mobile yang menyediakan informasi akademik berbasis Next.js.
 
 - **Mahasiswa:** melihat jadwal kuliah serta daftar/detail materi sesuai kurikulum program studi (read-only).
 - **Dosen:** melihat jadwal mengajar serta menambah, mengubah, dan menghapus materi pada mata kuliah yang diampu.
 - **Admin:** mengelola data pengguna (mahasiswa/dosen) dan jadwal perkuliahan.
 
-Status implementasi: M0-M4 selesai, M5 sebagian (E2E tersedia; ikon PWA 192/512 dan workflow CI E2E belum). Lihat [ROADMAP](ROADMAP.md).
-
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript
-- Tailwind CSS 4 + shadcn/ui (`base-rhea`, ikon Tabler)
+- Tailwind CSS 4 + shadcn/ui
 - Drizzle ORM + `@neondatabase/serverless` (Neon PostgreSQL)
 - Autentikasi: `bcryptjs` + `jose` (cookie session)
-- Storage materi: `@vercel/blob`
+- Storage: `@vercel/blob`
 - E2E: `e2e` + `@e2e-dev/web`
 
 ## Dokumentasi
@@ -26,6 +24,7 @@ Status implementasi: M0-M4 selesai, M5 sebagian (E2E tersedia; ikon PWA 192/512 
 | Modul & izin akses | [MODULES](MODULES.md) |
 | Data model | [DATA_MODEL](DATA_MODEL.md) |
 | Keputusan & pertanyaan | [OPEN_QUESTIONS](OPEN_QUESTIONS.md) |
+| Rencana implementasi | [00-plan](00-plan/) |
 | Functional Requirement | [FUNCTIONAL REQUIREMENT](01-functional-requirements/FUNCTIONAL%20REQUIREMENT.md) |
 | Non Functional Requirement | [NON FUNCTIONAL REQUIREMENT](01-functional-requirements/NON%20FUNCTIONAL%20REQUIREMENT.md) |
 | Use Case | [USE CASES](02-usecase-diagram/USE%20CASES.md) |
@@ -33,7 +32,6 @@ Status implementasi: M0-M4 selesai, M5 sebagian (E2E tersedia; ikon PWA 192/512 
 | ERD | [ERD](04-entity-relationship-diagram/ERD.xml) |
 | Activity Diagram | [Activity Diagram](05-activity-diagram/Activity%20-%20Diagram.webp) |
 | Sequence Diagram | [SEQUANCE DIAGRAM](06-sequence-diagram/SEQUANCE%20DIAGRAM.md) |
-| Rencana implementasi | [00-plan](00-plan/) |
 | Laporan progres | [reports](reports/) |
 | Pengujian E2E | [E2E](E2E.md) |
 
