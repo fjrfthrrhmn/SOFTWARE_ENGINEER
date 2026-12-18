@@ -4,6 +4,7 @@ import "./globals.css";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/shared/components/theme-provider";
+import { Toaster } from "@/shared/components/ui/toast";
 
 const fontHeading = Outfit({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="mx-auto flex min-h-dvh w-full max-w-160 flex-col">
               {children}
             </div>
+            <Toaster />
           </NuqsAdapter>
         </ThemeProvider>
       </body>

@@ -3,7 +3,7 @@
 import type { MaterialCourseOption, MaterialListItem } from "../../types"
 import { useLecturerMaterials } from "../../hooks/use-lecturer-materials"
 import { MaterialDetailDrawer } from "../material-detail-drawer"
-import { Toaster } from "@/shared/components/ui/toast"
+
 import { LecturerMaterialsFormDrawer } from "./lecturer-materials-form-drawer"
 import { LecturerMaterialsHero } from "./lecturer-materials-hero"
 import { LecturerMaterialsStats } from "./lecturer-materials-stats"
@@ -57,7 +57,6 @@ export function LecturerMaterialsPage({ materials, courses, initialCourseId }: P
         onOpenChange={m.setFormOpen}
         onSuccess={() => m.setEditing(null)}
       />
-      <Toaster />
     </div>
   )
 }

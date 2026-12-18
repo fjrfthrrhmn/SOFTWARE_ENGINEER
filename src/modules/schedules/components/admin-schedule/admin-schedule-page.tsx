@@ -19,7 +19,7 @@ import type {
   StudyProgramOption,
 } from "@/modules/schedules/types"
 import { Button } from "@/shared/components/ui/button"
-import { Toaster } from "@/shared/components/ui/toast"
+
 import { AdminScheduleCalendar } from "./admin-schedule-calendar"
 import { AdminScheduleFormDrawer } from "./admin-schedule-form-drawer"
 import { AdminScheduleSummary } from "./admin-schedule-summary"
@@ -171,7 +171,6 @@ export function AdminSchedulePage({
         onOpenChange={setFormOpen}
       />
 
-      <Toaster />
     </div>
   )
 }

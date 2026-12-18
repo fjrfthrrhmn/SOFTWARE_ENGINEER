@@ -14,7 +14,7 @@ import {
 } from "@/shared/components/ui/input-group";
 import { Search } from "reicon-react";
 import { Badge } from "@/shared/components/ui/badge";
-import { Toaster } from "@/shared/components/ui/toast";
+
 
 export function UsersPage({
   data,
@@ -63,7 +63,6 @@ export function UsersPage({
 
         <UsersDataTable data={filteredUsers} studyPrograms={studyPrograms} />
       </section>
-      <Toaster />
     </div>
   );
 }

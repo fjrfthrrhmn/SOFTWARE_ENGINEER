@@ -8,9 +8,8 @@ import { PROFILE_LANGUAGES, type ProfileLanguage } from "./constants"
 
 export function useProfilePreferences() {
   const { resolvedTheme, setTheme } = useTheme()
-  const [language, setLanguage] = useState<ProfileLanguage>("Indonesia")
+  const [language] = useState<ProfileLanguage>("Indonesia")
   const [languageOpen, setLanguageOpen] = useState(false)
-  const [notifications, setNotifications] = useState(true)
   const [logoutOpen, setLogoutOpen] = useState(false)
 
   const isDark = resolvedTheme === "dark"
@@ -20,37 +19,39 @@ export function useProfilePreferences() {
     language,
     languageOpen,
     setLanguageOpen,
-    notifications,
+    notifications: false,
     logoutOpen,
     setLogoutOpen,
     isDark,
     themeLabel: isDark ? "Gelap" : "Terang",
-    notificationLabel: notifications ? "Aktif" : "Nonaktif",
+    notificationLabel: "Belum tersedia",
     toggleTheme: () => setTheme(isDark ? "light" : "dark"),
     toggleNotifications: () => {
-      const next = !notifications
-      setNotifications(next)
       toast.add({
         type: "info",
-        title: `Notifikasi ${next ? "aktif" : "nonaktif"}`,
+        title: "Notifikasi belum tersedia",
+        description: "Fitur ini akan hadir pada versi berikutnya.",
       })
     },
-    selectLanguage: (option: ProfileLanguage) => {
-      setLanguage(option)
+    selectLanguage: (_option: ProfileLanguage) => {
       setLanguageOpen(false)
-      toast.add({ type: "info", title: `Bahasa diubah ke ${option}` })
+      toast.add({
+        type: "info",
+        title: "Pilihan bahasa belum tersedia",
+        description: "Demo saat ini menggunakan Bahasa Indonesia.",
+      })
     },
     showHelp: () =>
       toast.add({
         type: "info",
         title: "Pusat bantuan",
-        description: "Belum tersedia.",
+        description: "Hubungi admin kampus untuk bantuan.",
       }),
     showPrivacy: () =>
       toast.add({
         type: "info",
         title: "Privasi dan keamanan",
-        description: "Belum tersedia.",
+        description: "Pengaturan ini belum tersedia.",
       }),
   }
 }

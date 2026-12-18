@@ -9,7 +9,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/shared/components/ui/input-group";
-import { Toaster, toast } from "@/shared/components/ui/toast";
+import { toast } from "@/shared/components/ui/toast";
 import { login } from "../actions";
 import { authErrorCopy, authLogin } from "../copy";
 import { loginSchema } from "../schema";
@@ -159,7 +159,9 @@ export function LoginForm() {
           </Button>
         )}
       </form.Subscribe>
-      <Toaster />
+      <p className="text-center text-xs text-muted-foreground">
+        Lupa kata sandi? Hubungi admin kampus.
+      </p>
     </form>
   );
 }

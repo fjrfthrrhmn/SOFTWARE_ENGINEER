@@ -20,7 +20,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/components/ui/dialog"
-import { Toaster } from "@/shared/components/ui/toast"
+
 import { useProfilePreferences } from "../hooks"
 import {
   preferenceChevronClassName,
@@ -219,7 +219,6 @@ export function ProfilePreferences() {
         </DialogContent>
       </Dialog>
 
-      <Toaster />
     </section>
   )
 }

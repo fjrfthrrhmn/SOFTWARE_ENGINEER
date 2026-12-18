@@ -39,15 +39,28 @@ export function DashboardHeader({ user }: { user: UserWithProfile }) {
       </Link>
 
       <div className="flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="icon"
-          className="relative size-10 rounded-full"
-          aria-label="Notifikasi"
-        >
-          <Bell size={18} />
-          <span className="absolute top-2 right-2 size-2 rounded-full bg-destructive ring-2 ring-background" />
-        </Button>
+        <Popover>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="outline"
+                size="icon"
+                className="size-10 rounded-full"
+                aria-label="Notifikasi"
+              >
+                <Bell size={18} />
+              </Button>
+            }
+          />
+          <PopoverContent align="end" sideOffset={10} className="max-w-64 rounded-xl p-0">
+            <PopoverHeader className="p-3">
+              <PopoverTitle className="text-sm font-semibold">Notifikasi</PopoverTitle>
+              <PopoverDescription className="text-xs">
+                Belum ada notifikasi saat ini.
+              </PopoverDescription>
+            </PopoverHeader>
+          </PopoverContent>
+        </Popover>
 
         <Popover>
           <PopoverTrigger
